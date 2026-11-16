@@ -1,553 +1,423 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-bs-theme="light">
+<html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Learn about RoadReady RV & Motorhome Service Center, our 50-ft pull-through bays, certified RVDA/RVIA Master Technicians, and mobile emergency road-trip rescue team.">
-  <meta name="keywords" content="rv service center, motorhome repair shop, rvda rvia master technicians, pull-through rv bays, mobile rv repair dispatch">
-  <meta name="author" content="RoadReady RV & Motorhome Service Center">
-  <title>RoadReady RV - About Our Master Service Center & Technicians</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E88024'><path d='M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z'/></svg>">
+  <title>About Us | Bike Taxi Booking App</title>
+  <meta name="description"
+    content="Learn how Bike Taxi Booking App is transforming urban mobility with safe, fast, and affordable two-wheeler rides across congested city streets.">
 
-  <!-- Google Fonts - Outfit -->
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23FF6B00'><path d='M4 4.5a.5.5 0 0 1 .5-.5H6a.5.5 0 0 1 0 1v.5h4.14l.386-1.158A.5.5 0 0 1 11 4h1a.5.5 0 0 1 0 1h-.64l-.311.935.807 1.29a3 3 0 1 1-.848.53l-.508-.812-2.076 3.322A.5.5 0 0 1 8 10.5H5.959a3 3 0 1 1-1.815-3.274L5 5.856V5h-.5a.5.5 0 0 1-.5-.5zm1.5 2.443-.508.814c.5.444.85 1.054.967 1.743h1.139L5.5 6.943zM8 9.057 9.598 6.5H6.402L8 9.057zM4.937 9.5a1.997 1.997 0 0 0-.487-.877l-.548.877h1.035zM3.603 8.092A2 2 0 1 0 4.937 10.5H3a.5.5 0 0 1-.424-.765l1.027-1.643zm7.947.53a2 2 0 1 0 .848-.53l1.026 1.643a.5.5 0 1 1-.848.53L11.55 8.623z'/></svg>">
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
 
-  <!-- Bootstrap 5.3.3 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap 5.3.2 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <!-- Custom Stylesheets -->
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/dark-mode.css">
   <link rel="stylesheet" href="assets/css/rtl.css">
 </head>
+
 <body class="about-page">
 
-  <!-- ==========================================================================
-       Header / Navigation Bar
-       ========================================================================== */ -->
-  <nav class="navbar navbar-expand-lg fixed-top navbar-rallyx">
-    <div class="container">
-      <!-- Logo -->
-      <a class="navbar-brand navbar-brand-logo" href="index.html">
-        <div class="brand-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">RoadReady RV</span>
-          <span class="brand-sub">Service Center</span>
-        </div>
-      </a>
+  <!-- Header & Navigation -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-rallyx" aria-label="Main Navigation">
+      <div class="container">
+        <a class="navbar-brand navbar-brand-logo" href="index.html">
+          <div class="brand-icon"><i class="bi bi-bicycle"></i></div>
+          <div class="brand-text">
+            <span class="brand-name">BIKE TAXI</span>
+            <span class="brand-sub">Booking App</span>
+          </div>
+        </a>
 
-      <!-- Mobile Toggle -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-bar"></span>
-        <span class="navbar-toggler-bar"></span>
-        <span class="navbar-toggler-bar"></span>
-      </button>
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+          aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-bar"></span>
+          <span class="navbar-toggler-bar"></span>
+          <span class="navbar-toggler-bar"></span>
+        </button>
 
-      <!-- Navigation Links -->
-      <div class="collapse navbar-collapse navbar-collapse-mobile" id="mainNavbar">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Home
-            </a>
-            <ul class="dropdown-menu border-0 shadow-sm glass-card p-2">
-              <li><a class="dropdown-item rounded-3 py-2" href="index.html">Home</a></li>
-              <li><a class="dropdown-item rounded-3 py-2" href="home-2.html">Home 2</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link active" href="about.html">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="services.html">Services</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="gallery.html">Gallery</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="pricing.html">Pricing</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="booking.html">Book Bay</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="contact.html">Contact</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="dashboard.html">Dashboard</a>
-          </li>
-        </ul>
+        <div class="collapse navbar-collapse navbar-collapse-mobile" id="navbarMain">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">Home</a>
+              <ul class="dropdown-menu" aria-labelledby="homeDropdown">
+                <li><a class="dropdown-item" href="index.html">Home — Urban Mobility</a></li>
+                <li><a class="dropdown-item" href="home-2.html">Home 2 — Metro Express</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+            <li class="nav-item"><a class="nav-link" href="fares.html">Fares</a></li>
+            <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          </ul>
 
-        <!-- Right Side Utility Controls & CTAs -->
-        <div class="d-flex align-items-center gap-3 flex-wrap">
-          <!-- RTL Switcher -->
-          <button class="utility-btn font-monospace" id="rtl-toggle" title="Toggle Text Direction" aria-label="Toggle RTL direction">RTL</button>
-          
-          <!-- Theme Toggle -->
-          <button class="utility-btn" id="theme-toggle" title="Toggle Light/Dark Mode" aria-label="Toggle dark mode">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          </button>
-
-          <!-- Login (Secondary CTA) -->
-          <a href="login.html" class="btn-premium-primary">Login</a>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ==========================================================================
-       Hero Banner
-       ========================================================================== -->
-  <section class="page-hero about-hero">
-    <div class="page-hero-overlay"></div>
-    <div class="container page-hero-content">
-      <div class="row align-items-center">
-        <div class="col-lg-6 text-center text-lg-start reveal">
-          <span class="section-tag" style="color: var(--accent);">Our Story &amp; Facility</span>
-          <h1 class="text-white mb-3 page-hero-title-bar" style="font-size: clamp(32px, 5vw, 56px);">Built for the Open Road</h1>
-          <p class="mx-auto mx-lg-0" style="max-width: 550px; color: rgba(255,255,255,0.85);">Discover our 50-ft pull-through service bays, certified RVDA/RVIA Master Technicians, heavy-duty coach lifts, and rapid mobile road-trip rescue team.</p>
-        </div>
-        <div class="col-lg-6 reveal text-center mt-4 mt-lg-0">
-          <img src="https://outrig.com/wp-content/uploads/2024/08/BoulderCounty_RepairBays-scaled.jpg" alt="About RoadReady RV Service Center" class="img-fluid rounded-4 shadow-lg border border-white border-opacity-10" style="max-height: 420px; width: 100%; object-fit: cover;">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Section 1: Engineered Specifically for Class A, B, C & Fifth Wheels
-       ========================================================================== */ -->
-  <section>
-    <div class="container">
-      <div class="row align-items-center g-5 mb-5">
-        <div class="col-lg-6 reveal-left">
-          <span class="section-tag">Since 2018</span>
-          <h2 class="section-title">Engineered Specifically for Class A, B, C &amp; Fifth Wheels</h2>
-          <p>Founded in 2018, RoadReady RV began with a clear mission: to eliminate the multi-month dealership wait times and cramped commercial garages that make motorhome maintenance a headache. Motorhomes require specialized industrial clearance, high-tonnage hydraulic jacks, and dual-trade expertise spanning heavy vehicle mechanics and domestic living systems.</p>
-          <p>Today, our 45,000 sq.ft state-of-the-art facility features 12 dedicated 50-foot pull-through bays, 50,000-lb coach lifts, and an integrated digital Owner Portal that gives travelers real-time diagnostic transparency, approved estimates, and instant booking.</p>
-          <div class="d-flex gap-3 flex-wrap mt-4">
-            <span class="facility-spec-tag">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>
-              50-Ft Pull-Through Bays
-            </span>
-            <span class="facility-spec-tag">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>
-              50,000-lb Coach Lifts
-            </span>
-            <span class="facility-spec-tag">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>
-              RVDA/RVIA Master Techs
-            </span>
+          <div class="d-flex align-items-center gap-2">
+            <button id="rtl-toggle" class="utility-btn" title="Switch Text Direction">RTL</button>
+            <button id="theme-toggle" class="utility-btn" title="Toggle Dark Mode"><i
+                class="bi bi-moon-stars-fill"></i></button>
+            <a href="login.html" class="btn-premium-outline">Login</a>
+            <a href="register.html" class="btn-premium-outline d-none d-xl-inline-flex">Sign Up</a>
+            <a href="booking.html" class="btn-premium-primary">Book a Ride</a>
           </div>
         </div>
-        <div class="col-lg-6 reveal-right">
-          <!-- Relevant Image for Class A, B, C & Fifth Wheels -->
-          <div class="position-relative rounded-4 overflow-hidden shadow-lg border border-secondary border-opacity-25">
-            <img src="assets/images/rv_types_and_bays.jpg" alt="Engineered specifically for Class A, B, C and Fifth Wheels in service bays" class="w-100 object-fit-cover" style="height: 380px;">
-            <div class="position-absolute bottom-0 start-0 end-0 p-3" style="background: linear-gradient(0deg, rgba(15,39,68,0.92) 0%, transparent 100%);">
-              <span class="badge text-dark fw-bold px-3 py-2" style="background: var(--accent);">BAYS 1–4 · CLASS A, B, C &amp; 5TH WHEEL RIGS</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero about-hero">
+      <div class="page-hero-overlay"></div>
+      <div class="container page-hero-content">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal-left">
+            <span class="section-tag"><i class="bi bi-compass-fill"></i> OUR MOBILITY MISSION</span>
+            <h1 class="display-4 fw-bold text-white page-hero-title-bar mb-3">Reimagining Urban Commutes One Bike Ride
+              at a Time.</h1>
+            <p class="lead text-white-50 mb-4">We built Bike Taxi Booking App to give city commuters back their most
+              valuable asset—time—through safe, verified, and affordable two-wheeler mobility.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="booking.html" class="btn-hero-primary"><i class="bi bi-bicycle"></i> Book a Ride</a>
+              <a href="how-it-works.html" class="btn-hero-secondary"><i class="bi bi-shield-check"></i> Safety
+                Standards</a>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Section 2: Facility Campus & Milestones
-       ========================================================================== */ -->
-  <section class="bg-light-subtle">
-    <div class="container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6 reveal-left">
-          <!-- Relevant Image for Facility Campus & Milestones -->
-          <div class="position-relative rounded-4 overflow-hidden shadow-lg border border-secondary border-opacity-25">
-            <img src="assets/images/rv_facility_milestones.jpg" alt="RoadReady RV 45,000 sq ft Master Service Center Campus" class="w-100 object-fit-cover" style="height: 400px;">
-            <div class="position-absolute bottom-0 start-0 end-0 p-3" style="background: linear-gradient(0deg, rgba(15,39,68,0.92) 0%, transparent 100%);">
-              <span class="badge text-dark fw-bold px-3 py-2" style="background: var(--accent);">45,000 SQ FT MASTER SERVICE CENTER CAMPUS</span>
-            </div>
+          <div class="col-lg-6 reveal-right">
+            <img src="assets/images/image copy 19.png"
+              alt="Urban bike taxi fleet and safety helmets" class="w-100 rounded-4 shadow-lg"
+              style="height: 400px; object-fit: cover; border: 2px solid rgba(255, 107, 0, 0.45);">
           </div>
         </div>
-        <div class="col-lg-6 reveal-right">
-          <div class="glass-card" style="background: linear-gradient(135deg, rgba(var(--primary-rgb),0.02) 0%, rgba(232,128,36,0.05) 100%);">
-            <h3 class="h4 mb-4 d-flex align-items-center" style="font-weight: 500;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="var(--accent)" class="bi bi-graph-up-arrow me-2" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 0h1v15h15v1H0zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5"/></svg>
-              Facility Milestones
-            </h3>
-            <ul class="list-unstyled mb-0">
-              <li class="mb-3 d-flex align-items-start gap-3">
-                <span class="badge bg-primary mt-1">2018</span>
-                <div>
-                  <strong>First 50-ft Pull-Through Bay Complex</strong>
-                  <p class="small text-muted mb-0">Launched our custom-engineered high-clearance service bays with diesel pusher chassis pits and heavy lifts.</p>
+      </div>
+    </section>
+
+    <!-- STORY & METRICS -->
+    <section>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal-left">
+            <span class="section-tag">WHO WE ARE</span>
+            <h2 class="section-title">Designed for Modern, Congested Cities</h2>
+            <p class="mb-3">Single-occupant cars clog urban corridors during peak office hours, turning a 5-kilometer
+              commute into a 45-minute ordeal. Bike Taxi Booking App bridges the gap between public transit and doorstep
+              destinations.</p>
+            <p class="mb-4">With over 15,000 background-verified bike captains, mandatory dual-helmet safety standards,
+              and upfront fare estimates, we make daily travel faster, greener, and more economical.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="facility-spec-tag"><i class="bi bi-shield-fill-check"></i> 100% Background-Checked
+                Captains</span>
+              <span class="facility-spec-tag"><i class="bi bi-clock-history"></i> Under 2-Min Average Pickup</span>
+              <span class="facility-spec-tag"><i class="bi bi-ev-front-fill"></i> Growing EV Two-Wheeler Fleet</span>
+            </div>
+          </div>
+          <div class="col-lg-6 reveal-right">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="glass-card text-center p-4">
+                  <div class="display-5 fw-bold text-accent mb-1">2.4M+</div>
+                  <div class="small text-muted fw-semibold">Safe City Rides Completed</div>
                 </div>
-              </li>
-              <li class="mb-3 d-flex align-items-start gap-3">
-                <span class="badge bg-primary mt-1">2021</span>
-                <div>
-                  <strong>100% RVDA/RVIA Master Technician Certification</strong>
-                  <p class="small text-muted mb-0">All senior technician leads achieved factory Master Credentials across chassis, hydronic heating, HVAC, and off-grid solar.</p>
+              </div>
+              <div class="col-6">
+                <div class="glass-card text-center p-4">
+                  <div class="display-5 fw-bold text-accent mb-1">15K+</div>
+                  <div class="small text-muted fw-semibold">Verified Bike Captains</div>
                 </div>
-              </li>
-              <li class="d-flex align-items-start gap-3">
-                <span class="badge text-dark" style="background: var(--accent); font-weight: 600;">2025</span>
-                <div>
-                  <strong>Live Digital Owner Portal &amp; Mobile Road-Trip Fleet</strong>
-                  <p class="small text-muted mb-0">Rolled out instant online estimate approval, vehicle history tracking, and mobile roadside emergency dispatch across major transit corridors.</p>
+              </div>
+              <div class="col-6">
+                <div class="glass-card text-center p-4">
+                  <div class="display-5 fw-bold text-accent mb-1">120s</div>
+                  <div class="small text-muted fw-semibold">Average Metro Hub Pickup</div>
                 </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Section 3: Types of RVs Handled, Appliance Servicing & Winterization
-       ========================================================================== -->
-  <section class="py-5">
-    <div class="container py-4">
-      <div class="row text-center mb-5 justify-content-center reveal">
-        <div class="col-lg-8">
-          <span class="section-tag">Rig Capabilities &amp; System Specialization</span>
-          <h2 class="section-title mx-auto">Types of RVs Handled by RoadReady</h2>
-          <p class="lead">From 45-foot luxury diesel pushers to nimble off-grid camper vans, our service bays and technicians specialize in rig-specific chassis engineering, complex appliance servicing, and all-weather winterization.</p>
-        </div>
-      </div>
-
-      <div class="row g-4">
-        <!-- Rig 1: Class A Motorhomes -->
-        <div class="col-lg-6 reveal-left">
-          <div class="glass-card h-100 p-4 p-md-5 d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="badge py-2 px-3" style="background: var(--accent); color: #0F172A !important; font-weight: 700;">CLASS A MOTORHOMES</span>
-                <span class="small text-muted">Diesel Pushers &amp; Gas Coaches (30ft–45ft)</span>
               </div>
-              <h3 class="h4 mb-3" style="font-weight: 600;">Luxury Pushers &amp; Heavy Chassis Rigs</h3>
-              <p class="text-muted mb-4">Supported platforms: Freightliner Custom Chassis, Spartan, Tiffin PowerGlide, Ford F-53, Newmar, Winnebago, Entegra, and Thor Motor Coach.</p>
-              
-              <div class="p-3 rounded-3 mb-3" style="background: rgba(232, 128, 36, 0.06); border-left: 3px solid var(--accent);">
-                <strong class="d-block small text-primary mb-1">RV Appliance Repair &amp; Servicing:</strong>
-                <p class="small text-muted mb-0">Specialized diagnostics for Aqua-Hot &amp; Oasis diesel hydronic heating loops, residential French-door inverter refrigerators, dual and triple Coleman-Mach rooftop heat pumps, central vacuum units, and induction cooktops.</p>
-              </div>
-
-              <div class="p-3 rounded-3" style="background: rgba(232, 128, 36, 0.06); border-left: 3px solid var(--accent);">
-                <strong class="d-block small text-primary mb-1">All-Weather Winterization &amp; Spring Prep:</strong>
-                <p class="small text-muted mb-0">Multi-loop non-toxic propylene glycol circulation through hydronic heating zones, residential ice-maker water line blowout, washer/dryer solenoid flush, whole-coach water filtration bypass, and chassis air brake dryer purging.</p>
-              </div>
-            </div>
-            <div class="pt-4 mt-3 border-top border-secondary border-opacity-10 d-flex justify-content-between align-items-center">
-              <span class="small text-muted">Service Bay: 50-Ft Hydraulic Lift Bays #1 &amp; #2</span>
-              <a href="booking.html?rig=class-a" class="btn-premium-outline btn-sm py-2 px-3">Schedule Bay</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Rig 2: Class B Camper Vans -->
-        <div class="col-lg-6 reveal-right">
-          <div class="glass-card h-100 p-4 p-md-5 d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="badge py-2 px-3" style="background: var(--accent); color: #0F172A !important; font-weight: 700;">CLASS B CAMPER VANS</span>
-                <span class="small text-muted">Adventure Vans &amp; Overland Conversions</span>
-              </div>
-              <h3 class="h4 mb-3" style="font-weight: 600;">Sprinter, Transit &amp; ProMaster Vans</h3>
-              <p class="text-muted mb-4">Supported platforms: Mercedes-Benz Sprinter 2500/3500, Ford Transit AWD, Ram ProMaster, Winnebago Revel, Storyteller Overland, Pleasure-Way, and bespoke van builds.</p>
-              
-              <div class="p-3 rounded-3 mb-3" style="background: rgba(232, 128, 36, 0.06); border-left: 3px solid var(--accent);">
-                <strong class="d-block small text-primary mb-1">RV Appliance Repair &amp; Servicing:</strong>
-                <p class="small text-muted mb-0">High-efficiency 12V DC compressor refrigerators (Dometic / Isotherm), Timberline &amp; Espar diesel cabin air and hot water heaters, single-burner induction cooktops, and high-idle secondary alternator charging diagnostics.</p>
-              </div>
-
-              <div class="p-3 rounded-3" style="background: rgba(232, 128, 36, 0.06); border-left: 3px solid var(--accent);">
-                <strong class="d-block small text-primary mb-1">All-Weather Winterization &amp; Spring Prep:</strong>
-                <p class="small text-muted mb-0">Regulated air blowouts of compact interior PEX lines, cassette toilet pump drainage, sub-floor gray water tank preservation, heated line heat tape testing, and lithium LiFePO4 battery bank storage tender verification.</p>
-              </div>
-            </div>
-            <div class="pt-4 mt-3 border-top border-secondary border-opacity-10 d-flex justify-content-between align-items-center">
-              <span class="small text-muted">Service Bay: Express Turnaround Bay #4</span>
-              <a href="booking.html?rig=class-b" class="btn-premium-outline btn-sm py-2 px-3">Schedule Bay</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Rig 3: Class C & Super C -->
-        <div class="col-lg-6 reveal-left">
-          <div class="glass-card h-100 p-4 p-md-5 d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="badge py-2 px-3" style="background: var(--accent); color: #0F172A !important; font-weight: 700;">CLASS C &amp; SUPER C</span>
-                <span class="small text-muted">Cab-Over Motorhomes &amp; Medium-Duty Rigs</span>
-              </div>
-              <h3 class="h4 mb-3" style="font-weight: 600;">Cab-Over Motorhomes &amp; Super C Heavyweights</h3>
-              <p class="text-muted mb-4">Supported platforms: Ford E-350 / E-450, Chevy Express 4500, Freightliner M2-106 Super C, Jayco Redhawk/Greyhawk, Forest River Sunseeker, Renegade, and Dynamax.</p>
-              
-              <div class="p-3 rounded-3 mb-3" style="background: rgba(232, 128, 36, 0.06); border-left: 3px solid var(--accent);">
-                <strong class="d-block small text-primary mb-1">RV Appliance Repair &amp; Servicing:</strong>
-                <p class="small text-muted mb-0">Dometic &amp; Norcold 2-way/3-way LP gas and 120V absorption fridges, Atwood &amp; Suburban 6/10 gallon water heaters, Coleman-Mach rooftop A/C duct balancing, LP furnaces, and microwave/convection oven diagnostics.</p>
-              </div>
-
-              <div class="p-3 rounded-3" style="background: rgba(232, 128, 36, 0.06); border-left: 3px solid var(--accent);">
-                <strong class="d-block small text-primary mb-1">All-Weather Winterization &amp; Spring Prep:</strong>
-                <p class="small text-muted mb-0">Water heater bypass valve configuration, non-toxic antifreeze pump siphon injection, exterior shower line purge, cab-over transition seam leak inspection, and spring de-winterization water tank chlorine sanitization.</p>
-              </div>
-            </div>
-            <div class="pt-4 mt-3 border-top border-secondary border-opacity-10 d-flex justify-content-between align-items-center">
-              <span class="small text-muted">Service Bay: Multi-Rig Diagnostic Bay #3</span>
-              <a href="booking.html?rig=class-c" class="btn-premium-outline btn-sm py-2 px-3">Schedule Bay</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Rig 4: Fifth Wheels & Travel Trailers -->
-        <div class="col-lg-6 reveal-right">
-          <div class="glass-card h-100 p-4 p-md-5 d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="badge py-2 px-3" style="background: var(--accent); color: #0F172A !important; font-weight: 700;">5TH WHEELS &amp; TRAILERS</span>
-                <span class="small text-muted">Towables, Toy Haulers &amp; Airstreams</span>
-              </div>
-              <h3 class="h4 mb-3" style="font-weight: 600;">Fifth Wheels &amp; Heavy Towables</h3>
-              <p class="text-muted mb-4">Supported platforms: Keystone Montana/Cougar, Grand Design Solitude/Momentum, Jayco Pinnacle, Forest River Cedar Creek, and classic Airstream riveted travel trailers.</p>
-              
-              <div class="p-3 rounded-3 mb-3" style="background: rgba(232, 128, 36, 0.06); border-left: 3px solid var(--accent);">
-                <strong class="d-block small text-primary mb-1">RV Appliance Repair &amp; Servicing:</strong>
-                <p class="small text-muted mb-0">Dual ducted rooftop air conditioners, residential Furrion 12V fridges, LP gas oven cooktops, high-volume on-demand tankless water heaters (Girard / Furrion), and electric simulated living room fireplaces.</p>
-              </div>
-
-              <div class="p-3 rounded-3" style="background: rgba(232, 128, 36, 0.06); border-left: 3px solid var(--accent);">
-                <strong class="d-block small text-primary mb-1">All-Weather Winterization &amp; Spring Prep:</strong>
-                <p class="small text-muted mb-0">Low-point drain valve evacuation, dual gray and black tank termination valve winter flushes, outdoor kitchen water and drain line blowouts, and EPDM/TPO Dicor roof lap seal inspection before snowfall.</p>
-              </div>
-            </div>
-            <div class="pt-4 mt-3 border-top border-secondary border-opacity-10 d-flex justify-content-between align-items-center">
-              <span class="small text-muted">Service Bay: Pull-Through Towable Bay #2</span>
-              <a href="booking.html?rig=towable" class="btn-premium-outline btn-sm py-2 px-3">Schedule Bay</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Section 4: Shop Director & Master Tech Profile
-       ========================================================================== */ -->
-  <section class="bg-light-subtle">
-    <div class="container">
-      <div class="row align-items-center g-5 flex-lg-row-reverse">
-        <div class="col-lg-6 reveal-right">
-          <span class="section-tag">Master Technician &amp; Shop Director</span>
-          <h2 class="section-title">Marcus "Mac" Vance</h2>
-          <p class="lead">"Your motorhome is both a heavy-duty highway vehicle and your family's living sanctuary. We engineer every repair so you drive with 100% confidence."</p>
-          <p>Marcus Vance is an RVDA/RVIA Master Certified Technician with over 22 years of heavy chassis engineering experience. He previously managed transit fleet operations and luxury Prevost conversions before founding RoadReady RV's technical operations.</p>
-          <p>Marcus personally audits every 120-point seasonal pre-trip inspection, slide-out hydraulic alignment, and Aqua-Hot heating overhaul. His technical protocols ensure that every rig leaves our bays fully road-worthy and adventure-tested.</p>
-        </div>
-        <div class="col-lg-6 reveal-left">
-          <!-- Profile Image -->
-          <div class="position-relative rounded-4 overflow-hidden shadow-lg" style="min-height: 440px;">
-            <img
-              src="assets/images/rv_master_technician_marcus.jpg"
-              alt="Marcus Vance – Master Certified RV Technician & Shop Director"
-              class="w-100 h-100 object-fit-cover"
-              style="border-radius: 1rem; display: block; min-height: 440px; object-fit: cover;"
-              loading="lazy"
-            >
-            <!-- Overlay badge at the bottom -->
-            <div class="position-absolute bottom-0 start-0 end-0 p-4" style="background: linear-gradient(0deg, rgba(15,39,68,0.95) 0%, transparent 100%); border-radius: 0 0 1rem 1rem;">
-              <div class="d-flex align-items-center gap-3">
-                <div>
-                  <p class="mb-0 text-white fw-semibold" style="font-size: 1.1rem;">Marcus Vance</p>
-                  <p class="mb-0 text-white-50 small">RVDA/RVIA Master Technician · Shop Director</p>
+              <div class="col-6">
+                <div class="glass-card text-center p-4">
+                  <div class="display-5 fw-bold text-accent mb-1">4.9★</div>
+                  <div class="small text-muted fw-semibold">Passenger Safety Rating</div>
                 </div>
-                <span class="badge ms-auto text-dark px-3 py-2 d-inline-flex align-items-center gap-1" style="background: var(--accent); font-size: 0.8rem; font-weight: 600;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-patch-check-fill" viewBox="0 0 16 16"><path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708"/></svg>
-                  Master Certified
-                </span>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==========================================================================
-       Section 3: Three Road-Ready Pillars
-       ========================================================================== */ -->
-  <section>
-    <div class="container">
-      <div class="row text-center mb-5 justify-content-center reveal">
-        <div class="col-lg-6">
-          <span class="section-tag">Core Standards</span>
-          <h2 class="section-title mx-auto">Our Three Road-Ready Pillars</h2>
-          <p>We believe dependable motorhome journeys are founded upon three strict engineering standards.</p>
+    <!-- SECTION 2 (ADDED): OUR CORE PILLARS & VALUES -->
+    <section id="our-values"
+      style="background: var(--bg-card); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="text-center max-w-700 mx-auto mb-5 reveal">
+          <span class="section-tag">OUR MOBILITY PRINCIPLES</span>
+          <h2 class="section-title mx-auto">What Drives Every Kilometer</h2>
+          <p>Four foundational commitments that guide our riders, technology, and daily city operations.</p>
         </div>
-      </div>
 
-      <div class="row g-4 justify-content-center">
-        <!-- Pillar 1 -->
-        <div class="col-md-6 col-lg-4 reveal">
-          <div class="glass-card h-100 text-center">
-            <div class="mb-4 text-primary d-flex justify-content-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="currentColor" class="bi bi-gear-wide-connected" viewBox="0 0 16 16"><path d="M7.068.727c.243-.97 1.62-.97 1.864 0l.071.286a1.13 1.13 0 0 0 1.621.535l.236-.14c.877-.52 1.874.477 1.354 1.354l-.14.236a1.13 1.13 0 0 0 .535 1.621l.286.071c.97.243.97 1.62 0 1.864l-.286.071a1.13 1.13 0 0 0-.535 1.621l.14.236c.52.877-.477 1.874-1.354 1.354l-.236-.14a1.13 1.13 0 0 0-1.621.535l-.071.286c-.243.97-1.62.97-1.864 0l-.071-.286a1.13 1.13 0 0 0-1.621-.535l-.236.14c-.877.52-1.874-.477-1.354-1.354l.14-.236a1.13 1.13 0 0 0-.535-1.621l-.286-.071c-.97-.243-.97-1.62 0-1.864l.286-.071a1.13 1.13 0 0 0 .535-1.621l-.14-.236c-.52-.877.477-1.874 1.354-1.354l.236.14a1.13 1.13 0 0 0 1.621-.535zM16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M9.5 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg>
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <div class="glass-card h-100 d-flex flex-column align-items-start">
+              <div class="service-icon-box icon-success"><i class="bi bi-shield-fill-check"></i></div>
+              <span class="badge badge-yellow mb-2">Safety First</span>
+              <h3 class="h5 fw-bold mb-2">Verified &amp; Helmeted</h3>
+              <p class="small mb-0">Mandatory background checks, 22-point bike inspections, and dual sanitized ISI helmets on every trip.</p>
             </div>
-            <h3 class="h5 mb-3" style="font-weight: 500;">Chassis &amp; Powertrain Rigor</h3>
-            <p class="small text-muted">50,000-lb hydraulic lifts, commercial air brake calibrations, steering damper tuning, and diesel pusher fluid service engineered to OEM tolerances.</p>
           </div>
-        </div>
-        <!-- Pillar 2 -->
-        <div class="col-md-6 col-lg-4 reveal">
-          <div class="glass-card h-100 text-center">
-            <div class="mb-4 d-flex justify-content-center" style="color: var(--accent);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="currentColor" class="bi bi-snow" viewBox="0 0 16 16"><path d="M8 16a.5.5 0 0 1-.5-.5v-1.293l-.646.647a.5.5 0 0 1-.707-.708L7.5 12.793V8.5H3.207l1.354 1.354a.5.5 0 1 1-.708.707l-2-2a.5.5 0 0 1 0-.708l2-2a.5.5 0 0 1 .708.708L3.207 7.5H7.5V3.207L6.146 4.56a.5.5 0 1 1-.707-.707l2-2a.5.5 0 0 1 .707 0l2 2a.5.5 0 1 1-.707.707L8.5 3.207V7.5h4.293l-1.354-1.354a.5.5 0 0 1 .708-.708l2 2a.5.5 0 0 1 0 .708l-2 2a.5.5 0 0 1-.708-.707l1.354-1.354H8.5v4.293l1.354-1.353a.5.5 0 0 1 .707.707l-2 2a.5.5 0 0 1-.707 0l-.647-.647V15.5a.5.5 0 0 1-.5.5"/></svg>
-            </div>
-            <h3 class="h5 mb-3" style="font-weight: 500;">Appliance &amp; Climate Reliability</h3>
-            <p class="small text-muted">Factory-authorized diagnostic service for Dometic rooftop air conditioning, Norcold 12V/LP refrigerators, Suburban furnaces, and Aqua-Hot hydronic heating.</p>
-          </div>
-        </div>
-        <!-- Pillar 3 -->
-        <div class="col-md-6 col-lg-4 reveal">
-          <div class="glass-card h-100 text-center">
-            <div class="mb-4 text-info d-flex justify-content-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="currentColor" class="bi bi-shield-check" viewBox="0 0 16 16"><path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0"/><path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.464 9.99a11.8 11.8 0 0 0 2.517 2.453 7.2 7.2 0 0 0 1.048.625c.28.132.581.24.829.24s.548-.108.829-.24a7.2 7.2 0 0 0 1.048-.625 11.8 11.8 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.54 1.54 0 0 0-1.044-1.263 63 63 0 0 0-2.887-.87C9.843.266 8.69 0 8 0m-.55 1.597c.53-.107 1.552-.328 2.662-.524 1.087-.193 2.107-.417 2.837-.625a.48.48 0 0 1 .328.39c.554 4.157-.726 7.19-2.253 9.188a10.7 10.7 0 0 1-2.287 2.233c-.346.244-.652.42-.893.533q-.18.085-.293.118a.6.6 0 0 1-.1.025.6.6 0 0 1-.1-.025q-.114-.034-.294-.118c-.24-.113-.547-.29-.893-.533a10.7 10.7 0 0 1-2.287-2.233c-1.527-1.997-2.807-5.031-2.253-9.188a.48.48 0 0 1 .328-.39c.73-.208 1.75-.432 2.837-.625 1.11-.196 2.132-.417 2.662-.524"/></svg>
-            </div>
-            <h3 class="h5 mb-3" style="font-weight: 500;">All-Weather Sealing &amp; Solar</h3>
-            <p class="small text-muted">Thermographic moisture scanning, Dicor lap resealing, slide-out hydraulic alignment, and high-efficiency Victron/Battle Born lithium solar systems.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ==========================================================================
-       Section 4: Service Path / Bay-to-Highway Journey
-       ========================================================================== */ -->
-  <section class="bg-light-subtle">
-    <div class="container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6 reveal-left">
-          <span class="section-tag">Service Process</span>
-          <h2 class="section-title">A Seamless Bay-to-Highway Journey</h2>
-          <p>No guesswork or dealership delays. RoadReady RV employs a structured diagnostic and repair protocol to keep your itinerary on schedule.</p>
-          <ol class="list-group list-group-numbered bg-transparent border-0">
-            <li class="list-group-item bg-transparent border-0 text-muted d-flex align-items-start gap-2 mb-2 p-0"><div class="ms-2"><strong>Digital Intake &amp; Bay Booking:</strong> Book your 50-ft express bay online or log vehicle symptoms directly into your Owner Portal.</div></li>
-            <li class="list-group-item bg-transparent border-0 text-muted d-flex align-items-start gap-2 mb-2 p-0"><div class="ms-2"><strong>120-Point Multi-System Diagnostic:</strong> We inspect chassis, suspension, slide hydraulics, LP gas pressure, and rooftop seals.</div></li>
-            <li class="list-group-item bg-transparent border-0 text-muted d-flex align-items-start gap-2 mb-2 p-0"><div class="ms-2"><strong>Itemized Estimate &amp; Live Approval:</strong> Review parts and labor pricing with itemized photos directly in your dashboard with one click.</div></li>
-            <li class="list-group-item bg-transparent border-0 text-muted d-flex align-items-start gap-2 p-0"><div class="ms-2"><strong>Certified Road Test &amp; Handover:</strong> Torque verification, system cycle run-through, clean coach handover, and warranty logs filed.</div></li>
-          </ol>
-        </div>
-        <div class="col-lg-6 reveal-right text-center">
-          <div class="glass-card bg-primary text-white p-5" style="background: linear-gradient(135deg, var(--primary) 0%, #173256 100%) !important;">
-            <h3 class="h4 mb-3 text-white" style="font-weight:500;">Planning your next highway journey?</h3>
-            <p class="text-white mb-4 small" style="opacity: 0.92;">Our 50-ft pull-through service bays accept all Class A motorhomes, fifth wheels, and camper vans. Book your inspection slot with Marcus Vance today.</p>
-            <a href="booking.html" class="btn-premium-primary py-3 px-4">Book Service Bay Appointment</a>
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <div class="glass-card h-100 d-flex flex-column align-items-start">
+              <div class="service-icon-box"><i class="bi bi-lightning-charge-fill"></i></div>
+              <span class="badge badge-yellow mb-2">Speed &amp; Agility</span>
+              <h3 class="h5 fw-bold mb-2">Time-First Commutes</h3>
+              <p class="small mb-0">Two-wheelers navigate urban bottlenecks smoothly, cutting peak-hour travel time by up to 50%.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <div class="glass-card h-100 d-flex flex-column align-items-start">
+              <div class="service-icon-box icon-yellow"><i class="bi bi-cash-coin"></i></div>
+              <span class="badge badge-yellow mb-2">Clear Pricing</span>
+              <h3 class="h5 fw-bold mb-2">Honest Sample Fares</h3>
+              <p class="small mb-0">Upfront fare estimates before you confirm your ride—no hidden fees or unexpected surcharges.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <div class="glass-card h-100 d-flex flex-column align-items-start">
+              <div class="service-icon-box icon-success"><i class="bi bi-ev-front-fill"></i></div>
+              <span class="badge badge-yellow mb-2">Eco Future</span>
+              <h3 class="h5 fw-bold mb-2">Cleaner City Air</h3>
+              <p class="small mb-0">Expanding our zero-emission electric two-wheeler fleet to reduce urban congestion and carbon output.</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==========================================================================
-       Footer Section
-       ========================================================================== */ -->
+    <!-- SECTION 3 (ADDED): EMPOWERING OUR BIKE CAPTAINS -->
+    <section id="captain-community">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal-left">
+            <div class="row g-3">
+              <div class="col-12">
+                <img src="assets/images/image copy 17.png" alt="Bike taxi captains flagged off at transit hub"
+                  class="w-100 rounded-4 shadow-lg"
+                  style="height: 280px; object-fit: cover; border: 2px solid rgba(255, 107, 0, 0.35);">
+              </div>
+              <div class="col-6">
+                <img src="assets/images/image copy 6.png" alt="Smiling verified bike taxi captain"
+                  class="w-100 rounded-4 shadow" style="height: 175px; object-fit: cover;">
+              </div>
+              <div class="col-6">
+                <img src="assets/images/image copy 26.png" alt="Captain greeting passenger on city street"
+                  class="w-100 rounded-4 shadow" style="height: 175px; object-fit: cover;">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal-right">
+            <span class="section-tag"><i class="bi bi-people-fill"></i> OUR CAPTAIN COMMUNITY</span>
+            <h2 class="section-title">15,000+ Trained Captains Powering Everyday Mobility</h2>
+            <p class="mb-4">Behind every smooth ride is a vetted local captain who knows the city's fastest lanes and safest drop-off spots.</p>
+
+            <div class="d-flex flex-column gap-3 mb-4">
+              <div class="p-3 rounded-4 d-flex align-items-start gap-3"
+                style="background: var(--bg-card); border: 1px solid var(--border-color);">
+                <div class="service-icon-box mb-0"><i class="bi bi-person-badge-fill"></i></div>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">5-Point Onboarding &amp; Safety Training</h3>
+                  <p class="small text-muted mb-0">License verification, road-safety certification, and passenger courtesy workshops.</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-4 d-flex align-items-start gap-3"
+                style="background: var(--bg-card); border: 1px solid var(--border-color);">
+                <div class="service-icon-box icon-yellow mb-0"><i class="bi bi-award-fill"></i></div>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">Accident Cover &amp; Flexible Hours</h3>
+                  <p class="small text-muted mb-0">Comprehensive trip insurance and flexible shift scheduling for full-time and part-time riders.</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-4 d-flex align-items-start gap-3"
+                style="background: var(--bg-card); border: 1px solid var(--border-color);">
+                <div class="service-icon-box icon-success mb-0"><i class="bi bi-headset"></i></div>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">24/7 Captain &amp; Rider Support</h3>
+                  <p class="small text-muted mb-0">Dedicated emergency response desk and instant in-app assistance on every active route.</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="contact.html" class="btn-premium-primary"><i class="bi bi-chat-dots-fill"></i> Connect With Our Team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 (ADDED): FLEET & SUSTAINABILITY IMPACT -->
+    <section id="sustainability-impact"
+      style="background: var(--bg-card); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="text-center max-w-700 mx-auto mb-5 reveal">
+          <span class="section-tag">INNOVATION &amp; IMPACT</span>
+          <h2 class="section-title mx-auto">Building Greener, Smarter Transit Corridors</h2>
+          <p>How our two-wheeler network complements public rail and reduces single-occupancy car traffic.</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-md-6 col-lg-4 reveal">
+            <div class="service-bay-card h-100 d-flex flex-column justify-content-between">
+              <img src="assets/images/image copy 25.png" alt="Electric Roadster Two-Wheeler" class="service-bay-card-img">
+              <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                  <span class="theme-badge mb-2">Green EV Rollout</span>
+                  <h3 class="h5 fw-bold mb-2">Zero-Emission Electric Fleet</h3>
+                  <p class="small text-muted mb-0">Expanding battery-swapping EV bikes across downtown eco-zones for silent, emission-free commutes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 reveal">
+            <div class="service-bay-card h-100 d-flex flex-column justify-content-between">
+              <img src="assets/images/image copy 15.png" alt="Helmet Hygiene and Safety Gear" class="service-bay-card-img">
+              <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                  <span class="theme-badge mb-2">Safety Standards</span>
+                  <h3 class="h5 fw-bold mb-2">Weekly Gear &amp; Helmet Audits</h3>
+                  <p class="small text-muted mb-0">Regular sanitization checks, brake/tire audits, and complimentary disposable hair liners for passengers.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-12 col-lg-4 reveal">
+            <div class="service-bay-card h-100 d-flex flex-column justify-content-between">
+              <img src="assets/images/image copy 9.png" alt="Metro Station Feeder Hub" class="service-bay-card-img">
+              <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                  <span class="theme-badge mb-2">Public Transit Link</span>
+                  <h3 class="h5 fw-bold mb-2">120+ Metro Station Feeder Bays</h3>
+                  <p class="small text-muted mb-0">Seamless first-and-last-mile connections making public metro travel practical for every neighborhood.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="bg-primary text-white py-5">
+      <div class="container py-4 text-center reveal">
+        <span class="section-tag">JOIN THE MOVEMENT</span>
+        <h2 class="display-5 fw-bold text-white mb-3">Ready to Ride? Let's Get Moving!</h2>
+        <p class="text-white-50 max-w-600 mx-auto mb-4">Book your next city ride in seconds or explore our transparent
+          fare structure.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="booking.html" class="btn-premium-primary"><i class="bi bi-bicycle"></i> Book a Ride</a>
+          <a href="fares.html" class="btn-home1-contrast btn-premium-outline"><i class="bi bi-cash-stack"></i> View
+            Fares</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
   <footer class="footer-rallyx">
     <div class="container">
       <div class="row g-4">
-        <!-- Logo and info -->
         <div class="col-lg-4 col-md-6">
-          <a class="footer-logo" href="index.html">
-            <div class="brand-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z"/>
-              </svg>
-            </div>
+          <a href="index.html" class="footer-logo">
+            <div class="brand-icon"><i class="bi bi-bicycle"></i></div>
             <div class="brand-text">
-              <span class="brand-name">RoadReady RV</span>
-              <span class="brand-sub">Service Center</span>
+              <span class="brand-name">BIKE TAXI</span>
+              <span class="brand-sub">Booking App</span>
             </div>
           </a>
-          <p class="footer-desc">Certified heavy-duty RV and motorhome service center with 50-ft pull-through bays, master technicians, and comprehensive coach care.</p>
+          <p class="footer-desc">Your City. Your Ride. Your Time. Fast, safe, and affordable urban bike taxi rides
+            connecting metro hubs, offices, campuses, and neighborhoods 24/7.</p>
           <div class="footer-socials">
-            <a href="https://facebook.com" class="footer-social-link" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a>
-            <a href="https://instagram.com" class="footer-social-link" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04 1.849.222 2.428.42 2.931a3.9 3.9 0 0 0 .923 1.417 3.9 3.9 0 0 0 1.417.923c.51.198 1.09.333 1.942.372C5.555 16 5.827 16 8.001 16c2.172 0 2.44 0 3.297-.04 1.849-.039 2.428-.222 2.931-.42a3.9 3.9 0 0 0 1.417-.923 3.9 3.9 0 0 0 .923-1.417c.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8.001c0-2.172-.01-2.44-.048-3.297-.04-1.849-.222-2.428-.42-2.931a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.197-1.093-.332-1.942-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
-            <a href="https://twitter.com" class="footer-social-link" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitter-x" viewBox="0 0 16 16"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
+            <a href="#" class="footer-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
-
-        <!-- Quick Links -->
-        <div class="col-lg-2 col-md-6">
-          <h4 class="footer-title">Navigation</h4>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h3 class="footer-title">Quick Links</h3>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="home-2.html">Home 2</a></li>
-            <li><a href="booking.html">Book Service Bay</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="gallery.html">Service Gallery</a></li>
-            <li><a href="about.html">About Facility</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="fares.html">Fares &amp; Pricing</a></li>
+            <li><a href="booking.html">Book a Ride</a></li>
+            <li><a href="dashboard.html">Rider Dashboard</a></li>
+            <li><a href="login.html">Rider Login</a></li>
           </ul>
         </div>
-
-        <!-- Resources -->
-        <div class="col-lg-2 col-md-6">
-          <h4 class="footer-title">Owner Resources</h4>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h3 class="footer-title">Ride Services &amp; Safety</h3>
           <ul class="footer-links">
-            <li><a href="pricing.html">Inspection Pricing</a></li>
-            <li><a href="dashboard.html">Owner Portal</a></li>
-            <li><a href="login.html">Sign In</a></li>
-            <li><a href="register.html">Register RV</a></li>
-            <li><a href="contact.html">Roadside Dispatch</a></li>
+            <li><a href="services.html">City Commute Rides</a></li>
+            <li><a href="services.html">Office Travel Express</a></li>
+            <li><a href="services.html">College Campus Hops</a></li>
+            <li><a href="how-it-works.html#safety-guidelines">Helmet &amp; Safety Guidelines</a></li>
+            <li><a href="how-it-works.html#rider-verification">Captain Verification</a></li>
+            <li><a href="contact.html">24/7 Rider Support &amp; SOS</a></li>
           </ul>
         </div>
-
-        <!-- Newsletter -->
-        <div class="col-lg-4 col-md-6 footer-newsletter">
-          <h4 class="footer-title">RoadReady Highway Club</h4>
-          <p>Get seasonal winterization alerts, pre-trip safety checklists, recall bulletins, and exclusive service discounts for your coach.</p>
-          <form class="newsletter-form mt-4" id="newsletterForm">
-            <div class="input-group mb-3">
-              <input type="email" class="form-control" placeholder="Your email address" required aria-label="Email address">
-              <button class="newsletter-btn" type="submit" aria-label="Subscribe">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-send-fill" viewBox="0 0 16 16"><path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471z"/></svg>
-              </button>
+        <div class="col-lg-3 col-md-6">
+          <h3 class="footer-title">Contact &amp; Ride Alerts</h3>
+          <ul class="list-unstyled small text-muted mb-3">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-accent me-2"></i>240 Mobility Plaza, Downtown Transit Hub
+            </li>
+            <li class="mb-2"><i class="bi bi-telephone-fill text-accent me-2"></i>+1 (800) 555-RIDE (7433)</li>
+            <li class="mb-2"><i class="bi bi-envelope-fill text-accent me-2"></i>support@biketaxibooking.app</li>
+          </ul>
+          <form id="newsletterForm" class="newsletter-form">
+            <div class="input-group">
+              <input type="email" class="form-control" placeholder="Enter email for ride offers" required
+                aria-label="Email for ride offers">
+              <button class="newsletter-btn" type="submit" aria-label="Subscribe"><i
+                  class="bi bi-send-fill"></i></button>
             </div>
           </form>
         </div>
       </div>
-
-      <!-- Footer Bottom -->
-      <div class="row footer-bottom">
-        <div class="col-md-6 text-start mb-3 mb-md-0">
-          <span>&copy; 2026 RoadReady RV &amp; Motorhome Service Center. All rights reserved.</span>
-        </div>
-        <div class="col-md-6 text-md-end text-start">
-          <a href="contact.html" class="me-3">Privacy Policy</a>
-          <a href="contact.html">Terms of Service</a>
+      <div class="footer-bottom">
+        <div class="row align-items-center gy-2">
+          <div class="col-md-6 text-center text-md-start"><span>&copy; 2026 Bike Taxi Booking App. All rights
+              reserved.</span></div>
+          <div class="col-md-6 text-center text-md-end">
+            <a href="how-it-works.html#safety-guidelines" class="me-3">Safety Charter</a>
+            <a href="fares.html" class="me-3">Fare Policy</a>
+            <a href="contact.html">Help &amp; Support</a>
+          </div>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Back to top button -->
-  <button class="back-to-top" id="backToTop" title="Go to top" aria-label="Scroll back to top">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/></svg>
-  </button>
-
-  <!-- Bootstrap 5 Bundle CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-
-  <!-- Core Javascript -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
+
 </html>

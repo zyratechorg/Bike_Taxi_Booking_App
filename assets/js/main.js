@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RALLYX - Core JavaScript
+   Bike Taxi Booking App - Core JavaScript
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initContactForm();
   initBookingSystem();
+  initFareEstimators();
   initSkeletonLoaders();
   initNewsletterForm();
 });
@@ -21,7 +22,6 @@ function initThemeAndDirection() {
   const rtlToggleBtn = document.getElementById('rtl-toggle');
   const isHome2 = document.body.classList.contains('home-2-page');
 
-  // Load saved choices or default to light/ltr
   const savedTheme = localStorage.getItem('rallyx-theme') || 'light';
   const savedDir = localStorage.getItem('rallyx-dir') || 'ltr';
 
@@ -34,20 +34,18 @@ function initThemeAndDirection() {
     document.documentElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
     if (themeToggleBtn) {
       themeToggleBtn.innerHTML = isDark
-        ? '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-sun-fill" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></svg>'
-        : '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+        ? '<i class="bi bi-sun-fill"></i>'
+        : '<i class="bi bi-moon-stars-fill"></i>';
     }
   };
 
   applyTheme(savedTheme);
 
-  // Apply saved direction
   document.documentElement.setAttribute('dir', savedDir);
   if (rtlToggleBtn) {
     rtlToggleBtn.textContent = savedDir === 'rtl' ? 'LTR' : 'RTL';
   }
 
-  // Theme Toggle Button click handler
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
       const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
@@ -56,7 +54,6 @@ function initThemeAndDirection() {
     });
   }
 
-  // RTL Toggle Button click handler
   if (rtlToggleBtn) {
     rtlToggleBtn.addEventListener('click', () => {
       const currentDir = document.documentElement.getAttribute('dir');
@@ -74,7 +71,7 @@ function initThemeAndDirection() {
 function initNavbarScroll() {
   const navbar = document.querySelector('.navbar-rallyx');
   if (!navbar) return;
-  
+
   window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
       navbar.classList.add('scrolled');
@@ -90,22 +87,22 @@ function initNavbarScroll() {
 function initScrollReveal() {
   const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
   if (reveals.length === 0) return;
-  
+
   const observerOptions = {
     root: null,
-    threshold: 0.15,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px'
   };
-  
+
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('active');
-        observer.unobserve(entry.target); // Reveal only once
+        observer.unobserve(entry.target);
       }
     });
   }, observerOptions);
-  
+
   reveals.forEach(el => revealObserver.observe(el));
 }
 
@@ -115,7 +112,7 @@ function initScrollReveal() {
 function initBackToTop() {
   const btn = document.getElementById('backToTop');
   if (!btn) return;
-  
+
   window.addEventListener('scroll', () => {
     if (window.scrollY > 400) {
       btn.classList.add('show');
@@ -123,7 +120,7 @@ function initBackToTop() {
       btn.classList.remove('show');
     }
   });
-  
+
   btn.addEventListener('click', () => {
     window.scrollTo({
       top: 0,
@@ -138,14 +135,13 @@ function initBackToTop() {
 function initContactForm() {
   const form = document.getElementById('contactForm');
   if (!form) return;
-  
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    
-    // Simple verification
+
     let isValid = true;
     const inputs = form.querySelectorAll('input[required], textarea[required]');
-    
+
     inputs.forEach(input => {
       if (!input.value.trim()) {
         input.classList.add('is-invalid');
@@ -155,107 +151,213 @@ function initContactForm() {
         input.classList.add('is-valid');
       }
     });
-    
+
     if (isValid) {
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalText = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Sending...';
-      
-      // Simulate submission timeout
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Sending Message...';
+
       setTimeout(() => {
-        // Show success alert
         const alertHtml = `
-          <div class="alert alert-success alert-dismissible fade show border-0 rounded-4 glass-card p-4 mt-4" role="alert" style="background: rgba(20, 150, 80, 0.15); border-left: 4px solid #149650 !important;">
-            <h5 class="alert-heading text-success mb-1">Service Request Sent Successfully!</h5>
-            <p class="mb-0 text-success" style="font-size: 0.95rem;">Thank you for contacting RoadReady RV & Motorhome Service Center. Our certified service coordinators will contact you promptly.</p>
+          <div class="alert alert-success alert-dismissible fade show border-0 rounded-4 glass-card p-4 mt-4" role="alert" style="background: rgba(22, 163, 106, 0.12); border-left: 4px solid #16A36A !important;">
+            <h5 class="alert-heading fw-bold mb-1" style="color: #16A36A;"><i class="bi bi-check-circle-fill me-2"></i>Support Ticket Received!</h5>
+            <p class="mb-0" style="color: #16A36A; font-size: 0.95rem;">Thank you for contacting Bike Taxi Booking App Rider Support. Our 24/7 mobility support desk will respond to you shortly.</p>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
           </div>
         `;
-        
+
         form.insertAdjacentHTML('afterend', alertHtml);
         form.reset();
-        
-        // Remove classes
+
         inputs.forEach(input => {
           input.classList.remove('is-valid');
         });
-        
+
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
-      }, 1500);
+      }, 1200);
     }
   });
 }
 
 /* ==========================================================================
-   Court Booking Selection Logic
+   Interactive Sample Fare Estimator & Quick Ride Booking Handlers
+   ========================================================================== */
+function initFareEstimators() {
+  // 1. Hero Ride Search Form (index.html)
+  const heroSearchForm = document.getElementById('heroRideSearchForm');
+  if (heroSearchForm) {
+    heroSearchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pickup = document.getElementById('heroPickupInput')?.value.trim() || 'Downtown Metro Station';
+      const dropoff = document.getElementById('heroDropoffInput')?.value.trim() || 'Tech Park Phase 2';
+      const resultBox = document.getElementById('heroRideEstimateResult');
+      if (resultBox) {
+        resultBox.classList.remove('d-none');
+        resultBox.innerHTML = `
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 mt-3 border-top">
+            <div>
+              <span class="badge badge-yellow mb-1"><i class="bi bi-lightning-charge-fill me-1"></i>Sample Estimate</span>
+              <div class="small fw-semibold text-main">${pickup} <i class="bi bi-arrow-right mx-1 text-accent"></i> ${dropoff}</div>
+              <div class="small text-muted">Est. Pickup: 2 mins • Est. Fare: <strong class="text-accent">$4.50 – $6.20</strong></div>
+            </div>
+            <a href="booking.html" class="btn-premium-primary py-2 px-3" style="font-size: 0.85rem;">Confirm Ride <i class="bi bi-arrow-right"></i></a>
+          </div>
+        `;
+      }
+    });
+  }
+
+  // 2. Quick Ride Booking Widget (index.html)
+  const quickRideForm = document.getElementById('quickRideBookingForm');
+  if (quickRideForm) {
+    const rideCategoryInputs = quickRideForm.querySelectorAll('input[name="quickRideCategory"]');
+    const distanceSelect = document.getElementById('quickDistanceSelect');
+    const quickFareOutput = document.getElementById('quickEstimatedFareValue');
+    const quickEtaOutput = document.getElementById('quickEstimatedEtaValue');
+
+    const updateQuickFare = () => {
+      if (!quickFareOutput) return;
+      const dist = parseFloat(distanceSelect?.value || '6');
+      let rate = 0.65;
+      let base = 1.80;
+      let eta = '2 mins';
+      rideCategoryInputs.forEach(input => {
+        if (input.checked) {
+          rate = parseFloat(input.getAttribute('data-rate') || '0.65');
+          base = parseFloat(input.getAttribute('data-base') || '1.80');
+          eta = input.getAttribute('data-eta') || '2 mins';
+        }
+      });
+      const total = (base + dist * rate).toFixed(2);
+      quickFareOutput.textContent = `$${total}`;
+      if (quickEtaOutput) quickEtaOutput.textContent = eta;
+    };
+
+    rideCategoryInputs.forEach(r => r.addEventListener('change', updateQuickFare));
+    if (distanceSelect) distanceSelect.addEventListener('change', updateQuickFare);
+
+    quickRideForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      updateQuickFare();
+      const alertEl = document.getElementById('quickRideBookingFeedback');
+      if (alertEl) {
+        alertEl.classList.remove('d-none');
+      }
+    });
+  }
+
+  // 3. Dedicated Sample Fare Calculator (fares.html & pricing.html)
+  const fareCalcForm = document.getElementById('sampleFareCalculatorForm');
+  if (fareCalcForm) {
+    const calcResultCard = document.getElementById('fareCalculatorResultCard');
+    fareCalcForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pickup = document.getElementById('calcPickup')?.value.trim() || 'Central Station';
+      const destination = document.getElementById('calcDestination')?.value.trim() || 'Financial District';
+      const distance = parseFloat(document.getElementById('calcDistance')?.value || '7.5');
+      const rideTypeEl = document.getElementById('calcRideCategory');
+      const rideType = rideTypeEl ? rideTypeEl.value : 'standard';
+
+      const rates = {
+        standard: { name: 'Standard Bike', base: 1.50, perKm: 0.55, speedMinPerKm: 2.1 },
+        premium: { name: 'Premium Bike', base: 2.20, perKm: 0.75, speedMinPerKm: 1.9 },
+        priority: { name: 'Priority Pickup', base: 2.80, perKm: 0.85, speedMinPerKm: 1.7 }
+      };
+
+      const cfg = rates[rideType] || rates.standard;
+      const estFare = (cfg.base + distance * cfg.perKm).toFixed(2);
+      const estDuration = Math.max(4, Math.round(distance * cfg.speedMinPerKm));
+
+      const outRoute = document.getElementById('calcOutRoute');
+      const outDistance = document.getElementById('calcOutDistance');
+      const outDuration = document.getElementById('calcOutDuration');
+      const outFare = document.getElementById('calcOutFare');
+      const outCategory = document.getElementById('calcOutCategory');
+
+      if (outRoute) outRoute.textContent = `${pickup} → ${destination}`;
+      if (outDistance) outDistance.textContent = `${distance.toFixed(1)} km`;
+      if (outDuration) outDuration.textContent = `~${estDuration} mins`;
+      if (outFare) outFare.textContent = `$${estFare}`;
+      if (outCategory) outCategory.textContent = cfg.name;
+
+      if (calcResultCard) {
+        calcResultCard.classList.remove('d-none');
+      }
+    });
+  }
+}
+
+/* ==========================================================================
+   Ride Slot & Category Selection Logic (booking.html)
    ========================================================================== */
 function initBookingSystem() {
   const slotsContainer = document.getElementById('bookingSlotsContainer');
   if (!slotsContainer) return;
-  
+
   const slotCards = slotsContainer.querySelectorAll('.slot-card.available');
   const selectedSlotsBadge = document.getElementById('selectedSlotsCount');
   const selectedDetailsText = document.getElementById('selectedDetailsText');
   const totalAmountSpan = document.getElementById('totalAmount');
   const confirmBookingBtn = document.getElementById('confirmBookingBtn');
-  
+
   let selectedSlots = [];
-  const ratePerSlot = 100; // $100 per consultation session
-  
+
   slotCards.forEach(card => {
     card.addEventListener('click', () => {
-      const court = card.getAttribute('data-court');
-      const time = card.getAttribute('data-time');
+      const court = card.getAttribute('data-court') || 'Standard Bike';
+      const time = card.getAttribute('data-time') || 'Immediate Pickup';
+      const price = parseFloat(card.getAttribute('data-price') || '5.50');
       const slotId = `${court}-${time}`;
-      
+
       if (card.classList.contains('selected')) {
         card.classList.remove('selected');
         selectedSlots = selectedSlots.filter(slot => slot.id !== slotId);
       } else {
         card.classList.add('selected');
-        selectedSlots.push({ id: slotId, court, time });
+        selectedSlots.push({ id: slotId, court, time, price });
       }
-      
+
       updateBookingSummary();
     });
   });
-  
+
   function updateBookingSummary() {
     const count = selectedSlots.length;
-    
+
     if (selectedSlotsBadge) selectedSlotsBadge.textContent = count;
-    
+
     if (count === 0) {
-      if (selectedDetailsText) selectedDetailsText.innerHTML = '<span class="text-muted">No slots selected yet. Pick slots from the grid.</span>';
-      if (totalAmountSpan) totalAmountSpan.textContent = '0';
+      if (selectedDetailsText) selectedDetailsText.innerHTML = '<span class="text-muted">No ride slot selected yet. Select a ride category and pickup window from the grid.</span>';
+      if (totalAmountSpan) totalAmountSpan.textContent = '0.00';
       if (confirmBookingBtn) confirmBookingBtn.disabled = true;
     } else {
       let detailsHtml = '<ul class="list-unstyled mb-0">';
+      let sum = 0;
       selectedSlots.forEach(slot => {
+        sum += slot.price;
         detailsHtml += `<li class="d-flex justify-content-between align-items-center mb-2" style="font-size: 0.95rem;">
-          <span><strong>${slot.court}</strong> - ${slot.time}</span>
-          <span class="badge" style="background: rgba(232,128,36,0.15); color: var(--accent); font-weight: 500; border: 1px solid rgba(232,128,36,0.3)">$${ratePerSlot}</span>
+          <span><strong>${slot.court}</strong> • ${slot.time}</span>
+          <span class="badge" style="background: rgba(255, 107, 0, 0.14); color: var(--accent); font-weight: 700; border: 1px solid rgba(255, 107, 0, 0.3)">$${slot.price.toFixed(2)}</span>
         </li>`;
       });
       detailsHtml += '</ul>';
-      
+
       if (selectedDetailsText) selectedDetailsText.innerHTML = detailsHtml;
-      if (totalAmountSpan) totalAmountSpan.textContent = count * ratePerSlot;
+      if (totalAmountSpan) totalAmountSpan.textContent = sum.toFixed(2);
       if (confirmBookingBtn) confirmBookingBtn.disabled = false;
     }
   }
 }
 
 /* ==========================================================================
-   Remove Skeleton Screens (Simulate Loading Completed)
+   Remove Skeleton Screens
    ========================================================================== */
 function initSkeletonLoaders() {
   const skeletons = document.querySelectorAll('.skeleton-wrapper');
   if (skeletons.length === 0) return;
-  
-  // Wait 1.2s to simulate asset loading, then swap skeleton layouts for full elements
+
   setTimeout(() => {
     skeletons.forEach(el => {
       const skeleton = el.querySelector('.skeleton-loader');
@@ -263,7 +365,7 @@ function initSkeletonLoaders() {
       if (skeleton) skeleton.classList.add('d-none');
       if (content) content.classList.remove('d-none');
     });
-  }, 1200);
+  }, 800);
 }
 
 /* ==========================================================================
@@ -272,21 +374,22 @@ function initSkeletonLoaders() {
 function initNewsletterForm() {
   const form = document.getElementById('newsletterForm');
   if (!form) return;
-  
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const input = e.target.querySelector('input');
     const btn = e.target.querySelector('button');
-    
+
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="width:12px; height:12px;"></span>';
-    
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="width:14px; height:14px;"></span>';
+
     setTimeout(() => {
       input.value = '';
-      input.placeholder = 'Subscribed successfully!';
-      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>';
-      btn.style.backgroundColor = '#149650';
+      input.placeholder = 'Subscribed to Ride Alerts!';
+      btn.innerHTML = '<i class="bi bi-check-lg"></i>';
+      btn.style.backgroundColor = '#16A36A';
+      btn.style.borderColor = '#16A36A';
       btn.style.color = '#FFFFFF';
-    }, 1000);
+    }, 800);
   });
 }

@@ -1,53 +1,69 @@
 /* ==========================================================================
-   RoadReady RV & Motorhome Service Center - Dark Mode Stylesheet
+   Bike Taxi Booking App - Dark Mode Stylesheet
    ========================================================================== */
 
 /* Overrides root variables when dark-mode class is active on body */
-body.dark-mode, [data-bs-theme="dark"] {
-  --bg-main: #0B131E;          /* Deep Highway Slate-Black */
-  --bg-card: rgba(18, 30, 49, 0.75);
-  --bg-navbar: rgba(11, 19, 30, 0.92);
-  --border-color: rgba(255, 255, 255, 0.08);
-  --text-main: #F8FAFC;        /* Soft Road White */
-  --text-muted: #94A3B8;       /* Muted Slate Gray */
-  --accent: #F59E0B;           /* Vibrant Amber Gold */
-  --accent-rgb: 245, 158, 11;
-  --electric-blue: #38BDF8;    /* Road Azure Glow */
-  --electric-blue-rgb: 56, 189, 248;
-  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 8px 32px 0 rgba(245, 158, 11, 0.06);
-  
-  /* Brighten text colors slightly for high contrast */
+body.dark-mode,
+[data-bs-theme="dark"] {
+  --bg-main: #111318;
+  /* Deep Urban Charcoal-Black */
+  --bg-card: #17191F;
+  /* Secondary Color: Deep Charcoal Surface */
+  --bg-navbar: rgba(23, 25, 31, 0.95);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --text-main: #F7F8FA;
+  /* Crisp Light Heading Text */
+  --text-muted: #9BA3B0;
+  /* Muted Urban Gray */
+  --accent: #FF6B00;
+  /* Electric Orange */
+  --accent-rgb: 255, 107, 0;
+  --accent-yellow: #FFC928;
+  /* Bright Yellow */
+  --electric-blue: #FF6B00;
+  --electric-blue-rgb: 255, 107, 0;
+  --glass-border: 1px solid rgba(255, 255, 255, 0.09);
+  --glass-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.4);
+
   color-scheme: dark;
 }
 
 /* Specific Dark Mode Enhancements */
 body.dark-mode .navbar-rallyx {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 body.dark-mode .glass-card {
-  background: rgba(18, 30, 49, 0.65);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  background: #17191F;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.38);
 }
 
 body.dark-mode .glass-card:hover {
-  background: rgba(18, 30, 49, 0.85);
-  border-color: rgba(245, 158, 11, 0.35); /* Amber glow on hover */
-  box-shadow: 0 20px 40px rgba(245, 158, 11, 0.06);
+  background: #1C1F26;
+  border-color: rgba(255, 107, 0, 0.45);
+  box-shadow: 0 20px 40px rgba(255, 107, 0, 0.08);
 }
 
-/* Forms styling in Dark Mode */
+body.dark-mode .hero-booking-card {
+  background: #17191F;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #F7F8FA;
+}
+
+body.dark-mode .hero-booking-card .form-control,
+body.dark-mode .hero-booking-card .form-select,
 body.dark-mode .form-control,
 body.dark-mode .form-select {
-  background-color: rgba(15, 23, 42, 0.8);
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: #111318;
+  border-color: rgba(255, 255, 255, 0.14);
   color: var(--text-main);
 }
 
+body.dark-mode .hero-booking-card .form-control:focus,
+body.dark-mode .hero-booking-card .form-select:focus,
 body.dark-mode .form-control:focus,
 body.dark-mode .form-select:focus {
-  background-color: rgba(15, 23, 42, 0.95);
+  background-color: #17191F;
   border-color: var(--accent);
   color: var(--text-main);
 }
@@ -55,54 +71,41 @@ body.dark-mode .form-select:focus {
 /* Tables and Calendars in Dark Mode */
 body.dark-mode .table {
   color: var(--text-main);
-  border-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 body.dark-mode .table-hover tbody tr:hover {
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(255, 255, 255, 0.03);
   color: var(--text-main);
 }
 
-/* Calendar Date Selector overrides */
 body.dark-mode .calendar-day {
-  background: rgba(18, 30, 49, 0.6);
-  border-color: rgba(255, 255, 255, 0.06);
+  background: #17191F;
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 body.dark-mode .calendar-day.active {
   background: var(--accent);
-  color: #0F172A;
-}
-
-body.dark-mode .calendar-day.disabled {
-  background: rgba(18, 30, 49, 0.25);
-  color: rgba(255, 255, 255, 0.18);
-}
-
-/* Custom cards or labels override */
-body.dark-mode .slot-card.booked {
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.3);
-  border-color: transparent;
+  color: #FFFFFF;
 }
 
 body.dark-mode .slot-card.available {
-  background: rgba(245, 158, 11, 0.05);
-  border-color: rgba(245, 158, 11, 0.2);
+  background: rgba(255, 107, 0, 0.06);
+  border-color: rgba(255, 107, 0, 0.25);
   color: var(--text-main);
 }
 
 body.dark-mode .slot-card.selected {
   background: var(--accent);
-  color: #0F172A;
+  color: #FFFFFF;
   border-color: var(--accent);
 }
 
 /* Modal and Offcanvas adjustments */
 body.dark-mode .modal-content,
 body.dark-mode .offcanvas {
-  background-color: #0B131E;
-  border-color: rgba(255, 255, 255, 0.08);
+  background-color: #17191F;
+  border-color: rgba(255, 255, 255, 0.1);
   color: var(--text-main);
 }
 
@@ -111,68 +114,29 @@ body.dark-mode .modal-footer {
   border-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Breadcrumbs override */
-body.dark-mode .breadcrumb-item.active {
-  color: var(--accent);
-}
-
-/* Tab controls override */
-body.dark-mode .nav-tabs {
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-body.dark-mode .nav-tabs .nav-link.active {
-  background-color: var(--bg-main);
-  border-color: rgba(255, 255, 255, 0.08) rgba(255, 255, 255, 0.08) transparent;
-  color: var(--accent);
-}
-
-/* Scrollbar styling in dark mode */
-body.dark-mode::-webkit-scrollbar-track {
-  background: #0B131E;
-}
-
-body.dark-mode::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border: 3px solid #0B131E;
-}
-
-body.dark-mode::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
-}
-
-/* ==========================================================================
-   Dashboard Sidebar — Dark Mode
-   ========================================================================== */
+/* Dashboard Sidebar — Dark Mode */
 body.dark-mode .dashboard-sidebar {
-  background: var(--bg-navbar);         /* Matches dark navbar */
-  border-right-color: rgba(255, 255, 255, 0.06);
-  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.35);
+  background: #17191F;
+  border-right-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.4);
 }
 
 body.dark-mode .dashboard-sidebar .dashboard-sidebar-link {
-  color: rgba(248, 250, 252, 0.6);
+  color: rgba(247, 248, 250, 0.68);
 }
 
 body.dark-mode .dashboard-sidebar .dashboard-sidebar-link:hover,
 body.dark-mode .dashboard-sidebar .dashboard-sidebar-link.active {
   color: var(--accent);
-  background: rgba(245, 158, 11, 0.08);
+  background: rgba(255, 107, 0, 0.12);
   border-left-color: var(--accent);
 }
 
-body.dark-mode .dashboard-sidebar .dashboard-sidebar-link.active {
-  background: rgba(245, 158, 11, 0.12);
-  font-weight: 600;
-}
-
-/* Ensure text-muted matches custom theme variable in dark mode for WCAG AA compliance */
 body.dark-mode .text-muted,
 [data-bs-theme="dark"] .text-muted {
   color: var(--text-muted) !important;
 }
 
-/* Dark Mode Overrides for Navigation and Buttons */
 body.dark-mode .navbar-rallyx .nav-link:hover,
 body.dark-mode .navbar-rallyx .nav-link.active {
   color: var(--accent);
@@ -182,7 +146,7 @@ body.dark-mode .btn-premium-primary,
 body.dark-mode .btn-premium-secondary,
 body.dark-mode .btn-hero-primary {
   background-color: var(--accent) !important;
-  color: #0F172A !important;
+  color: #FFFFFF !important;
   border-color: var(--accent) !important;
   font-weight: 700 !important;
 }
@@ -190,221 +154,88 @@ body.dark-mode .btn-hero-primary {
 body.dark-mode .btn-premium-primary:hover,
 body.dark-mode .btn-premium-secondary:hover,
 body.dark-mode .btn-hero-primary:hover {
-  background-color: #FCD34D !important;
-  border-color: #FCD34D !important;
-  color: #0F172A !important;
-  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.45) !important;
+  background-color: #FF8533 !important;
+  border-color: #FF8533 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 12px 28px rgba(255, 107, 0, 0.45) !important;
 }
 
 body.dark-mode .btn-premium-outline {
-  color: #F8FAFC !important;
+  color: #F7F8FA !important;
   border-color: rgba(255, 255, 255, 0.35) !important;
 }
 
 body.dark-mode .btn-premium-outline:hover {
-  color: #0F172A !important;
+  color: #FFFFFF !important;
   background-color: var(--accent) !important;
   border-color: var(--accent) !important;
-  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.4) !important;
 }
 
-/* Facility specification badges in Dark Mode */
 body.dark-mode .facility-spec-tag {
-  background: rgba(245, 158, 11, 0.18) !important;
-  border-color: rgba(245, 158, 11, 0.45) !important;
-  color: #FCD34D !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  background: rgba(255, 107, 0, 0.16) !important;
+  border-color: rgba(255, 107, 0, 0.4) !important;
+  color: var(--accent-yellow) !important;
 }
 
-body.dark-mode .facility-spec-tag:hover {
-  background: rgba(245, 158, 11, 0.28) !important;
-  border-color: #FCD34D !important;
+body.dark-mode .dropdown-menu {
+  background-color: #17191F !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-body.dark-mode .facility-spec-tag svg {
-  fill: #FCD34D !important;
+body.dark-mode .dropdown-item {
+  color: #F7F8FA !important;
 }
 
-body.dark-mode .navbar-rallyx .dropdown-menu .dropdown-item,
-[data-bs-theme="dark"] .navbar-rallyx .dropdown-menu .dropdown-item,
-body.dark-mode .dropdown-item,
-[data-bs-theme="dark"] .dropdown-item {
-  color: #F8FAFC !important;
-}
-
-body.dark-mode .navbar-rallyx .dropdown-menu .dropdown-item:hover,
-[data-bs-theme="dark"] .navbar-rallyx .dropdown-menu .dropdown-item:hover,
-body.dark-mode .dropdown-item:hover,
-[data-bs-theme="dark"] .dropdown-item:hover {
-  background: rgba(245, 158, 11, 0.18) !important;
+body.dark-mode .dropdown-item:hover {
+  background: rgba(255, 107, 0, 0.18) !important;
   color: var(--accent) !important;
 }
 
-body.dark-mode .navbar-rallyx .dropdown-menu .dropdown-item.active,
-[data-bs-theme="dark"] .navbar-rallyx .dropdown-menu .dropdown-item.active,
-body.dark-mode .dropdown-item.active,
-[data-bs-theme="dark"] .dropdown-item.active {
-  background-color: var(--accent) !important;
-  color: #0F172A !important;
-  font-weight: 600 !important;
-}
-
-/* Visible Custom Scrollbar for Dashboard & Responsive Tables in Dark Mode */
-body.dark-mode .table-responsive,
-[data-bs-theme="dark"] .table-responsive {
-  scrollbar-color: var(--accent) rgba(255, 255, 255, 0.08) !important;
-}
-
-body.dark-mode .table-responsive::-webkit-scrollbar-track,
-[data-bs-theme="dark"] .table-responsive::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.06) !important;
-}
-
-body.dark-mode .table-responsive::-webkit-scrollbar-thumb,
-[data-bs-theme="dark"] .table-responsive::-webkit-scrollbar-thumb {
-  background: var(--accent) !important;
-}
-
-body.dark-mode .table-responsive::-webkit-scrollbar-thumb:hover,
-[data-bs-theme="dark"] .table-responsive::-webkit-scrollbar-thumb:hover {
-  background: #fbbf24 !important;
-}
-
-/* Dark Mode Hero Overlays contrast corrections */
-body.dark-mode .hero-classic-overlay,
-body.dark-mode .page-hero-overlay {
-  background: linear-gradient(90deg, 
-    rgba(11, 19, 30, 0.94) 0%, 
-    rgba(11, 19, 30, 0.65) 60%, 
-    rgba(245, 158, 11, 0.12) 100%
-  ) !important;
-}
-
-body.dark-mode.home-2-page .hero-luxury-overlay {
-  background: linear-gradient(180deg, 
-    rgba(11, 19, 30, 0.55) 0%, 
-    rgba(11, 19, 30, 0.88) 100%
-  ) !important;
-}
-
-/* Dark Mode Active Header Link Border */
-body.dark-mode .navbar-rallyx .nav-link.active {
-  border-color: var(--accent) !important;
-  color: var(--accent) !important;
-}
-
-body.dark-mode .navbar-rallyx .nav-link:hover {
-  color: var(--accent) !important;
-}
-
-/* Amber outline border for utility buttons in dark mode */
 body.dark-mode .utility-btn {
-  border: 1.5px solid var(--accent) !important;
-  color: var(--accent) !important;
-  background: rgba(245, 158, 11, 0.08) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.2) !important;
+  color: #F7F8FA !important;
+  background: rgba(255, 255, 255, 0.05) !important;
 }
 
 body.dark-mode .utility-btn:hover {
   background: var(--accent) !important;
-  color: var(--bg-main) !important;
+  color: #FFFFFF !important;
   border-color: var(--accent) !important;
 }
 
-/* High contrast overrides for text-primary and bg-primary in dark mode */
-body.dark-mode .text-primary {
-  color: var(--accent) !important;
-}
-body.dark-mode .bg-primary {
-  background-color: var(--accent) !important;
-}
-
-/* Maintain dark highway navy background for primary sections in dark mode */
 body.dark-mode section.bg-primary {
-  background-color: var(--primary) !important;
+  background-color: #17191F !important;
 }
 
-/* High contrast override for section-tag in dark mode */
-body.dark-mode .section-tag {
-  color: var(--accent) !important;
-}
-
-body.dark-mode .hero-classic .section-tag,
-body.dark-mode .hero-luxury .section-tag,
-body.dark-mode .page-hero .section-tag {
-  background: rgba(11, 19, 30, 0.88) !important;
-  border-color: rgba(245, 158, 11, 0.6) !important;
-  color: var(--accent) !important;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4) !important;
-}
-
-/* Ensure high contrast for section tags inside dark primary sections */
-body.dark-mode section.bg-primary .section-tag {
-  color: #FCD34D !important;
-}
-
-body.dark-mode section.bg-primary .btn-premium-primary,
-body.dark-mode section.bg-primary .btn-premium-secondary {
-  background-color: var(--accent) !important;
-  color: #0F172A !important;
-  border: 2px solid var(--accent) !important;
-  font-weight: 700 !important;
-  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4) !important;
-}
-
-body.dark-mode section.bg-primary .btn-premium-primary:hover,
-body.dark-mode section.bg-primary .btn-premium-secondary:hover {
-  background-color: #FCD34D !important;
-  border-color: #FCD34D !important;
-  color: #0F172A !important;
-}
-
-body.dark-mode section.bg-primary .btn-home1-contrast {
-  color: #FFFFFF !important;
-  border: 2px solid rgba(255, 255, 255, 0.85) !important;
-  background: transparent !important;
-  font-weight: 600 !important;
-}
-
-body.dark-mode section.bg-primary .btn-home1-contrast:hover {
-  background: #FFFFFF !important;
-  color: #0F172A !important;
-  border-color: #FFFFFF !important;
-}
-
-/* Table badges styling in dark mode */
-body.dark-mode .table .badge.bg-primary.text-primary {
-  background-color: rgba(245, 158, 11, 0.15) !important;
-  color: var(--accent) !important;
-}
-body.dark-mode .table .badge.bg-secondary.text-secondary {
-  background-color: rgba(148, 163, 184, 0.15) !important;
-  color: var(--text-muted) !important;
-}
-
-/* High contrast theme badges for Service Categories in Dark Mode */
-body.dark-mode .theme-badge-secondary {
-  background-color: var(--primary) !important;
-  color: var(--text-light) !important;
-  border: 1px solid var(--primary) !important;
-}
-body.dark-mode .theme-badge-primary {
-  background-color: var(--primary) !important;
-  color: var(--text-light) !important;
-}
-body.dark-mode .theme-badge-accent {
-  background-color: var(--primary) !important;
-  color: var(--text-light) !important;
-}
+body.dark-mode .theme-badge,
+body.dark-mode .theme-badge-secondary,
+body.dark-mode .theme-badge-primary,
+body.dark-mode .theme-badge-accent,
 body.dark-mode .theme-badge-info {
-  background-color: var(--primary) !important;
-  color: var(--text-light) !important;
+  background: rgba(255, 107, 0, 0.18) !important;
+  color: var(--accent-yellow) !important;
+  border-color: rgba(255, 107, 0, 0.4) !important;
 }
 
-/* Better contrast for primary outline buttons in dark mode (e.g. Dashboard actions) */
-body.dark-mode .btn-outline-primary {
-  --bs-btn-color: #60A5FA;
-  --bs-btn-border-color: #60A5FA;
-  --bs-btn-hover-color: #0F172A;
-  --bs-btn-hover-bg: #60A5FA;
-  --bs-btn-hover-border-color: #60A5FA;
+body.dark-mode .faq-accordion .accordion-item {
+  background: #17191F;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .faq-accordion .accordion-button {
+  color: #F7F8FA;
+}
+
+body.dark-mode .faq-accordion .accordion-button::after {
+  filter: invert(1) brightness(0.85);
+}
+
+body.dark-mode .bg-light {
+  background-color: #1C1F26 !important;
+  color: #F7F8FA !important;
+}
+
+body.dark-mode .bg-white {
+  background-color: #17191F !important;
+  color: #F7F8FA !important;
 }

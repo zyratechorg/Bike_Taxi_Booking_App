@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RALLYX - RTL Support Stylesheet
+   Bike Taxi Booking App - RTL Support Stylesheet
    ========================================================================== */
 
 /* Overrides when dir="rtl" is set on html or rtl-mode class on body */
@@ -97,14 +97,13 @@
 [dir="rtl"] .newsletter-form .form-control {
   border-radius: 0 50px 50px 0;
   border-left: none;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid var(--border-color);
 }
 
 [dir="rtl"] .newsletter-btn {
   border-radius: 50px 0 0 50px;
 }
 
-/* Footer bottom: fix alignment in RTL so copyright stays readable */
 [dir="rtl"] .accordion-button::after {
   margin-left: 0;
   margin-right: auto;
@@ -125,7 +124,7 @@
 }
 
 /* Fix Bootstrap 5 input-group physical properties in RTL mode */
-[dir="rtl"] .input-group > :not(:first-child) {
+[dir="rtl"] .input-group> :not(:first-child) {
   margin-left: 0 !important;
   margin-right: -1px !important;
   border-top-right-radius: 0 !important;
@@ -134,7 +133,7 @@
   border-bottom-left-radius: var(--bs-border-radius, 0.375rem) !important;
 }
 
-[dir="rtl"] .input-group > :not(:last-child) {
+[dir="rtl"] .input-group> :not(:last-child) {
   border-top-left-radius: 0 !important;
   border-bottom-left-radius: 0 !important;
   border-top-right-radius: var(--bs-border-radius, 0.375rem) !important;
@@ -144,23 +143,7 @@
 /* Navbar Dropdown Caret Spacing for RTL */
 [dir="rtl"] .navbar-rallyx .dropdown-toggle::after {
   margin-left: 0 !important;
-  margin-right: 0.55rem !important;
-}
-
-/* ==========================================================================
-   Hero Section (Home 1) - RTL Button Alignment
-   ========================================================================== */
-
-/* Center button group in Home 1 hero section in RTL mode */
-[dir="rtl"] .hero-classic .justify-content-lg-start,
-[dir="rtl"] .hero-classic .d-sm-flex {
-  justify-content: center !important;
-}
-
-/* Hero description paragraph: center margin in RTL mode */
-[dir="rtl"] .hero-classic .desc.ms-lg-0 {
-  margin-right: auto !important;
-  margin-left: auto !important;
+  margin-right: 0.45rem !important;
 }
 
 /* Fix Bootstrap physical text alignment classes in RTL mode */
@@ -178,61 +161,12 @@
   text-align: left !important;
 }
 
-/* ==========================================================================
-   Home 2 Visual Arena & Interior Design Experience Section - RTL Alignments
-   ========================================================================== */
-
-[dir="rtl"] .home-2-gallery-header .text-md-end {
-  text-align: end !important;
-}
-
-/* ==========================================================================
-   Bootstrap Modal - RTL Fix (Secure Checkout & all modals)
-   ========================================================================== */
-
-/* Reverse the modal-header flex direction so the × close button sits on
-   the left (logical start in RTL) and the title sits on the right */
 [dir="rtl"] .modal-header {
   flex-direction: row-reverse;
 }
 
-/* Reset the close button margin so it doesn't add unwanted space */
 [dir="rtl"] .modal-header .btn-close {
   margin: 0;
   margin-left: auto;
   margin-right: 0;
-}
-
-/* ==========================================================================
-   Strict RTL Alignment for Mobile & Tablet View
-   ========================================================================== */
-@media (max-width: 991.98px) {
-  /* Force text to right alignment */
-  [dir="rtl"],
-  [dir="rtl"] body,
-  [dir="rtl"] .text-center,
-  [dir="rtl"] .text-sm-center,
-  [dir="rtl"] .text-md-center,
-  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6,
-  [dir="rtl"] p, [dir="rtl"] ul, [dir="rtl"] ol {
-    text-align: right !important;
-  }
-
-  /* Force flex contents to start from right */
-  [dir="rtl"] .justify-content-center,
-  [dir="rtl"] .justify-content-sm-center,
-  [dir="rtl"] .justify-content-md-center {
-    justify-content: flex-start !important;
-  }
-
-  [dir="rtl"] .align-items-center {
-    /* If flex-direction is column, align items controls the horizontal alignment */
-    align-items: flex-start !important;
-  }
-
-  /* Reset auto margins for block level centering */
-  [dir="rtl"] .mx-auto {
-    margin-right: 0 !important;
-    margin-left: auto !important;
-  }
 }

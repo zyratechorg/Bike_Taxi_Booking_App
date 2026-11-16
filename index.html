@@ -1,650 +1,877 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-bs-theme="light">
+<html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="RoadReady RV & Motorhome Service Center offers master certified RV repairs, routine maintenance, appliance diagnosis, all-weather winterization, and off-grid solar upgrades.">
-  <meta name="keywords" content="RV repair, motorhome service center, camper van maintenance, RV winterization, RV appliance repair, Airstream service, Winnebago repair, RV roof reseal">
-  <meta name="author" content="RoadReady RV & Motorhome Service Center">
-  <title>RoadReady - RV & Motorhome Service Center</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E88024'><path d='M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z'/></svg>">
+  <title>Bike Taxi Booking App | Your City. Your Ride. Your Time.</title>
+  <meta name="description"
+    content="Beat the traffic and reach your destination faster with reliable, affordable bike taxi rides. Book your ride in seconds and travel smarter.">
+  <meta name="keywords"
+    content="bike taxi booking app, urban bike taxi, city commute, motorcycle ride hailing, fast pickup bike ride, affordable bike taxi">
 
-  <!-- Google Fonts - Outfit -->
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23FF6B00'><path d='M4 4.5a.5.5 0 0 1 .5-.5H6a.5.5 0 0 1 0 1v.5h4.14l.386-1.158A.5.5 0 0 1 11 4h1a.5.5 0 0 1 0 1h-.64l-.311.935.807 1.29a3 3 0 1 1-.848.53l-.508-.812-2.076 3.322A.5.5 0 0 1 8 10.5H5.959a3 3 0 1 1-1.815-3.274L5 5.856V5h-.5a.5.5 0 0 1-.5-.5zm1.5 2.443-.508.814c.5.444.85 1.054.967 1.743h1.139L5.5 6.943zM8 9.057 9.598 6.5H6.402L8 9.057zM4.937 9.5a1.997 1.997 0 0 0-.487-.877l-.548.877h1.035zM3.603 8.092A2 2 0 1 0 4.937 10.5H3a.5.5 0 0 1-.424-.765l1.027-1.643zm7.947.53a2 2 0 1 0 .848-.53l1.026 1.643a.5.5 0 1 1-.848.53L11.55 8.623z'/></svg>">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
 
-  <!-- Bootstrap 5.3.3 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap 5.3.2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <!-- Custom Stylesheets -->
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/dark-mode.css">
   <link rel="stylesheet" href="assets/css/rtl.css">
-
-  <!-- JSON-LD Structured Data for Local Automotive / RV Repair Business -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoRepair",
-    "name": "RoadReady RV & Motorhome Service Center",
-    "image": "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1200&q=80",
-    "@id": "https://roadreadyrv.com/#business",
-    "url": "https://roadreadyrv.com",
-    "telephone": "+1-555-789-2273",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "742 Interstate Parkway",
-      "addressLocality": "Flagstaff",
-      "addressRegion": "AZ",
-      "postalCode": "86001",
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 35.1983,
-      "longitude": -111.6513
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "07:30",
-      "closes": "18:00"
-    }
-  }
-  </script>
 </head>
+
 <body>
 
-  <!-- ==========================================================================
-       Header / Navigation Bar
-       ========================================================================== */ -->
-  <nav class="navbar navbar-expand-lg fixed-top navbar-rallyx">
-    <div class="container">
-      <!-- Logo -->
-      <a class="navbar-brand navbar-brand-logo" href="index.html">
-        <div class="brand-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">RoadReady</span>
-          <span class="brand-sub">RV & Motorhome Service</span>
-        </div>
-      </a>
-
-      <!-- Mobile Toggle -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-bar"></span>
-        <span class="navbar-toggler-bar"></span>
-        <span class="navbar-toggler-bar"></span>
-      </button>
-
-      <!-- Navigation Links -->
-      <div class="collapse navbar-collapse navbar-collapse-mobile" id="mainNavbar">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Home
-            </a>
-            <ul class="dropdown-menu border-0 shadow-sm glass-card p-2">
-              <li><a class="dropdown-item rounded-3 py-2 active" href="index.html">Home</a></li>
-              <li><a class="dropdown-item rounded-3 py-2" href="home-2.html">Home 2</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="about.html">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="services.html">Services</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="gallery.html">Gallery</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="pricing.html">Pricing</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="booking.html">Book Bay</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="contact.html">Contact</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="dashboard.html">Dashboard</a>
-          </li>
-        </ul>
-
-        <!-- Right Side Utility Controls & CTAs -->
-        <div class="d-flex align-items-center gap-3 flex-wrap">
-          <!-- RTL Switcher -->
-          <button class="utility-btn font-monospace" id="rtl-toggle" title="Toggle Text Direction" aria-label="Toggle RTL direction">RTL</button>
-          
-          <!-- Theme Toggle -->
-          <button class="utility-btn" id="theme-toggle" title="Toggle Light/Dark Mode" aria-label="Toggle dark mode">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          </button>
-
-          <!-- Login (Secondary CTA) -->
-          <a href="login.html" class="btn-premium-primary">Login</a>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ==========================================================================
-       Hero Section
-       ========================================================================== */ -->
-  <section class="hero-classic">
-    <div class="hero-classic-overlay"></div>
-    <div class="container hero-classic-content">
-      <div class="row align-items-center py-5" style="min-height: calc(100vh - var(--header-height));">
-        <div class="col-lg-7 text-center text-lg-start reveal-left active">
-          <span class="section-tag">RV & Motorhome Service Expertise</span>
-          <h1 class="headline">Keep Your Journey Moving.<br>Master RV Craft.<br>Stay <span>Road-Ready</span></h1>
-          <p class="desc mb-5 mx-auto ms-lg-0">Certified RVDA/RVIA Master Technicians providing 50-point pre-trip safety audits, warranty repair, generator tune-ups, appliance diagnostics, and complete coach overhauls in our 50-ft pull-through service bays.</p>
-          <div class="d-grid d-sm-flex gap-3 justify-content-center justify-content-lg-start">
-            <a href="booking.html" class="btn-hero-primary py-3 px-4 pulse-button justify-content-center">Book Service Bay <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg></a>
-            <a href="services.html" class="btn-hero-secondary py-3 px-4 justify-content-center">Explore Services</a>
+  <!-- Header & Navigation -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-rallyx" aria-label="Main Navigation">
+      <div class="container">
+        <!-- Brand Logo -->
+        <a class="navbar-brand navbar-brand-logo" href="index.html">
+          <div class="brand-icon">
+            <i class="bi bi-bicycle"></i>
           </div>
-        </div>
-        <div class="col-lg-5 hero-classic-img-col mt-5 mt-lg-0 reveal-right active">
-          <!-- Hero Image Frame -->
-          <div class="hero-classic-img-frame position-relative">
-            <img src="assets/images/rv_service_center_hero.jpg" alt="RoadReady RV & Motorhome Service Center Workshop" loading="eager">
-            <!-- Floating Service Bay Status Badge -->
-            <div class="position-absolute bottom-0 start-0 m-3 p-3 rounded-4 glass-card border-0 d-flex align-items-center gap-3 shadow-lg" style="background: rgba(15, 39, 68, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(232, 128, 36, 0.4) !important;">
-              <div class="rounded-circle p-2 d-flex align-items-center justify-content-center" style="background: rgba(232, 128, 36, 0.2); color: var(--accent); width: 42px; height: 42px; flex-shrink: 0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3c0-.552-.448-1-1-1a.998.998 0 0 0-.707.293L11.65 4.936l-2.64-2.64A1 1 0 0 1 8.717 1.587V1.52a1 1 0 0 0-.419-.816L5.217 0H1zm1.5 1.5.834.834a1 1 0 0 0 .708.293h.334l2.125 2.125-.707.707-2.125-2.125v-.334a1 1 0 0 0-.293-.708L2.5 1.5z"/></svg>
-              </div>
-              <div>
-                <div class="text-white fw-bold small">12 Active 50-Ft Service Bays</div>
-                <div class="small" style="color: #FCD34D;">RVDA/RVIA Master Techs on Duty</div>
-              </div>
-            </div>
+          <div class="brand-text">
+            <span class="brand-name">BIKE TAXI</span>
+            <span class="brand-sub">Booking App</span>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </a>
 
-  <!-- ==========================================================================
-       Why Choose RoadReady
-       ========================================================================== */ -->
-  <section class="bg-light-subtle">
-    <div class="container">
-      <!-- Why Choose Us Header -->
-      <div class="row text-center mb-5 justify-content-center reveal">
-        <div class="col-lg-6">
-          <span class="section-tag">Why Choose Us</span>
-          <h2 class="section-title mx-auto">Engineered for the Open Highway</h2>
-          <p class="lead">Built from the ground up to support Class A diesel pushers, Class B/C coaches, and 5th wheels with master diagnostics, genuine OEM parts, and certified care.</p>
-        </div>
-      </div>
+        <!-- Mobile Hamburger Button -->
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+          aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-bar"></span>
+          <span class="navbar-toggler-bar"></span>
+          <span class="navbar-toggler-bar"></span>
+        </button>
 
-      <div class="row g-4">
-        <!-- Feature 1 -->
-        <div class="col-lg-4 reveal">
-          <div class="glass-card p-0 overflow-hidden h-100 text-center d-flex flex-column justify-content-between">
-            <div>
-              <div class="why-choose-us-img" style="background-image: url('https://faracerv.com/wp-content/uploads/2025/10/rv-repair-fullerton-farace-automotive-1024x569.png');"></div>
-              <div class="px-4">
-                <h3 class="h4 mb-3" style="font-weight:600;">50-Ft Pull-Through Bays</h3>
-                <p>Oversized high-clearance service bays equipped with 50-ton hydraulic lifts for effortless pull-through access for large motorhomes and triple-axle toy haulers.</p>
-              </div>
-            </div>
-            <div class="pb-4"></div>
-          </div>
-        </div>
-
-        <!-- Feature 2 -->
-        <div class="col-lg-4 reveal">
-          <div class="glass-card p-0 overflow-hidden h-100 text-center d-flex flex-column justify-content-between">
-            <div>
-              <div class="why-choose-us-img" style="background-image: url('https://csuxjmfbwmkxiegfpljm.supabase.co/storage/v1/object/public/blog-images/organization-12764/1774063678097_Technician-repairing-RV-fiberglass-on-garage-floor.jpeg');"></div>
-              <div class="px-4">
-                <h3 class="h4 mb-3" style="font-weight:600;">Paint Master Techs</h3>
-                <p>Factory-certified technicians across Cummins Onan, Dometic, Coleman-Mach, Lippert hydraulics, and Dexter Axles for bumper-to-bumper expertise.</p>
-              </div>
-            </div>
-            <div class="pb-4"></div>
-          </div>
-        </div>
-
-        <!-- Feature 3 -->
-        <div class="col-lg-4 reveal">
-          <div class="glass-card p-0 overflow-hidden h-100 text-center d-flex flex-column justify-content-between">
-            <div>
-              <div class="why-choose-us-img" style="background-image: url('https://cdn.shortpixel.ai/spai/q_glossy+ret_img+to_webp/www.karvrepair.com/wp-content/uploads/inspections-preventive-maintenance-2-1024x687.jpg');"></div>
-              <div class="px-4">
-                <h3 class="h4 mb-3" style="font-weight:600;">Digital Owner Portal</h3>
-                <p>Track maintenance history by vehicle, review itemized service estimates, monitor warranty status, and manage invoices directly on your smartphone.</p>
-              </div>
-            </div>
-            <div class="pb-4"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Specialized Service Bays Showcase
-       ========================================================================== */ -->
-  <section>
-    <div class="container">
-      <div class="row align-items-center mb-5 reveal">
-        <div class="col-md-6 text-center text-md-start">
-          <span class="section-tag">Dedicated Work Bays</span>
-          <h2 class="section-title">Specialized Care for Every Rig</h2>
-        </div>
-        <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
-          <p class="mb-0">Whether you drive a 45-foot luxury diesel pusher, a versatile camper van, or tow a heavy-duty fifth wheel, our technicians are equipped with factory tooling.</p>
-        </div>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-lg-6 reveal-left">
-          <div class="glass-card p-0 overflow-hidden border-0 shadow-lg h-100 d-flex flex-column">
-            <!-- Facility Image -->
-            <div class="position-relative overflow-hidden" style="height: 350px; background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8Hk9fmLuMK6OoPygFLNjQtZpBP8vsQKBt2EbRvRsfVg&s=10') center/cover no-repeat;">
-              <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(15,39,68,0.7);"></div>
-              <div class="position-absolute top-50 start-50 translate-middle text-white text-center w-100" style="z-index: 2;">
-                <h4 style="font-weight: 550; color: #FDFBF7;">Motorhome Chassis & Powertrain Bay</h4>
-                <p class="small text-white-50 mb-0" style="letter-spacing: 0.3px;">Capacity: Class A, B, C & Sprinter Vans | 50-Ton Heavy Lifts</p>
-              </div>
-            </div>
-            <div class="p-4 bg-body-tertiary flex-grow-1">
-              <h3 class="h4 mb-3" style="font-weight:500;">Chassis, Powertrain & Leveling Jacks</h3>
-              <p class="mb-0">Engineered strictly to automotive and RV manufacturer standards. Accommodates Ford V10/V8, Freightliner Custom Chassis, air brake systems, hydraulic leveling jacks, and Cummins Onan generator servicing.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6 reveal-right">
-          <div class="glass-card p-0 overflow-hidden border-0 shadow-lg h-100 d-flex flex-column">
-            <!-- Facility Image -->
-            <div class="position-relative overflow-hidden" style="height: 350px; background: url('https://cdn.shortpixel.ai/spai/q_glossy+ret_img+to_webp/www.karvrepair.com/wp-content/uploads/ready-when-you-are-1024x687.jpg') center/cover no-repeat;">
-              <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(15,39,68,0.7);"></div>
-              <div class="position-absolute top-50 start-50 translate-middle text-white text-center w-100" style="z-index: 2;">
-                <h4 style="font-weight: 550; color: #FDFBF7;">Towable & Slide-Out Service Bay</h4>
-                <p class="small text-white-50 mb-0" style="letter-spacing: 0.3px;">Capacity: Travel Trailers & 5th Wheels | Sealtech Leak Bay</p>
-              </div>
-            </div>
-            <div class="p-4 bg-body-tertiary flex-grow-1">
-              <h3 class="h4 mb-3" style="font-weight:500;">Roof Resealing, Slide-Outs & Appliances</h3>
-              <p class="mb-0">Designed for comprehensive living quarters repairs. Positive-pressure roof leak detection, Dicor lap sealant resealing, Lippert slide-out mechanism servicing, absorption refrigeration, and water heaters.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Curated Service Packages
-       ========================================================================== */ -->
-  <section class="bg-light-subtle">
-    <div class="container">
-      <div class="row text-center mb-5 justify-content-center reveal">
-        <div class="col-lg-6">
-          <span class="section-tag">Essential Care</span>
-          <h2 class="section-title mx-auto">Road-Ready Service Packages</h2>
-          <p>Choose from our specialized inspection, repair, and seasonal prep packages, tailored for carefree travels across every mile.</p>
-        </div>
-      </div>
-
-      <div class="row g-4">
-        <!-- Card 1 -->
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="service-icon-box icon-amber mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
-                  <path d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
-                  <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
-                  <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
-                </svg>
-              </div>
-              <div class="mb-2">
-                <span class="badge theme-badge theme-badge-secondary">Safety First</span>
-              </div>
-              <h3 class="h5 mb-3" style="font-weight:600;">Pre-Trip Inspection</h3>
-              <p class="small text-muted mb-4">50-point road safety audit: LP gas leak tests, tire DOT date check, brake linings, 12V house batteries, water pump operation, and exterior lighting.</p>
-            </div>
-            <a href="services.html#maintenance" class="btn-premium-outline w-100 justify-content-center">Learn More</a>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="service-icon-box icon-blue mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
-                  <path d="M8 1a2 2 0 0 1 2 2v2H6V3a2 2 0 0 1 2-2zm3 4V3a3 3 0 0 0-6 0v2H3a1 1 0 0 0-1 1v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6a1 1 0 0 0-1-1h-2zM3 6h10v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6zm2 2a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm0 2a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5z"/>
-                </svg>
-              </div>
-              <div class="mb-2">
-                <span class="badge theme-badge theme-badge-primary">High Demand</span>
-              </div>
-              <h3 class="h5 mb-3" style="font-weight:600;">Appliance Repair</h3>
-              <p class="small text-muted mb-4">Complete diagnostics for Dometic/Norcold 2-way fridges, Coleman-Mach rooftop A/C, Atwood water heaters, LP furnaces, and microwave units.</p>
-            </div>
-            <a href="services.html#appliances" class="btn-premium-outline w-100 justify-content-center">Learn More</a>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="service-icon-box icon-cyan mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
-                  <path d="M8 16a.5.5 0 0 1-.5-.5v-1.293l-.646.647a.5.5 0 0 1-.707-.708L7.5 12.793V8.5H3.207l1.354 1.354a.5.5 0 1 1-.708.707l-2-2a.5.5 0 0 1 0-.708l2-2a.5.5 0 0 1 .708.708L3.207 7.5H7.5V3.207L6.146 4.56a.5.5 0 1 1-.707-.707l2-2a.5.5 0 0 1 .707 0l2 2a.5.5 0 1 1-.707.707L8.5 3.207V7.5h4.293l-1.354-1.354a.5.5 0 0 1 .708-.708l2 2a.5.5 0 0 1 0 .708l-2 2a.5.5 0 0 1-.708-.707l1.354-1.354H8.5v4.293l1.354-1.353a.5.5 0 0 1 .707.707l-2 2a.5.5 0 0 1-.707 0l-.647-.647V15.5a.5.5 0 0 1-.5.5"/>
-                </svg>
-              </div>
-              <div class="mb-2">
-                <span class="badge theme-badge theme-badge-accent">Seasonal Guard</span>
-              </div>
-              <h3 class="h5 mb-3" style="font-weight:600;">Batt storage</h3>
-              <p class="small text-muted mb-4">Non-toxic antifreeze plumbing flush, hot water bypass, line blow-out, tank sanitization, and battery storage preservation for sub-zero weather.</p>
-            </div>
-            <a href="services.html#winterization" class="btn-premium-outline w-100 justify-content-center">Learn More</a>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="service-icon-box icon-orange mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
-                  <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
-                </svg>
-              </div>
-              <div class="mb-2">
-                <span class="badge theme-badge theme-badge-info">Off-Grid Power</span>
-              </div>
-              <h3 class="h5 mb-3" style="font-weight:600;">Solar &amp; Lithium</h3>
-              <p class="small text-muted mb-4">Victron Energy SmartSolar MPPT controllers, pure sine wave inverters, heated LiFePO4 battery banks, and alternator DC-DC charging upgrades.</p>
-            </div>
-            <a href="services.html#solar" class="btn-premium-outline w-100 justify-content-center">Learn More</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Master RV Technical Guilds
-       ========================================================================== */ -->
-  <section>
-    <div class="container">
-      <div class="row align-items-center mb-5 reveal">
-        <div class="col-md-6 text-center text-md-start">
-          <span class="section-tag">Technical Guilds</span>
-          <h2 class="section-title">Certified Specialized Technicians</h2>
-        </div>
-        <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
-          <p class="mb-0">Every technician in our facility is RVDA/RVIA Master Certified with specialized credentials across RV systems, chassis engineering, and solar power.</p>
-        </div>
-      </div>
-
-      <div class="row g-4">
-        <!-- Technical Specialists Table -->
-        <div class="col-lg-8 reveal-left">
-          <div class="glass-card p-4">
-            <h3 class="h5 mb-4 d-flex align-items-center" style="font-weight:500;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--accent)" class="bi bi-tools me-2" viewBox="0 0 16 16"><path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3c0-.552-.448-1-1-1a.998.998 0 0 0-.707.293L11.65 4.936l-2.64-2.64A1 1 0 0 1 8.717 1.587V1.52a1 1 0 0 0-.419-.816L5.217 0H1zm1.5 1.5.834.834a1 1 0 0 0 .708.293h.334l2.125 2.125-.707.707-2.125-2.125v-.334a1 1 0 0 0-.293-.708L2.5 1.5z"/></svg>
-              Service Department Specialties
-            </h3>
-            <div class="table-responsive">
-              <table class="table table-hover align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th scope="col">Department</th>
-                    <th scope="col">System Focus</th>
-                    <th scope="col">Key Deliverables</th>
-                    <th scope="col">Safety Rating</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong class="text-primary">Chassis & Powertrain Guild</strong></td>
-                    <td>Engine, Trans, Brakes & Axles</td>
-                    <td>Fluid Flush, Lube & Alignment</td>
-                    <td><span class="fw-bold text-primary">9.9</span><span class="text-muted small">/10</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong class="text-primary">RV Appliance & Climate Guild</strong></td>
-                    <td>Rooftop A/C, Fridges & Furnaces</td>
-                    <td>Compressor Test & Burner Tune</td>
-                    <td><span class="fw-bold text-primary">9.8</span><span class="text-muted small">/10</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong class="text-primary">Electrical & Solar Guild</strong></td>
-                    <td>120V Shore, 12V Lithium & Inverters</td>
-                    <td>Victron Solar & Battery Health</td>
-                    <td><span class="fw-bold text-primary">9.9</span><span class="text-muted small">/10</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong class="text-primary">Roof, Seal & Slide-Out Guild</strong></td>
-                    <td>Dicor Sealants, Awning & Hydraulics</td>
-                    <td>Positive Pressure Leak Tests</td>
-                    <td><span class="fw-bold text-primary">9.7</span><span class="text-muted small">/10</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- Call to Seasonal Clinic -->
-        <div class="col-lg-4 reveal-right">
-          <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between bg-primary text-white" style="background: linear-gradient(135deg, var(--primary) 0%, #E88024 100%) !important;">
-            <div>
-              <span class="badge mb-3 text-dark bg-warning" style="font-weight: 500;">Next Workshop Event</span>
-              <h3 class="h4 text-white mb-3" style="font-weight:500;">Spring Road-Ready Clinic</h3>
-              <p class="text-white small mb-4" style="opacity: 0.95;">Registration closes in 4 days. Bring your rig to Bay 1 for a complimentary 15-minute roof sealant check, tire pressure scan, and RV technician Q&A.</p>
-              <ul class="list-unstyled text-white small mb-4" style="opacity: 0.95;">
-                <li class="mb-2 d-flex align-items-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-calendar-event me-2 flex-shrink-0" viewBox="0 0 16 16"><path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/></svg>
-                  <span><strong>Date:</strong> May 8-10, 2026</span>
-                </li>
-                <li class="mb-2 d-flex align-items-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt-fill me-2 flex-shrink-0" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/></svg>
-                  <span><strong>Location:</strong> RoadReady Flagstaff Service Bay 1</span>
-                </li>
-                <li class="d-flex align-items-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-patch-check-fill me-2 flex-shrink-0" viewBox="0 0 16 16"><path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708"/></svg>
-                  <span><strong>Lead Tech:</strong> Mark Henderson, Master RVIA #4192</span>
-                </li>
+        <!-- Collapsible Navigation -->
+        <div class="collapse navbar-collapse navbar-collapse-mobile" id="navbarMain">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" id="homeDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">Home</a>
+              <ul class="dropdown-menu" aria-labelledby="homeDropdown">
+                <li><a class="dropdown-item active" href="index.html">Home — Urban Mobility</a></li>
+                <li><a class="dropdown-item" href="home-2.html">Home 2 — Metro Express</a></li>
               </ul>
-            </div>
-            <a href="booking.html?type=clinic" class="btn-premium-primary w-100 justify-content-center">Register For Clinic <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="how-it-works.html">How It Works</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="fares.html">Fares</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="dashboard.html">Dashboard</a>
+            </li>
+          </ul>
+
+          <!-- Right Actions: Toggles, Login, Sign Up & Book a Ride -->
+          <div class="d-flex align-items-center gap-2">
+            <button id="rtl-toggle" class="utility-btn" title="Switch Text Direction (LTR/RTL)"
+              aria-label="Switch Text Direction">RTL</button>
+            <button id="theme-toggle" class="utility-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Dark Mode">
+              <i class="bi bi-moon-stars-fill"></i>
+            </button>
+            <a href="login.html" class="btn-premium-outline">Login</a>
+            <a href="register.html" class="btn-premium-outline d-none d-xl-inline-flex">Sign Up</a>
+            <a href="booking.html" class="btn-premium-primary">Book a Ride</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </nav>
+  </header>
 
-  <!-- ==========================================================================
-       RV Owner Testimonials
-       ========================================================================== */ -->
-  <section class="bg-light-subtle">
-    <div class="container">
-      <div class="row text-center mb-5 justify-content-center reveal">
-        <div class="col-lg-6">
-          <span class="section-tag">Owner Feedback</span>
-          <h2 class="section-title mx-auto">What RV Owners Say About RoadReady</h2>
-        </div>
-      </div>
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-classic">
+      <div class="hero-classic-overlay"></div>
+      <div class="container hero-classic-content py-4">
+        <div class="row align-items-center g-5">
+          <!-- Left Column: Headline, Subheading, CTAs, Booking Search Interface & Trust Indicators -->
+          <div class="col-lg-7 reveal-left text-start">
+            <span class="section-tag"><i class="bi bi-lightning-charge-fill"></i> URBAN MOBILITY PLATFORM</span>
+            <h1 class="headline">Your City. Your Ride. <span>Your Time.</span></h1>
+            <p class="desc ms-0">Beat the traffic and reach your destination faster with reliable, affordable bike taxi
+              rides. Book your ride in seconds and travel smarter.</p>
 
-      <div class="row g-4 align-items-stretch">
-        <!-- Review 1 -->
-        <div class="col-md-6 reveal">
-          <div class="glass-card testimonial-card h-100">
-            <!-- Star Rating -->
-            <div class="d-flex gap-1 mb-3" style="color: #FBBF24;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
+            <!-- Hero CTAs -->
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="booking.html" class="btn-hero-primary">
+                <i class="bi bi-bicycle"></i> Book a Ride
+              </a>
+              <a href="how-it-works.html" class="btn-hero-secondary">
+                <i class="bi bi-play-circle-fill"></i> Explore How It Works
+              </a>
             </div>
-            <p class="testimonial-quote mb-4">"The digital owner portal is exceptionally simple to operate. I can check our Winnebago's service milestones, review estimate breakdowns, and approve maintenance directly from my phone. They had us back on the highway in record time."</p>
-            <div class="d-flex align-items-center gap-3">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="Timothy Lawson" class="testimonial-avatar" style="object-fit: cover;">
-              <div>
-                <h4 class="h6 mb-0" style="font-weight:600;">Timothy Lawson</h4>
-                <small class="text-muted">Winnebago Vista 32M Owner since 2021</small>
+
+            <!-- Hero Booking Search Interface -->
+            <div class="hero-booking-card mt-3">
+              <form id="heroRideSearchForm" class="row g-2 align-items-center">
+                <div class="col-md-5">
+                  <label for="heroPickupInput" class="form-label small fw-bold mb-1 text-muted">
+                    <span class="location-dot-pickup me-1"></span> Pickup Location
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0 text-success"><i
+                        class="bi bi-geo-alt-fill"></i></span>
+                    <input type="text" id="heroPickupInput" class="form-control border-start-0 ps-0"
+                      placeholder="Enter pickup point (e.g., Central Metro)" required>
+                  </div>
+                </div>
+                <div class="col-md-5">
+                  <label for="heroDropoffInput" class="form-label small fw-bold mb-1 text-muted">
+                    <span class="location-dot-drop me-1"></span> Drop-off Location
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0 text-accent"><i
+                        class="bi bi-pin-map-fill"></i></span>
+                    <input type="text" id="heroDropoffInput" class="form-control border-start-0 ps-0"
+                      placeholder="Enter destination (e.g., Tech Park)" required>
+                  </div>
+                </div>
+                <div class="col-md-2 d-grid align-self-end">
+                  <button type="submit" class="btn-premium-primary justify-content-center w-100 py-3 px-2"
+                    style="border-radius: 12px; font-size: 0.9rem;">
+                    Find My Ride
+                  </button>
+                </div>
+              </form>
+              <div id="heroRideEstimateResult" class="d-none"></div>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="row g-3 mt-3 pt-2 text-white">
+              <div class="col-4 col-sm-4">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge badge-yellow rounded-circle p-2"><i class="bi bi-clock-history"></i></span>
+                  <div>
+                    <div class="fw-bold">~2 Mins</div>
+                    <div class="small text-white-50">Avg. Pickup</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-4 col-sm-4">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge badge-yellow rounded-circle p-2"><i class="bi bi-shield-check"></i></span>
+                  <div>
+                    <div class="fw-bold">100% Verified</div>
+                    <div class="small text-white-50">Helmeted Riders</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-4 col-sm-4">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge badge-yellow rounded-circle p-2"><i class="bi bi-star-fill"></i></span>
+                  <div>
+                    <div class="fw-bold">4.9 / 5</div>
+                    <div class="small text-white-50">50K+ City Riders</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Hero Visual -->
+          <div class="col-lg-5 hero-classic-img-col reveal-right">
+            <div class="hero-classic-img-frame position-relative">
+              <img src="assets/images/image.png"
+                alt="Professional bike taxi rider wearing an electric orange safety helmet carrying a passenger in the city"
+                loading="eager">
+              <div class="position-absolute bottom-0 start-0 end-0 p-3 m-3 rounded-4"
+                style="background: rgba(23, 25, 31, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255, 201, 40, 0.35);">
+                <div class="d-flex align-items-center justify-content-between text-white">
+                  <div class="d-flex align-items-center gap-3">
+                    <div
+                      class="rounded-circle bg-accent d-flex align-items-center justify-content-center fw-bold text-white"
+                      style="width: 44px; height: 44px;">
+                      <i class="bi bi-shield-fill-check fs-5"></i>
+                    </div>
+                    <div>
+                      <div class="fw-bold small">Verified Captain Matched</div>
+                      <div class="text-white-50" style="font-size: 0.78rem;">Sanitized Spare Helmet Included • GPS
+                        Active</div>
+                    </div>
+                  </div>
+                  <span class="badge badge-yellow">2 Min ETA</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Review 2 -->
-        <div class="col-md-6 reveal">
-          <div class="glass-card testimonial-card h-100">
-            <!-- Star Rating -->
-            <div class="d-flex gap-1 mb-3" style="color: #FBBF24;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
+    <!-- SECTION 1: QUICK RIDE BOOKING -->
+    <section id="quick-booking" class="py-5"
+      style="background: var(--bg-card); border-bottom: 1px solid var(--border-color);">
+      <div class="container py-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 reveal-left">
+            <span class="section-tag"><i class="bi bi-lightning-fill me-1"></i> INSTANT DISPATCH</span>
+            <h2 class="section-title">Quick Ride Booking &amp; Fare Estimator</h2>
+            <p class="mb-4">Enter your pickup location and destination, choose your preferred bike taxi category, and
+              preview a sample estimated fare before confirming your ride.</p>
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex align-items-start gap-3">
+                <div class="service-icon-box mb-0" style="width: 44px; height: 44px;"><i class="bi bi-geo-alt"></i>
+                </div>
+                <div>
+                  <h5 class="h6 fw-bold mb-1">Pinpoint Doorstep Pickup</h5>
+                  <p class="small mb-0">Smart street-corner &amp; metro gate landmarks for zero-wait boarding.</p>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-3">
+                <div class="service-icon-box icon-yellow mb-0" style="width: 44px; height: 44px;"><i
+                    class="bi bi-cash-coin"></i></div>
+                <div>
+                  <h5 class="h6 fw-bold mb-1">Upfront Sample Fare Preview</h5>
+                  <p class="small mb-0">Transparent fare breakdown before you book—no surprise charges.</p>
+                </div>
+              </div>
             </div>
-            <p class="testimonial-quote mb-4">"Our Airstream's annual bearing repack, roof reseal, and winterization was handled with total precision. The technicians diagnosed a subtle propane regulator defect that could have ruined our road trip. Can't recommend them enough."</p>
-            <div class="d-flex align-items-center gap-3">
-              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&h=120&q=80" alt="Kristina Wagner" class="testimonial-avatar" style="object-fit: cover;">
-              <div>
-                <h4 class="h6 mb-0" style="font-weight:600;">Kristina Wagner</h4>
-                <small class="text-muted">Airstream Flying Cloud Owner</small>
+          </div>
+
+          <div class="col-lg-7 reveal-right">
+            <div class="glass-card p-4 p-md-5" style="border: 2px solid rgba(255, 107, 0, 0.2);">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <h3 class="h4 fw-bold mb-0"><i class="bi bi-Compass text-accent me-2"></i>Estimate &amp; Book Your Ride
+                </h3>
+                <span class="badge badge-yellow"><i class="bi bi-info-circle me-1"></i>Sample Fare Estimator</span>
+              </div>
+              <form id="quickRideBookingForm" class="row g-3">
+                <div class="col-md-6">
+                  <label for="quickPickupInput" class="form-label fw-semibold small">Enter Pickup Location</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt-fill text-success"></i></span>
+                    <input type="text" id="quickPickupInput" class="form-control" value="Midtown Central Station"
+                      required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label for="quickDropInput" class="form-label fw-semibold small">Enter Destination</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-pin-map-fill text-accent"></i></span>
+                    <input type="text" id="quickDropInput" class="form-control" value="Horizon Business Hub" required>
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <label for="quickDistanceSelect" class="form-label fw-semibold small">Approximate Trip
+                    Distance</label>
+                  <select id="quickDistanceSelect" class="form-select">
+                    <option value="3.5">Short Hop — 3.5 km (~7 mins)</option>
+                    <option value="6" selected>City Commute — 6.0 km (~12 mins)</option>
+                    <option value="10">Cross-Town Express — 10.0 km (~19 mins)</option>
+                    <option value="15">Metro Corridor — 15.0 km (~27 mins)</option>
+                  </select>
+                </div>
+
+                <!-- Select Your Ride -->
+                <div class="col-12">
+                  <label class="form-label fw-semibold small d-block">Select Your Ride</label>
+                  <div class="row g-2">
+                    <div class="col-md-4">
+                      <label class="ride-type-card w-100 d-block">
+                        <input type="radio" name="quickRideCategory" value="Standard Bike" data-base="1.80"
+                          data-rate="0.55" data-eta="2 mins" class="form-check-input me-2" checked>
+                        <span class="fw-bold d-inline-block">Standard Bike</span>
+                        <div class="small text-muted mt-1"><i class="bi bi-bicycle me-1 text-accent"></i>Everyday Solo
+                          Commute</div>
+                      </label>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="ride-type-card w-100 d-block">
+                        <input type="radio" name="quickRideCategory" value="Priority Pickup" data-base="2.40"
+                          data-rate="0.70" data-eta="1 min" class="form-check-input me-2">
+                        <span class="fw-bold d-inline-block">Priority Pickup</span>
+                        <div class="small text-muted mt-1"><i
+                            class="bi bi-lightning-charge-fill me-1 text-warning"></i>Fastest Dispatch</div>
+                      </label>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="ride-type-card w-100 d-block">
+                        <input type="radio" name="quickRideCategory" value="Premium Bike" data-base="2.80"
+                          data-rate="0.80" data-eta="3 mins" class="form-check-input me-2">
+                        <span class="fw-bold d-inline-block">Premium Bike</span>
+                        <div class="small text-muted mt-1"><i class="bi bi-star-fill me-1 text-accent"></i>Comfort
+                          Cruiser</div>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Get Estimated Fare Output Bar -->
+                <div class="col-12 mt-3">
+                  <div class="p-3 rounded-4 d-flex flex-wrap align-items-center justify-content-between gap-3"
+                    style="background: var(--bg-main); border: 1px solid var(--border-color);">
+                    <div>
+                      <div class="small text-muted">Sample Estimated Fare • Est. Pickup: <strong
+                          id="quickEstimatedEtaValue" class="text-main">2 mins</strong></div>
+                      <div class="h3 fw-bold mb-0 text-accent" id="quickEstimatedFareValue">$5.10</div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                      <button type="submit" class="btn-premium-outline py-2 px-3">Get Estimated Fare</button>
+                      <a href="booking.html" class="btn-premium-primary py-2 px-4">Book Now <i
+                          class="bi bi-arrow-right"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </form>
+              <div id="quickRideBookingFeedback" class="alert alert-success mt-3 mb-0 py-2 px-3 small d-none"
+                style="background: rgba(22, 163, 106, 0.12); color: #16A36A; border: 1px solid rgba(22, 163, 106, 0.3);">
+                <i class="bi bi-check-circle-fill me-1"></i> Sample fare updated! Click <strong>Book Now</strong> to
+                reserve your bike taxi or view full details on the <a href="fares.html"
+                  class="fw-bold text-decoration-underline">Fares</a> page.
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==========================================================================
-       Final Booking CTA
-       ========================================================================== */ -->
-  <section class="position-relative overflow-hidden bg-primary text-white" style="padding: 120px 0;">
-    <div class="container text-center reveal">
-      <span class="section-tag">Prepare For The Road</span>
-      <h2 class="text-white mb-4 mx-auto" style="max-width: 700px;">Schedule Your Service Appointment Today</h2>
-      <p class="text-white mb-5 mx-auto" style="max-width: 600px; opacity: 0.95;">Consult our master RV technicians before your next road trip. Select your service category, pick your appointment date, and track repair status directly online.</p>
-      <div class="d-flex justify-content-center gap-3 flex-wrap">
-        <a href="booking.html" class="btn-premium-primary py-3 px-5">Book Service Bay <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-calendar-event-fill ms-2" viewBox="0 0 16 16"><path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2zM8.5 8.5a.5.5 0 0 1 .8-.4l.9.9 2.4-2.4a.5.5 0 0 1 .7.7L10.5 10a.5.5 0 0 1-.7 0z"/></svg></a>
-        <a href="contact.html" class="btn-premium-outline py-3 px-5 btn-home1-contrast">Contact Workshop</a>
+    <!-- SECTION 2: WHY CHOOSE OUR BIKE TAXI? -->
+    <section id="why-choose-us">
+      <div class="container">
+        <div class="text-center max-w-700 mx-auto mb-5 reveal">
+          <span class="section-tag">SMARTER URBAN COMMUTE</span>
+          <h2 class="section-title mx-auto">Why Choose Our Bike Taxi?</h2>
+          <p>Engineered for busy city streets—skip gridlock, save money on every trip, and ride with background-verified
+            captains.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- 1. Affordable Fares -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass-card h-100">
+              <div class="service-icon-box"><i class="bi bi-wallet2"></i></div>
+              <h3 class="h5 fw-bold mb-2">Affordable Fares</h3>
+              <p class="mb-0">Save up to 60% compared to four-wheel cabs with transparent per-kilometer pricing and zero
+                hidden booking fees.</p>
+            </div>
+          </div>
+
+          <!-- 2. Quick Pickup -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass-card h-100">
+              <div class="service-icon-box icon-yellow"><i class="bi bi-stopwatch-fill"></i></div>
+              <h3 class="h5 fw-bold mb-2">Quick Pickup</h3>
+              <p class="mb-0">High-density rider availability across metro hubs, tech parks, and residential zones
+                ensures a 2-minute average pickup.</p>
+            </div>
+          </div>
+
+          <!-- 3. Verified Riders -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass-card h-100">
+              <div class="service-icon-box icon-success"><i class="bi bi-person-check-fill"></i></div>
+              <h3 class="h5 fw-bold mb-2">Verified Riders</h3>
+              <p class="mb-0">Every bike captain passes multi-step driving license checks, background verification, and
+                defensive city-riding training.</p>
+            </div>
+          </div>
+
+          <!-- 4. Real-Time Tracking -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass-card h-100">
+              <div class="service-icon-box"><i class="bi bi-geo-fill"></i></div>
+              <h3 class="h5 fw-bold mb-2">Real-Time Tracking</h3>
+              <p class="mb-0">Follow your captain's approach on the map, view live ETA updates, and share your active
+                route link with family.</p>
+            </div>
+          </div>
+
+          <!-- 5. Safe Journeys -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass-card h-100">
+              <div class="service-icon-box icon-success"><i class="bi bi-shield-fill-check"></i></div>
+              <h3 class="h5 fw-bold mb-2">Safe Journeys</h3>
+              <p class="mb-0">ISI-certified passenger helmets with fresh disposable liners, speed-monitored trips, and
+                24/7 SOS ride assistance.</p>
+            </div>
+          </div>
+
+          <!-- 6. Easy Payments -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass-card h-100">
+              <div class="service-icon-box icon-yellow"><i class="bi bi-credit-card-2-front-fill"></i></div>
+              <h3 class="h5 fw-bold mb-2">Easy Payments</h3>
+              <p class="mb-0">Pay effortlessly via digital wallets, instant UPI, credit/debit cards, commuter ride
+                passes, or cash at drop-off.</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==========================================================================
-       Footer Section
-       ========================================================================== */ -->
+    <!-- SECTION 3: POPULAR RIDE SERVICES -->
+    <section id="popular-services"
+      style="background: var(--bg-card); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-3 reveal">
+          <div>
+            <span class="section-tag">TAILORED FOR EVERY TRIP</span>
+            <h2 class="section-title mb-0">Popular Ride Services</h2>
+          </div>
+          <a href="services.html" class="btn-premium-outline">View All Ride Services <i
+              class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="row g-4">
+          <!-- 1. City Commute -->
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="service-bay-card h-100 d-flex flex-column">
+              <img src="assets/images/image copy.png" alt="City Commute Bike Taxi" class="service-bay-card-img"
+                loading="lazy">
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <span class="theme-badge mb-2 align-self-start"><i class="bi bi-compass me-1"></i>Everyday
+                  Transit</span>
+                <h3 class="h5 fw-bold mb-2">City Commute</h3>
+                <p class="small mb-4 flex-grow-1">Navigate congested downtown avenues and connect effortlessly to metro
+                  stations, markets, and shopping districts.</p>
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                  <span class="small fw-bold text-accent">Est. from $1.80</span>
+                  <a href="booking.html" class="small fw-bold link-primary">Book Ride <i
+                      class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Office Travel -->
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="service-bay-card h-100 d-flex flex-column">
+              <img src="assets/images/image copy 3.png" alt="Office Travel Bike Taxi" class="service-bay-card-img"
+                loading="lazy">
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <span class="theme-badge mb-2 align-self-start"><i class="bi bi-briefcase me-1"></i>Peak-Hour
+                  Express</span>
+                <h3 class="h5 fw-bold mb-2">Office Travel</h3>
+                <p class="small mb-4 flex-grow-1">Punctual morning and evening tech-park commutes with priority dispatch
+                  and monthly office ride pass savings.</p>
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                  <span class="small fw-bold text-accent">Est. from $2.20</span>
+                  <a href="booking.html" class="small fw-bold link-primary">Book Ride <i
+                      class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. College Rides -->
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="service-bay-card h-100 d-flex flex-column">
+              <img src="assets/images/image copy 4.png" alt="College Rides Urban Mobility" class="service-bay-card-img"
+                loading="lazy">
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <span class="theme-badge mb-2 align-self-start"><i class="bi bi-mortarboard me-1"></i>Student
+                  Friendly</span>
+                <h3 class="h5 fw-bold mb-2">College Rides</h3>
+                <p class="small mb-4 flex-grow-1">Pocket-friendly campus hops between hostels, university gates,
+                  libraries, and metro interchanges.</p>
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                  <span class="small fw-bold text-accent">Est. from $1.50</span>
+                  <a href="booking.html" class="small fw-bold link-primary">Book Ride <i
+                      class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Quick Errand Trips -->
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="service-bay-card h-100 d-flex flex-column">
+              <img src="assets/images/image copy 5.png" alt="Quick Errand Trips Bike Taxi" class="service-bay-card-img"
+                loading="lazy">
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <span class="theme-badge mb-2 align-self-start"><i class="bi bi-bag-check me-1"></i>Neighborhood
+                  Hop</span>
+                <h3 class="h5 fw-bold mb-2">Quick Errand Trips</h3>
+                <p class="small mb-4 flex-grow-1">Fast point-to-point rides for appointments, bank visits, pharmacy
+                  runs, and local neighborhood errands.</p>
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                  <span class="small fw-bold text-accent">Est. from $1.60</span>
+                  <a href="booking.html" class="small fw-bold link-primary">Book Ride <i
+                      class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HOW IT WORKS PREVIEW -->
+    <section id="how-it-works-preview">
+      <div class="container">
+        <div class="text-center max-w-700 mx-auto mb-5 reveal">
+          <span class="section-tag">4 SIMPLE STEPS</span>
+          <h2 class="section-title mx-auto">How It Works</h2>
+          <p>From opening the app to stepping off at your destination—experience seamless urban mobility in four easy
+            steps.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="glass-card h-100 text-center position-relative">
+              <span class="badge badge-yellow rounded-pill px-3 py-2 mb-3">Step 01</span>
+              <div class="service-icon-box mx-auto"><i class="bi bi-geo-alt-fill"></i></div>
+              <h3 class="h5 fw-bold mb-2">Book Your Ride</h3>
+              <p class="small mb-0">Enter your pickup and drop-off locations, preview your upfront fare estimate, and
+                tap Book a Ride.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="glass-card h-100 text-center position-relative">
+              <span class="badge badge-yellow rounded-pill px-3 py-2 mb-3">Step 02</span>
+              <div class="service-icon-box mx-auto"><i class="bi bi-person-badge-fill"></i></div>
+              <h3 class="h5 fw-bold mb-2">Get Matched with a Rider</h3>
+              <p class="small mb-0">Get paired within seconds with the nearest verified bike captain and receive your
+                secure ride PIN.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="glass-card h-100 text-center position-relative">
+              <span class="badge badge-yellow rounded-pill px-3 py-2 mb-3">Step 03</span>
+              <div class="service-icon-box mx-auto"><i class="bi bi-map-fill"></i></div>
+              <h3 class="h5 fw-bold mb-2">Track Your Driver</h3>
+              <p class="small mb-0">Watch your rider arrive on the map, put on your sanitized safety helmet, and start
+                the trip.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="glass-card h-100 text-center position-relative">
+              <span class="badge badge-yellow rounded-pill px-3 py-2 mb-3">Step 04</span>
+              <div class="service-icon-box icon-success mx-auto"><i class="bi bi-check2-circle"></i></div>
+              <h3 class="h5 fw-bold mb-2">Reach Your Destination</h3>
+              <p class="small mb-0">Glide past traffic jams, arrive on time, and complete your payment via wallet, card,
+                UPI, or cash.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5 reveal">
+          <a href="how-it-works.html" class="btn-premium-primary">Explore Detailed Booking Process <i
+              class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SAFETY & TRUST SECTION -->
+    <section id="safety-trust" class="bg-primary text-white">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal-left">
+            <span class="section-tag"><i class="bi bi-shield-lock-fill me-1"></i> RIDER PROTECTION FIRST</span>
+            <h2 class="section-title text-white">Built Around Your Safety &amp; Trust</h2>
+            <p class="text-white-50 mb-4">Every bike taxi journey is protected by strict captain verification, mandatory
+              dual-helmet compliance, real-time route monitoring, and 24/7 emergency response.</p>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="p-3 rounded-4 h-100"
+                  style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-patch-check-fill text-warning fs-4"></i>
+                    <h3 class="h6 fw-bold text-white mb-0">Verified Drivers</h3>
+                  </div>
+                  <p class="small text-white-50 mb-0">Background-screened captains with inspected motorcycles and valid
+                    commercial permits.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-4 h-100"
+                  style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-shield-shaded text-warning fs-4"></i>
+                    <h3 class="h6 fw-bold text-white mb-0">Helmet Safety</h3>
+                  </div>
+                  <p class="small text-white-50 mb-0">Mandatory ISI-certified helmets for both rider and passenger on
+                    100% of trips.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-4 h-100"
+                  style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-broadcast-pin text-warning fs-4"></i>
+                    <h3 class="h6 fw-bold text-white mb-0">Live Ride Tracking</h3>
+                  </div>
+                  <p class="small text-white-50 mb-0">Shareable trip telemetry with route deviation alerts and masked
+                    phone calling.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-4 h-100"
+                  style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-telephone-inbound-fill text-warning fs-4"></i>
+                    <h3 class="h6 fw-bold text-white mb-0">Emergency Assistance</h3>
+                  </div>
+                  <p class="small text-white-50 mb-0">One-tap in-app SOS button connecting directly to our 24/7 safety
+                    response desk.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal-right">
+            <div class="position-relative rounded-4 overflow-hidden shadow-lg"
+              style="border: 2px solid rgba(255, 201, 40, 0.4);">
+              <img src="assets/images/image copy 15.png"
+                alt="Rider fastening certified safety helmet on motorcycle in urban street" class="w-100"
+                style="height: 440px; object-fit: cover;" loading="lazy">
+              <div class="position-absolute top-0 end-0 m-3">
+                <span class="badge badge-yellow px-3 py-2"><i class="bi bi-award-fill me-1"></i>99.8% Safe Trip
+                  Rating</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: APP BENEFITS / PROMOTIONAL SECTION -->
+    <section id="app-benefits" style="background: var(--bg-card); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal-left">
+            <img src="assets/images/image copy 21.png"
+              alt="Bike taxi booking smartphone app interface with rider waiting" class="w-100 rounded-4 shadow-md"
+              style="height: 420px; object-fit: cover; border: 1px solid var(--border-color);" loading="lazy">
+          </div>
+          <div class="col-lg-6 reveal-right">
+            <span class="section-tag">SMART RIDER EXPERIENCE</span>
+            <h2 class="section-title">Everything You Need in One Rider Platform</h2>
+            <p class="mb-4">Manage daily commutes, save home and office pins, track ride receipts, and unlock commuter
+              pass discounts directly from your web or mobile Rider Dashboard.</p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="facility-spec-tag"><i class="bi bi-bookmark-star-fill"></i> Saved Home &amp; Office
+                Pins</span>
+              <span class="facility-spec-tag"><i class="bi bi-ticket-perforated-fill"></i> Commuter Ride Passes</span>
+              <span class="facility-spec-tag"><i class="bi bi-shield-check"></i> Ride Insurance Included</span>
+              <span class="facility-spec-tag"><i class="bi bi-headset"></i> 24/7 Rider Support</span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="dashboard.html" class="btn-premium-primary"><i class="bi bi-speedometer2"></i> Open Rider
+                Dashboard</a>
+              <a href="fares.html" class="btn-premium-outline"><i class="bi bi-calculator"></i> Calculate Sample
+                Fare</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CUSTOMER TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="text-center max-w-700 mx-auto mb-5 reveal">
+          <span class="section-tag">RIDER STORIES</span>
+          <h2 class="section-title mx-auto">Loved by Daily City Commuters</h2>
+          <p>See how thousands of professionals and students save time every day with Bike Taxi Booking App.</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-md-6 col-lg-4 reveal">
+            <div class="glass-card testimonial-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="mb-3 text-warning">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="testimonial-quote mb-4">"My 45-minute morning cab commute to the tech park now takes just 16
+                  minutes on a bike taxi. Captains always carry a clean spare helmet and ride safely."</p>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <div class="testimonial-avatar bg-accent text-white">RK</div>
+                <div class="testimonial-header">
+                  <h4 class="h6 fw-bold mb-0">Rohan Kulkarni</h4>
+                  <span class="small text-muted">Product Designer • Daily Office Rider</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 reveal">
+            <div class="glass-card testimonial-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="mb-3 text-warning">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="testimonial-quote mb-4">"Upfront fare transparency is the best part. I know my exact estimate
+                  before booking, and connecting from the metro station to my college gate is effortless."</p>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <div class="testimonial-avatar" style="background: var(--accent-yellow); color: var(--primary);">AS
+                </div>
+                <div class="testimonial-header">
+                  <h4 class="h6 fw-bold mb-0">Ananya Sharma</h4>
+                  <span class="small text-muted">University Student • Metro Commuter</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-12 col-lg-4 reveal">
+            <div class="glass-card testimonial-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="mb-3 text-warning">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="testimonial-quote mb-4">"The live tracking link gives my family complete peace of mind during
+                  evening commutes, and the Priority Pickup tier gets me a bike in under two minutes."</p>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <div class="testimonial-avatar bg-success text-white">DM</div>
+                <div class="testimonial-header">
+                  <h4 class="h6 fw-bold mb-0">David Miller</h4>
+                  <span class="small text-muted">Financial Analyst • Priority Pass Member</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: FINAL CTA -->
+    <section class="bg-primary text-white py-5">
+      <div class="container py-4 text-center reveal">
+        <span class="section-tag"><i class="bi bi-lightning-charge-fill me-1"></i> BEAT THE TRAFFIC TODAY</span>
+        <h2 class="display-5 fw-bold text-white mb-3">Ready to Ride? Let's Get Moving!</h2>
+        <p class="text-white-50 max-w-600 mx-auto mb-4">Book your next city ride in seconds, preview transparent sample
+          fares, or log into your Rider Dashboard to manage your journeys.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="booking.html" class="btn-premium-primary"><i class="bi bi-bicycle"></i> Book a Ride Now</a>
+          <a href="fares.html" class="btn-home1-contrast btn-premium-outline"><i class="bi bi-cash-stack"></i> View
+            Fares &amp; Estimator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
   <footer class="footer-rallyx">
     <div class="container">
       <div class="row g-4">
-        <!-- Logo and info -->
+        <!-- Brand & Tagline -->
         <div class="col-lg-4 col-md-6">
-          <a class="footer-logo" href="index.html">
-            <div class="brand-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z"/>
-              </svg>
-            </div>
+          <a href="index.html" class="footer-logo">
+            <div class="brand-icon"><i class="bi bi-bicycle"></i></div>
             <div class="brand-text">
-              <span class="brand-name">RoadReady</span>
-              <span class="brand-sub">RV & Motorhome Service</span>
+              <span class="brand-name">BIKE TAXI</span>
+              <span class="brand-sub">Booking App</span>
             </div>
           </a>
-          <p class="footer-desc">A full-service RV & motorhome repair center dedicated to pre-trip safety, appliance diagnostics, chassis maintenance, all-weather winterization, and off-grid upgrades.</p>
+          <p class="footer-desc">Your City. Your Ride. Your Time. Fast, safe, and affordable urban bike taxi rides
+            connecting metro hubs, offices, campuses, and neighborhoods 24/7.</p>
           <div class="footer-socials">
-            <a href="https://facebook.com" class="footer-social-link" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a>
-            <a href="https://instagram.com" class="footer-social-link" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04 1.849.222 2.428.42 2.931a3.9 3.9 0 0 0 .923 1.417 3.9 3.9 0 0 0 1.417.923c.51.198 1.09.333 1.942.372C5.555 16 5.827 16 8.001 16c2.172 0 2.44 0 3.297-.04 1.849-.039 2.428-.222 2.931-.42a3.9 3.9 0 0 0 1.417-.923 3.9 3.9 0 0 0 .923-1.417c.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8.001c0-2.172-.01-2.44-.048-3.297-.04-1.849-.222-2.428-.42-2.931a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.197-1.093-.332-1.942-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
-            <a href="https://twitter.com" class="footer-social-link" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitter-x" viewBox="0 0 16 16"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
+            <a href="#" class="footer-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
 
         <!-- Quick Links -->
-        <div class="col-lg-2 col-md-6">
-          <h4 class="footer-title">Navigation</h4>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h3 class="footer-title">Quick Links</h3>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="home-2.html">Home 2</a></li>
-            <li><a href="booking.html">Book Service Bay</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="fares.html">Fares &amp; Pricing</a></li>
+            <li><a href="booking.html">Book a Ride</a></li>
+            <li><a href="dashboard.html">Rider Dashboard</a></li>
+            <li><a href="login.html">Rider Login</a></li>
           </ul>
         </div>
 
-        <!-- Resources -->
-        <div class="col-lg-2 col-md-6">
-          <h4 class="footer-title">Owner Portals</h4>
+        <!-- Ride Services & Safety -->
+        <div class="col-lg-3 col-md-6 col-6">
+          <h3 class="footer-title">Ride Services &amp; Safety</h3>
           <ul class="footer-links">
-            <li><a href="pricing.html">Pricing Guide</a></li>
-            <li><a href="dashboard.html">Owner Dashboard</a></li>
-            <li><a href="login.html">Sign In</a></li>
-            <li><a href="register.html">Register Vehicle</a></li>
-            <li><a href="404.html">Roadside Support</a></li>
+            <li><a href="services.html">City Commute Rides</a></li>
+            <li><a href="services.html">Office Travel Express</a></li>
+            <li><a href="services.html">College Campus Hops</a></li>
+            <li><a href="how-it-works.html#safety-guidelines">Helmet &amp; Safety Guidelines</a></li>
+            <li><a href="how-it-works.html#rider-verification">Captain Verification</a></li>
+            <li><a href="contact.html">24/7 Rider Support &amp; SOS</a></li>
           </ul>
         </div>
 
-        <!-- Newsletter -->
-        <div class="col-lg-4 col-md-6 footer-newsletter">
-          <h4 class="footer-title">Join RoadReady Road-Trip Club</h4>
-          <p>Get seasonal maintenance tips, pre-trip safety checklists, winterization alerts, and exclusive member discounts on parts and labor.</p>
-          <form class="newsletter-form mt-4" id="newsletterForm">
-            <div class="input-group mb-3">
-              <input type="email" class="form-control" placeholder="Your email address" required aria-label="Email address">
-              <button class="newsletter-btn" type="submit" aria-label="Subscribe">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-send-fill" viewBox="0 0 16 16"><path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471z"/></svg>
-              </button>
+        <!-- Contact & Newsletter -->
+        <div class="col-lg-3 col-md-6">
+          <h3 class="footer-title">Contact &amp; Ride Alerts</h3>
+          <ul class="list-unstyled small text-muted mb-3">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-accent me-2"></i>240 Mobility Plaza, Downtown Transit Hub
+            </li>
+            <li class="mb-2"><i class="bi bi-telephone-fill text-accent me-2"></i>+1 (800) 555-RIDE (7433)</li>
+            <li class="mb-2"><i class="bi bi-envelope-fill text-accent me-2"></i>support@biketaxibooking.app</li>
+          </ul>
+          <form id="newsletterForm" class="newsletter-form">
+            <div class="input-group">
+              <input type="email" class="form-control" placeholder="Enter email for ride offers" required
+                aria-label="Email for ride offers">
+              <button class="newsletter-btn" type="submit" aria-label="Subscribe"><i
+                  class="bi bi-send-fill"></i></button>
             </div>
           </form>
         </div>
       </div>
 
-      <!-- Footer Bottom -->
-      <div class="row footer-bottom">
-        <div class="col-md-6 text-start mb-3 mb-md-0">
-          <span>&copy; 2026 RoadReady RV & Motorhome Service Center. All rights reserved.</span>
-        </div>
-        <div class="col-md-6 text-md-end text-start">
-          <a href="contact.html" class="me-3">Service Warranty Terms</a>
-          <a href="contact.html">Privacy Policy</a>
+      <div class="footer-bottom">
+        <div class="row align-items-center gy-2">
+          <div class="col-md-6 text-center text-md-start">
+            <span>&copy; 2026 Bike Taxi Booking App. All rights reserved.</span>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <a href="how-it-works.html#safety-guidelines" class="me-3">Safety Charter</a>
+            <a href="fares.html" class="me-3">Fare Policy</a>
+            <a href="contact.html">Help &amp; Support</a>
+          </div>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Back to top button -->
-  <button class="back-to-top" id="backToTop" title="Go to top" aria-label="Scroll back to top">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/></svg>
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
   </button>
 
-  <!-- Bootstrap 5 Bundle CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-
-  <!-- Core Javascript -->
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core JS -->
   <script src="assets/js/main.js"></script>
 </body>
+
 </html>

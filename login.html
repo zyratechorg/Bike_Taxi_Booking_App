@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-bs-theme="light">
+<html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Access your RoadReady RV & Motorhome owner portal. Manage service appointments, track maintenance history, review warranty status, and access repair estimates.">
-  <meta name="keywords" content="rv service login, motorhome owner portal, rv maintenance tracker, roadready rv sign in">
-  <meta name="author" content="RoadReady RV & Motorhome Service Center">
-  <title>RoadReady RV - RV Owner Portal Sign In</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E88024'><path d='M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z'/></svg>">
+  <title>Rider Login | Bike Taxi Booking App</title>
+  <meta name="description"
+    content="Welcome Back, Rider! Log in to book rides, track your journeys, and manage your Bike Taxi Booking App account.">
 
-  <!-- Google Fonts - Outfit -->
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23FF6B00'><path d='M4 4.5a.5.5 0 0 1 .5-.5H6a.5.5 0 0 1 0 1v.5h4.14l.386-1.158A.5.5 0 0 1 11 4h1a.5.5 0 0 1 0 1h-.64l-.311.935.807 1.29a3 3 0 1 1-.848.53l-.508-.812-2.076 3.322A.5.5 0 0 1 8 10.5H5.959a3 3 0 1 1-1.815-3.274L5 5.856V5h-.5a.5.5 0 0 1-.5-.5zm1.5 2.443-.508.814c.5.444.85 1.054.967 1.743h1.139L5.5 6.943zM8 9.057 9.598 6.5H6.402L8 9.057zM4.937 9.5a1.997 1.997 0 0 0-.487-.877l-.548.877h1.035zM3.603 8.092A2 2 0 1 0 4.937 10.5H3a.5.5 0 0 1-.424-.765l1.027-1.643zm7.947.53a2 2 0 1 0 .848-.53l1.026 1.643a.5.5 0 1 1-.848.53L11.55 8.623z'/></svg>">
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
 
-  <!-- Bootstrap 5.3.3 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap 5.3.2 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <!-- Custom Stylesheets -->
   <link rel="stylesheet" href="assets/css/style.css">
@@ -25,287 +29,263 @@
   <link rel="stylesheet" href="assets/css/rtl.css">
 
   <style>
-    body {
-      background-color: var(--bg-main);
+    .auth-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      transition: background 0.3s ease, color 0.3s ease;
+      position: relative;
+      background: linear-gradient(135deg, rgba(23, 25, 31, 0.92) 0%, rgba(23, 25, 31, 0.84) 100%),
+        url('assets/images/image copy 22.png') center/cover no-repeat;
+      padding: 2rem 1rem;
     }
-    
+
     .auth-card {
-      max-width: 480px;
       width: 100%;
-      background: var(--bg-main);
+      max-width: 490px;
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 24px;
-      padding: 3rem 2.5rem;
-      box-shadow: 0 20px 40px rgba(15, 39, 68, 0.08);
-      transition: var(--transition-smooth);
+      padding: 2.5rem 2.25rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 2;
     }
-    
-    body.dark-mode .auth-card {
-      background: rgba(18, 30, 49, 0.75);
-      border-color: rgba(255, 255, 255, 0.08);
-      box-shadow: var(--shadow-lg);
-    }
-    
-    .social-btn {
-      background: rgba(15, 39, 68, 0.04);
-      border: 1px solid rgba(15, 39, 68, 0.1);
-      color: var(--text-main);
-      padding: 0.75rem 1rem;
+
+    .auth-mode-pills .nav-link {
       border-radius: 50px;
-      font-weight: 500;
-      transition: var(--transition-fast);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      width: 100%;
-    }
-    
-    .social-btn:hover {
-      background: rgba(15, 39, 68, 0.08);
-      color: var(--text-main);
-      transform: translateY(-2px);
-    }
-    
-    body.dark-mode .social-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.15);
-      color: var(--text-light);
-    }
-    
-    body.dark-mode .social-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-      color: var(--text-light);
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      text-align: center;
+      font-weight: 600;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      margin: 2rem 0;
-    }
-    
-    .divider::before, .divider::after {
-      content: '';
-      flex: 1;
-      border-bottom: 1px solid rgba(15, 39, 68, 0.1);
-    }
-    
-    body.dark-mode .divider {
-      color: rgba(255, 255, 255, 0.45);
-    }
-    
-    body.dark-mode .divider::before,
-    body.dark-mode .divider::after {
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-    
-    .utility-btn {
-      border-color: var(--border-color) !important;
-      color: var(--text-main) !important;
-      transition: var(--transition-fast);
-    }
-    
-    .utility-btn:hover {
-      background: var(--primary) !important;
-      color: var(--accent) !important;
-      border-color: var(--primary) !important;
+      padding: 0.5rem 1rem;
     }
 
-    .auth-card a {
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-    
-    .auth-card a:hover {
-      text-decoration: underline;
+    .auth-mode-pills .nav-link.active {
+      background-color: var(--accent) !important;
+      color: #FFFFFF !important;
     }
 
-    /* Light mode text/form-control overrides */
-    body:not(.dark-mode) .auth-card h1,
-    body:not(.dark-mode) .auth-card label,
-    body:not(.dark-mode) .auth-card .text-white {
-      color: var(--text-main) !important;
-    }
-    body:not(.dark-mode) .auth-card p,
-    body:not(.dark-mode) .auth-card .text-white-50,
-    body:not(.dark-mode) .auth-card .small {
-      color: var(--text-muted) !important;
-    }
-    body:not(.dark-mode) .auth-card a {
-      color: var(--accent) !important;
-    }
-    body:not(.dark-mode) .auth-card .form-control {
-      background-color: rgba(15, 39, 68, 0.03) !important;
-      border-color: rgba(15, 39, 68, 0.15) !important;
-      color: var(--text-main) !important;
-    }
-    body:not(.dark-mode) .auth-card .form-control:focus {
-      background-color: #ffffff !important;
-      border-color: var(--accent) !important;
-      box-shadow: 0 0 0 0.25rem rgba(232, 128, 36, 0.25) !important;
-    }
-    
-    /* Light mode form check / input-group button overrides */
-    body:not(.dark-mode) .auth-card .form-check-input {
-      border-color: rgba(15, 39, 68, 0.25) !important;
-    }
-    body:not(.dark-mode) .auth-card .input-group .btn {
-      background-color: rgba(15, 39, 68, 0.03) !important;
-      border-color: rgba(15, 39, 68, 0.15) !important;
-      color: var(--text-main) !important;
+    .auth-floating-controls {
+      position: fixed;
+      top: 0;
+      right: 0;
+      padding: 1rem;
+      z-index: 1050;
+      display: flex;
+      gap: 0.5rem;
     }
 
-    /* Small screens customization */
-    @media (max-width: 576px) {
-      .auth-card .form-check-label {
-        font-size: 11px !important;
+    @media (max-width: 767.98px) {
+      .auth-wrapper {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 1rem 1rem 2rem;
       }
-      .auth-card .form-check-input {
-        width: 12px !important;
-      }
-      .auth-card .auth-toggles {
-        position: absolute !important;
-        top: 15px !important;
-        right: 15px !important;
-        left: auto !important;
-        transform: none !important;
-        margin: 0 !important;
-        z-index: 1010;
-      }
-      body {
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-start !important;
-        padding-top: 10px !important;
-        padding-bottom: 24px !important;
+
+      .auth-floating-controls {
+        position: static;
+        width: 100%;
+        max-width: 490px;
+        justify-content: flex-end;
+        padding: 0 0 0.75rem 0;
       }
     }
   </style>
 </head>
+
 <body>
 
-  <!-- Theme & RTL Toggles -->
-  <div class="auth-toggles position-absolute top-0 end-0 m-4 d-flex gap-2" style="z-index: 1000;">
-    <button class="utility-btn font-monospace" id="rtl-toggle" title="Toggle Text Direction" aria-label="Toggle RTL direction">RTL</button>
-    <button class="utility-btn" id="theme-toggle" title="Toggle Light/Dark Mode" aria-label="Toggle dark mode">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-    </button>
-  </div>
-
-  <!-- ==========================================================================
-       Authentication Login Form
-       ========================================================================== */ -->
-  <div class="auth-card text-center reveal active">
-    <!-- Brand Logo -->
-    <a class="footer-logo justify-content-center mb-4" href="index.html">
-      <div class="brand-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z"/>
-        </svg>
-      </div>
-      <div class="brand-text text-start">
-        <span class="brand-name">RoadReady RV</span>
-        <span class="brand-sub">Service Center</span>
-      </div>
-    </a>
-
-    <h1 class="h3 text-white mb-2" style="font-weight: 500;">Welcome Back, RV Owner</h1>
-    <p class="text-white-50 small mb-4">Enter credentials below to access your rig records and dashboard.</p>
-
-    <!-- Social Sign In buttons -->
-    <div class="d-flex flex-column gap-2 mb-3">
-      <button class="social-btn" type="button" onclick="socialLogin('Google')">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-google" viewBox="0 0 16 16"><path d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0c2.158 0 4 .799 5.418 2.301l-2.432 2.432C10.02 3.791 9.122 3.4 8 3.4c-2.445 0-4.437 1.992-4.437 4.437s1.992 4.437 4.437 4.437c2.827 0 3.87-1.992 4.04-3.036H8v-3.036z"/></svg>
-        Sign in with Google
-      </button>
-      <button class="social-btn" type="button" onclick="socialLogin('Apple')">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-apple" viewBox="0 0 16 16"><path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.202-.087 2.22-1.258C11.217 1.282 11.206.046 11.182.008m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422.212-2.189 2.225-2.869 2.225-2.869-1.094-1.628-2.807-1.846-3.38-1.896-1.575-.192-3.084.881-3.864.881-.79 0-1.996-.86-3.23-.836-1.58.026-3.036.902-3.842 2.28-1.636 2.784-.419 6.892 1.171 9.145.78 1.093 1.688 2.302 2.871 2.261 1.146-.04 1.58-.724 2.955-.724 1.365 0 1.77.724 2.97.704 1.218-.02 2.012-1.127 2.783-2.24 1.002-1.455 1.41-2.866 1.428-2.937a1.05 1.05 0 0 1-.005-.002z"/></svg>
-        Sign in with Apple
-      </button>
+  <main class="auth-wrapper">
+    <!-- Floating Theme / RTL Controls -->
+    <div class="auth-floating-controls">
+      <button id="rtl-toggle" class="utility-btn bg-white text-dark" title="Switch Text Direction">RTL</button>
+      <button id="theme-toggle" class="utility-btn bg-white text-dark" title="Toggle Dark Mode"><i
+          class="bi bi-moon-stars-fill"></i></button>
     </div>
 
-    <div class="divider">or use email credentials</div>
-
-    <!-- Credentials Form -->
-    <form id="loginForm" class="text-start">
-      <div class="mb-3">
-        <label class="form-label text-white small">Email Address</label>
-        <input type="email" class="form-control rounded-3 bg-opacity-10 bg-white border border-white border-opacity-25 text-white" placeholder="owner@roadreadyrv.com" value="pat.miller@rvtraveler.com" required>
+    <div class="auth-card">
+      <!-- Brand Logo Centered -->
+      <div class="text-center mb-4">
+        <a href="index.html" class="navbar-brand-logo d-inline-flex justify-content-center mb-3">
+          <div class="brand-icon"><i class="bi bi-bicycle"></i></div>
+          <div class="brand-text text-start">
+            <span class="brand-name">BIKE TAXI</span>
+            <span class="brand-sub">Booking App</span>
+          </div>
+        </a>
+        <h1 class="h3 fw-bold mb-2">Welcome Back, Rider!</h1>
+        <p class="small text-muted mb-0">Log in to book rides, track your journeys, and manage your account.</p>
       </div>
-      <div class="mb-3">
-        <label class="form-label text-white small mb-1">Password</label>
-        <div class="input-group">
-          <input type="password" id="loginPassword" class="form-control bg-opacity-10 bg-white border-white border-opacity-25 text-white" placeholder="••••••••" value="RoadReady2026!" required>
-          <button class="btn border border-white border-opacity-25 bg-opacity-10 bg-white text-white d-flex align-items-center justify-content-center" type="button" id="togglePasswordBtn" style="width:46px;">
-            <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg>
-            <svg id="eyeSlashIcon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-slash d-none" viewBox="0 0 16 16"><path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7.028 7.028 0 0 0-2.79.588l.77.771A5.944 5.944 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.134 13.134 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755-.165.165-.337.328-.517.486z"/><path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829"/><path d="M3.35 5.47c-.18.16-.353.322-.518.487A13.134 13.134 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7.029 7.029 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12-.708.708z"/></svg>
+
+      <!-- Login Mode Selector: Password vs Demo OTP Login UI -->
+      <ul class="nav nav-pills auth-mode-pills nav-fill p-1 rounded-pill mb-4"
+        style="background: var(--bg-main); border: 1px solid var(--border-color);" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="pwd-login-tab" data-bs-toggle="pill" data-bs-target="#pwdLoginPane"
+            type="button" role="tab">
+            <i class="bi bi-shield-lock me-1"></i>Mobile / Email Login
           </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="otp-login-tab" data-bs-toggle="pill" data-bs-target="#otpLoginPane" type="button"
+            role="tab">
+            <i class="bi bi-phone-vibrate me-1"></i>OTP Login UI
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Standard Mobile Number + Email + Password Login -->
+        <div class="tab-pane fade show active" id="pwdLoginPane" role="tabpanel">
+          <form id="riderLoginForm" action="dashboard.html">
+            <!-- Mobile Number -->
+            <div class="mb-3">
+              <label for="loginMobile" class="form-label small fw-bold">Mobile Number</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-telephone-fill text-accent"></i></span>
+                <input type="tel" id="loginMobile" class="form-control" placeholder="+1 (555) 234-5678" required>
+              </div>
+            </div>
+
+            <!-- Email Login Option -->
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label small fw-bold">Email Login Option <span
+                  class="text-muted fw-normal">(Optional)</span></label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope-fill text-accent"></i></span>
+                <input type="email" id="loginEmail" class="form-control" placeholder="rider@biketaxibooking.app">
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="loginPassword" class="form-label small fw-bold mb-0">Password</label>
+                <a href="#forgotPasswordModal" data-bs-toggle="modal" class="small fw-semibold link-primary">Forgot
+                  Password?</a>
+              </div>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill text-accent"></i></span>
+                <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password"
+                  required>
+                <button class="btn btn-outline-secondary toggle-pwd-btn" type="button"
+                  onclick="const p=document.getElementById('loginPassword'); p.type=p.type==='password'?'text':'password';"
+                  aria-label="Toggle Password Visibility">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rememberMeCheck" checked>
+                <label class="form-check-label small" for="rememberMeCheck">Remember Me on this device</label>
+              </div>
+              <span class="badge badge-success-soft"><i class="bi bi-shield-check me-1"></i>SSL Secured</span>
+            </div>
+
+            <!-- Login Button -->
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn-premium-primary justify-content-center py-3">
+                <i class="bi bi-box-arrow-in-right"></i> Login to Rider Account
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- OTP Login UI -->
+        <div class="tab-pane fade" id="otpLoginPane" role="tabpanel">
+          <form id="otpLoginForm" action="dashboard.html">
+            <div class="mb-3">
+              <label for="otpMobileInput" class="form-label small fw-bold">Registered Mobile Number</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-phone-fill text-accent"></i></span>
+                <input type="tel" id="otpMobileInput" class="form-control" placeholder="+1 (555) 234-5678" required>
+                <button type="button" class="btn btn-outline-primary fw-bold small"
+                  onclick="document.getElementById('otpSentAlert').classList.remove('d-none');">Send OTP</button>
+              </div>
+            </div>
+
+            <div id="otpSentAlert" class="alert alert-success py-2 px-3 small d-none"
+              style="background: rgba(22, 163, 106, 0.12); color: #16A36A;">
+              <i class="bi bi-check-circle-fill me-1"></i> Demo OTP <strong>4829</strong> sent to your mobile number.
+            </div>
+
+            <div class="mb-4">
+              <label for="otpCodeInput" class="form-label small fw-bold">Enter 4-Digit Verification OTP</label>
+              <input type="text" id="otpCodeInput" maxlength="4"
+                class="form-control text-center fw-bold fs-5 letter-spacing-2" placeholder="4 8 2 9" required>
+            </div>
+
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn-premium-primary justify-content-center py-3">
+                <i class="bi bi-check2-circle"></i> Verify OTP &amp; Login
+              </button>
+            </div>
+          </form>
         </div>
       </div>
 
-      <div class="mb-4 d-flex justify-content-between align-items-center flex-nowrap gap-2">
-        <div class="form-check text-white small mb-0 d-flex align-items-center gap-2" style="white-space: nowrap; flex-shrink: 0;">
-          <input type="checkbox" class="form-check-input bg-transparent border border-white border-opacity-25 flex-shrink-0" id="rememberMe" checked style="margin-top: 0;">
-          <label class="form-check-label mb-0" for="rememberMe">Keep me logged in</label>
+      <!-- Social Media Login -->
+      <div class="mt-3 mb-3">
+        <div class="d-flex align-items-center gap-2 my-3">
+          <hr class="flex-grow-1 m-0">
+          <span class="small text-muted fw-medium">Or continue with</span>
+          <hr class="flex-grow-1 m-0">
         </div>
-        <a href="contact.html" class="small text-white-50 flex-shrink-0" dir="ltr" style="white-space: nowrap;">Forgot Password?</a>
+        <div class="row g-2">
+          <div class="col-4">
+            <a href="dashboard.html" class="btn w-100 py-2 d-flex align-items-center justify-content-center gap-2 fw-semibold small rounded-3"
+              style="background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main);">
+              <i class="bi bi-google text-danger"></i><span>Google</span>
+            </a>
+          </div>
+          <div class="col-4">
+            <a href="dashboard.html" class="btn w-100 py-2 d-flex align-items-center justify-content-center gap-2 fw-semibold small rounded-3"
+              style="background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main);">
+              <i class="bi bi-apple"></i><span>Apple</span>
+            </a>
+          </div>
+          <div class="col-4">
+            <a href="dashboard.html" class="btn w-100 py-2 d-flex align-items-center justify-content-center gap-2 fw-semibold small rounded-3"
+              style="background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main);">
+              <i class="bi bi-facebook text-primary"></i><span>Facebook</span>
+            </a>
+          </div>
+        </div>
       </div>
 
-      <button type="submit" class="btn-premium-primary w-100 justify-content-center py-3">Access Owner Portal</button>
-    </form>
+      <!-- Create New Account & Back Home Links -->
+      <div class="text-center pt-3 border-top">
+        <p class="small mb-2">New to Bike Taxi Booking App? <a href="register.html" class="fw-bold link-primary">Create
+            New Account</a></p>
+        <a href="index.html" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Back to Home</a>
+      </div>
+    </div>
+  </main>
 
-    <div class="mt-4 text-white-50 small">
-      Don't have a registered coach? <a href="register.html" class="text-white">Register your RV here</a>
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 p-2">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold">Reset Rider Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted">Enter your registered mobile number or email address and we will send a password
+            reset link.</p>
+          <input type="text" class="form-control mb-3" placeholder="Enter mobile number or email">
+          <button type="button" class="btn-premium-primary w-100 justify-content-center" data-bs-dismiss="modal">Send
+            Reset Link</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Core Javascript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
-
-  <script>
-    // Visibility toggle script
-    const passwordInput = document.getElementById('loginPassword');
-    const toggleBtn = document.getElementById('togglePasswordBtn');
-    
-    const eyeIcon = document.getElementById('eyeIcon');
-    const eyeSlashIcon = document.getElementById('eyeSlashIcon');
-    
-    toggleBtn.addEventListener('click', () => {
-      const isPassword = passwordInput.getAttribute('type') === 'password';
-      passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
-      if (isPassword) {
-        eyeIcon.classList.add('d-none');
-        eyeSlashIcon.classList.remove('d-none');
-      } else {
-        eyeIcon.classList.remove('d-none');
-        eyeSlashIcon.classList.add('d-none');
-      }
-    });
-
-    // Simulated actions
-    function socialLogin(service) {
-      alert(`Connecting RV Owner credentials via ${service} secure gateway...`);
-      window.location.href = 'dashboard.html';
-    }
-
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const submitBtn = e.target.querySelector('button[type="submit"]');
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Authenticating RV Owner...';
-      
-      setTimeout(() => {
-        window.location.href = 'dashboard.html';
-      }, 900);
-    });
-  </script>
 </body>
+
 </html>

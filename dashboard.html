@@ -1,908 +1,974 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-bs-theme="light">
+<html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="RoadReady RV & Motorhome Owner Dashboard. Book service bay appointments, track vehicle maintenance history by VIN, check warranty status, review service estimates, and manage invoices.">
-  <title>RoadReady - RV Owner Control Center</title>
-  
-  <!-- Favicon -->
-  <link class="brand-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E88024'><path d='M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z'/></svg>">
+  <title>Rider Dashboard | Bike Taxi Booking App</title>
+  <meta name="description"
+    content="Bike Taxi Booking App Rider Dashboard. Book rides, view simulated live ride tracking, manage saved locations, fare history, and payment methods.">
 
-  <!-- Google Fonts - Outfit -->
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23FF6B00'><path d='M4 4.5a.5.5 0 0 1 .5-.5H6a.5.5 0 0 1 0 1v.5h4.14l.386-1.158A.5.5 0 0 1 11 4h1a.5.5 0 0 1 0 1h-.64l-.311.935.807 1.29a3 3 0 1 1-.848.53l-.508-.812-2.076 3.322A.5.5 0 0 1 8 10.5H5.959a3 3 0 1 1-1.815-3.274L5 5.856V5h-.5a.5.5 0 0 1-.5-.5zm1.5 2.443-.508.814c.5.444.85 1.054.967 1.743h1.139L5.5 6.943zM8 9.057 9.598 6.5H6.402L8 9.057zM4.937 9.5a1.997 1.997 0 0 0-.487-.877l-.548.877h1.035zM3.603 8.092A2 2 0 1 0 4.937 10.5H3a.5.5 0 0 1-.424-.765l1.027-1.643zm7.947.53a2 2 0 1 0 .848-.53l1.026 1.643a.5.5 0 1 1-.848.53L11.55 8.623z'/></svg>">
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
 
-  <!-- Bootstrap 5.3.3 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap 5.3.2 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <!-- Custom Stylesheets -->
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/dark-mode.css">
   <link rel="stylesheet" href="assets/css/rtl.css">
 
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
   <style>
-    /* Custom inner Dashboard Layout */
-    .dashboard-layout {
-      min-height: 100vh;
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .dashboard-wrapper {
       display: flex;
+      min-height: 100vh;
+      padding-top: 0;
     }
-    
+
     .dashboard-sidebar {
-      width: 280px;
-      background: var(--bg-navbar);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-right: 1px solid var(--border-color);
-      color: var(--text-main);
-      flex-shrink: 0;
-      transition: var(--transition-smooth);
-      height: 100vh;
-      position: sticky;
+      width: 265px;
+      background: #17191F;
+      color: #F7F8FA;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.5rem 0;
+      position: fixed;
       top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
       overflow-y: auto;
-      box-shadow: 2px 0 16px rgba(0, 0, 0, 0.06);
+      transition: var(--transition-smooth);
     }
-    
-    .dashboard-content-area {
-      flex-grow: 1;
-      background: var(--bg-main);
-      padding: 2.5rem;
-      overflow-y: auto;
+
+    .dashboard-sidebar .brand-name {
+      color: #FFFFFF !important;
     }
-    
+
+    [dir="rtl"] .dashboard-sidebar {
+      left: auto;
+      right: 0;
+      border-right: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
     .dashboard-sidebar-link {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.85rem 1.5rem;
+      gap: 0.85rem;
+      padding: 0.72rem 1.4rem;
+      color: rgba(247, 248, 250, 0.72);
+      font-family: 'Inter', sans-serif;
       font-weight: 500;
+      font-size: 0.92rem;
       border-left: 3px solid transparent;
       transition: var(--transition-fast);
-      border-radius: 0 8px 8px 0;
-      margin-right: 0.75rem;
-      margin-bottom: 2px;
+      text-decoration: none;
     }
-    
-    /* Desktop Sidebar Links */
-    .dashboard-sidebar .dashboard-sidebar-link {
-      color: var(--text-muted);
+
+    [dir="rtl"] .dashboard-sidebar-link {
+      border-left: none;
+      border-right: 3px solid transparent;
     }
-    .dashboard-sidebar .dashboard-sidebar-link:hover, 
-    .dashboard-sidebar .dashboard-sidebar-link.active {
-      color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.08);
+
+    .dashboard-sidebar-link:hover,
+    .dashboard-sidebar-link.active {
+      color: #FFFFFF;
+      background: rgba(255, 107, 0, 0.16);
       border-left-color: var(--accent);
-    }
-    .dashboard-sidebar .dashboard-sidebar-link.active {
-      color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.12);
       font-weight: 600;
     }
 
-    /* Offcanvas Sidebar Links */
-    .offcanvas .dashboard-sidebar-link {
-      color: var(--text-muted);
+    [dir="rtl"] .dashboard-sidebar-link:hover,
+    [dir="rtl"] .dashboard-sidebar-link.active {
+      border-right-color: var(--accent);
     }
-    .offcanvas .dashboard-sidebar-link:hover, 
-    .offcanvas .dashboard-sidebar-link.active {
+
+    .dashboard-sidebar-link i {
+      font-size: 1.1rem;
       color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.08);
-      border-left-color: var(--accent);
     }
-    
-    .dashboard-stat-card {
-      border-radius: 16px;
-      padding: 1.5rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition-smooth);
+
+    .dashboard-main {
+      flex: 1;
+      margin-left: 265px;
+      padding: 2rem 2.25rem;
+      background: var(--bg-main);
+      min-width: 0;
     }
-    
-    .dashboard-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-color);
+
+    [dir="rtl"] .dashboard-main {
+      margin-left: 0;
+      margin-right: 265px;
     }
 
     @media (max-width: 991.98px) {
       .dashboard-sidebar {
         display: none;
       }
-      .dashboard-layout {
-        display: block;
-      }
-      .dashboard-content-area {
-        padding: 0;
-        overflow-y: unset;
-      }
-      .dashboard-header {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        background: var(--bg-main);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        flex-wrap: nowrap;
-        gap: 0.5rem;
-        align-items: center;
-        margin-bottom: 0;
-        padding: 0.75rem 1rem;
-        border-bottom: 1px solid var(--border-color);
-        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-      }
-      .dashboard-section {
-        padding: 1.5rem 1rem !important;
-      }
-      #dashboardSectionTitle {
-        font-size: 1.1rem;
-        white-space: nowrap;
-      }
-      .dashboard-header .utility-btn {
-        padding: 0.3rem 0.55rem;
-        font-size: 0.75rem;
+
+      .dashboard-main {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 1.35rem 1rem;
       }
     }
 
-    @media (max-width: 400px) {
-      .dashboard-header {
-        padding: 0.5rem 0.75rem !important;
-        gap: 0.25rem !important;
-      }
-      .dashboard-header .utility-btn {
-        width: 32px !important;
-        height: 32px !important;
-        font-size: 0.65rem !important;
-      }
-      .dashboard-profile-avatar {
-        width: 30px !important;
-        height: 30px !important;
-        font-size: 0.75rem !important;
-      }
-      .dashboard-profile-caret {
-        display: none !important;
-      }
-      #dashboardSectionTitle {
-        font-size: 0.95rem !important;
-      }
-    }
-
-    /* Table styles & visible horizontal scrollbar */
-    .table-responsive {
-      overflow-x: auto !important;
-      scrollbar-width: thin;
-      scrollbar-color: var(--primary) rgba(15, 39, 68, 0.08);
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 8px;
-      margin-bottom: 0.5rem;
-    }
-    .table-responsive::-webkit-scrollbar {
-      height: 9px !important;
-      display: block !important;
-    }
-    .table-responsive::-webkit-scrollbar-track {
-      background: rgba(15, 39, 68, 0.06);
-      border-radius: 5px;
-    }
-    .table-responsive::-webkit-scrollbar-thumb {
-      background: var(--primary);
-      border-radius: 5px;
-    }
-    .table-responsive::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
-    }
-    body.dark-mode .table-responsive,
-    [data-bs-theme="dark"] .table-responsive {
-      scrollbar-color: var(--accent) rgba(255, 255, 255, 0.08) !important;
-    }
-    body.dark-mode .table-responsive::-webkit-scrollbar-track,
-    [data-bs-theme="dark"] .table-responsive::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.06) !important;
-    }
-    body.dark-mode .table-responsive::-webkit-scrollbar-thumb,
-    [data-bs-theme="dark"] .table-responsive::-webkit-scrollbar-thumb {
-      background: var(--accent) !important;
-    }
-    .dashboard-table {
-      min-width: 860px !important;
-    }
-    .dashboard-table th,
-    .dashboard-table td {
-      white-space: nowrap;
-      vertical-align: middle;
+    .stat-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
     }
   </style>
 </head>
+
 <body>
 
-  <div class="dashboard-layout">
-    <!-- ==========================================================================
-         Fixed Sidebar (Desktop View)
-         ========================================================================== */ -->
-    <aside class="dashboard-sidebar d-none d-lg-flex flex-column py-4">
-      <div>
-        <a class="navbar-brand navbar-brand-logo px-4 mb-5" href="index.html">
-          <div class="brand-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z"/>
-            </svg>
-          </div>
-          <div class="brand-text">
-            <span class="brand-name">RoadReady</span>
-            <span class="brand-sub">Owner Portal</span>
-          </div>
-        </a>
+  <!-- Mobile Offcanvas Sidebar -->
+  <div class="offcanvas offcanvas-start text-white" style="background: #17191F; width: 280px;" tabindex="-1"
+    id="dashboardSidebarOffcanvas" aria-labelledby="dashboardSidebarOffcanvasLabel">
+    <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+      <h5 class="offcanvas-title fw-bold text-white d-flex align-items-center gap-2"
+        id="dashboardSidebarOffcanvasLabel">
+        <i class="bi bi-bicycle text-accent"></i> Rider Menu
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-0 py-3">
+      <nav class="d-flex flex-column">
+        <a href="#" class="dashboard-sidebar-link active" data-section="section-overview"><i
+            class="bi bi-grid-1x2-fill"></i><span>Overview</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-book-ride"><i
+            class="bi bi-bicycle"></i><span>Book a Ride</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-my-bookings"><i
+            class="bi bi-calendar2-check-fill"></i><span>My Bookings</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-track-ride"><i
+            class="bi bi-geo-alt-fill"></i><span>Track My Ride</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-fare-history"><i
+            class="bi bi-receipt"></i><span>Fare History</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-saved-locations"><i
+            class="bi bi-bookmark-heart-fill"></i><span>Saved Locations</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-payment-methods"><i
+            class="bi bi-wallet2"></i><span>Payment Methods</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-notifications"><i
+            class="bi bi-bell-fill"></i><span>Notifications</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-profile-settings"><i
+            class="bi bi-person-gear"></i><span>Profile Settings</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-help-support"><i
+            class="bi bi-headset"></i><span>Help &amp; Support</span></a>
+        <hr class="border-secondary border-opacity-25 my-2 mx-3">
+        <a href="login.html" class="dashboard-sidebar-link text-danger"><i
+            class="bi bi-box-arrow-right text-danger"></i><span>Logout</span></a>
+      </nav>
+    </div>
+  </div>
 
-        <!-- Sidebar Navigation links -->
-        <nav class="nav flex-column mb-4">
-          <a href="#" class="dashboard-sidebar-link active" data-section="overview">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4M3.732 5.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707zM2 10a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 10zm9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5zm.754-4.246a.39.39 0 0 0-.527-.02L7.547 9.31a.91.91 0 1 0 1.302 1.258l3.434-4.297a.39.39 0 0 0-.029-.518z"/><path fill-rule="evenodd" d="M0 10a8 8 0 1 1 15.547 2.661c-.442 1.253-1.845 1.602-2.932 1.25C11.309 13.488 9.475 13 8 13c-1.474 0-3.31.488-4.615.911-1.087.352-2.49.003-2.932-1.25A7.99 7.99 0 0 1 0 10zm8-7a7 7 0 0 0-6.603 9.329c.203.575.923.876 1.68.63C4.397 12.533 6.358 12 8 12s3.604.532 4.923.96c.757.245 1.477-.056 1.68.63A7 7 0 0 0 8 3"/></svg>
-            <span>Overview</span>
+  <!-- Dashboard Layout Wrapper -->
+  <div class="dashboard-wrapper">
+    <!-- Desktop Fixed Sidebar (Charcoal Navigation with Orange Highlights) -->
+    <aside class="dashboard-sidebar" aria-label="Rider Dashboard Sidebar">
+      <nav class="d-flex flex-column h-100">
+        <div class="px-4 pb-3 mb-2 border-bottom border-secondary border-opacity-25">
+          <a class="navbar-brand navbar-brand-logo mb-3 d-flex" href="index.html">
+            <div class="brand-icon"><i class="bi bi-bicycle"></i></div>
+            <div class="brand-text">
+              <span class="brand-name text-white">BIKE TAXI</span>
+              <span class="brand-sub">Rider Portal</span>
+            </div>
           </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="maintenance-history">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976c.383.086.76.2 1.117.343zm1.41 1.41a7 7 0 0 0-.7-.785l.682-.73c.29.27.564.56.821.87l-.8.645zm1.082 2.05c-.13-.367-.285-.718-.466-1.05l.884-.467c.213.393.394.808.54 1.24zm.446 2.083c-.027-.384-.078-.76-.153-1.127l.983-.173c.09.438.15.889.182 1.34l-1.012-.04zm0 2.008a7 7 0 0 0-.153 1.127l.983.173a8 8 0 0 1 .182-1.34zm-1.082 2.05a7 7 0 0 0 .466-1.05l.884.467c-.213.393-.394.808-.54 1.242zm-1.41 1.41c.203-.243.39-.5.561-.77l.848.53a8 8 0 0 1-.87 1.07zm-2.004.45a7 7 0 0 0 .985-.299l.219.976c-.383.086-.76.2-1.117.343zm-2.044.134a7 7 0 0 0 .98-.073l.162.987a8 8 0 0 1-1.34-.182zm-2.008-.446a7 7 0 0 0 .985-.299l.219.976c-.383.086-.76.2-1.117.343zm-1.41-1.41a8 8 0 0 1-.87-1.07l.848-.53c.17.27.358.528.561.77zm-1.082-2.05a8 8 0 0 1-.54-1.242l.884-.467c.18.332.336.683.466 1.05zm-.446-2.083c.03-.45.09-.897.182-1.34l.983.173a7 7 0 0 0-.153 1.127zm0-2.008c-.027-.384-.078-.76-.153-1.127l.983-.173c.09.438.15.889.182 1.34zm1.082-2.05a7 7 0 0 0-.466 1.05l-.884-.467c.213-.393.394-.808.54-1.24zm1.41-1.41a7 7 0 0 0 .7.785l-.682.73a8 8 0 0 1-.821-.87zm2.004-.45c.316.084.62.184.912.299l-.219.976a7 7 0 0 0-.985-.299zm2.044-.134c.45.03.896.09 1.34.182l-.162.987a7 7 0 0 0-.98-.073zm.18 4.298a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0 0 1h2.5V8a.5.5 0 0 0-1 0z"/></svg>
-            <span>Maintenance History</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="service-appointments">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2zM8.5 8.5a.5.5 0 0 1 .8-.4l.9.9 2.4-2.4a.5.5 0 0 1 .7.7L10.5 10a.5.5 0 0 1-.7 0z"/></svg>
-            <span>Book & Appointments</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="warranty-status">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.464 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z"/></svg>
-            <span>Warranty Status</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="service-estimates">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/><path d="M8 10.5a.5.5 0 0 0 .5-.5v-1h1a.5.5 0 0 0 0-1h-1v-1a.5.5 0 0 0-1 0v1h-1a.5.5 0 0 0 0 1h1v1a.5.5 0 0 0 .5.5"/></svg>
-            <span>Service Estimates</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="invoices">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1zm13 4H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"/><path d="M2 10a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>
-            <span>Invoices & Billing</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="garage-profile">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/></svg>
-            <span>Vehicle & Profile</span>
-          </a>
-        </nav>
-
-        <div class="px-4 mt-3">
-          <a href="index.html" class="btn-premium-outline w-100 justify-content-center">Log Out</a>
+          <div class="small text-uppercase fw-bold"
+            style="color: var(--accent-yellow); font-size: 0.72rem; letter-spacing: 0.1em;">RIDER NAVIGATION</div>
         </div>
-      </div>
+        <a href="#" class="dashboard-sidebar-link active" data-section="section-overview"><i
+            class="bi bi-grid-1x2-fill"></i><span>Overview</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-book-ride"><i
+            class="bi bi-bicycle"></i><span>Book a Ride</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-my-bookings"><i
+            class="bi bi-calendar2-check-fill"></i><span>My Bookings</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-track-ride"><i
+            class="bi bi-geo-alt-fill"></i><span>Track My Ride</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-fare-history"><i
+            class="bi bi-receipt"></i><span>Fare History</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-saved-locations"><i
+            class="bi bi-bookmark-heart-fill"></i><span>Saved Locations</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-payment-methods"><i
+            class="bi bi-wallet2"></i><span>Payment Methods</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-notifications"><i
+            class="bi bi-bell-fill"></i><span>Notifications</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-profile-settings"><i
+            class="bi bi-person-gear"></i><span>Profile Settings</span></a>
+        <a href="#" class="dashboard-sidebar-link" data-section="section-help-support"><i
+            class="bi bi-headset"></i><span>Help &amp; Support</span></a>
+
+        <div class="mt-auto pt-3 border-top border-secondary border-opacity-25">
+          <a href="login.html" class="dashboard-sidebar-link"><i
+              class="bi bi-box-arrow-right"></i><span>Logout</span></a>
+        </div>
+      </nav>
     </aside>
 
-    <!-- ==========================================================================
-         Offcanvas Sidebar (Mobile View)
-         ========================================================================== */ -->
-    <div class="offcanvas offcanvas-start" tabindex="-1" id="dashboardSidebarOffcanvas" aria-labelledby="dashboardSidebarOffcanvasLabel">
-      <div class="offcanvas-header py-4 px-4">
-        <a href="index.html" class="offcanvas-title navbar-brand-logo mb-0 text-decoration-none" id="dashboardSidebarOffcanvasLabel">
-          <div class="brand-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.88 2.5H17z"/>
-            </svg>
-          </div>
-          <div class="brand-text">
-            <span class="brand-name">RoadReady</span>
-            <span class="brand-sub">Owner Portal</span>
-          </div>
-        </a>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-      </div>
-      <div class="offcanvas-body d-flex flex-column p-0 py-4">
-        <nav class="nav flex-column mb-4">
-          <a href="#" class="dashboard-sidebar-link active" data-section="overview">
-            <span>Overview</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="maintenance-history">
-            <span>Maintenance History</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="service-appointments">
-            <span>Book & Appointments</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="warranty-status">
-            <span>Warranty Status</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="service-estimates">
-            <span>Service Estimates</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="invoices">
-            <span>Invoices & Billing</span>
-          </a>
-          <a href="#" class="dashboard-sidebar-link" data-section="garage-profile">
-            <span>Vehicle & Profile</span>
-          </a>
-        </nav>
-        <div class="px-4 mt-3">
-          <a href="index.html" class="btn-premium-outline w-100 justify-content-center">Log Out</a>
-        </div>
-      </div>
-    </div>
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
 
-    <!-- ==========================================================================
-         Dashboard Main Content Area
-         ========================================================================== */ -->
-    <main class="dashboard-content-area">
-      <!-- Section Header -->
-      <header class="dashboard-header text-start">
-        <div class="d-flex align-items-center gap-3">
-          <!-- Mobile Hamburger Toggle Menu -->
-          <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#dashboardSidebarOffcanvas" aria-controls="dashboardSidebarOffcanvas">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg>
-          </button>
-          <div>
-            <h1 class="h3 mb-0" id="dashboardSectionTitle" style="font-weight: 600;">Overview</h1>
-            <p class="mb-0 text-muted small d-none d-md-block mt-1">Hello, Marcus! Welcome to your RoadReady RV Fleet Control Center.</p>
+      <!-- Top Welcome & Controls Bar (Header Removed) -->
+      <div class="d-flex flex-column flex-lg-row justify-content-lg-between align-items-lg-center gap-3 pb-3 mb-4 border-bottom"
+        style="border-color: var(--border-color) !important;">
+        <!-- Controls Row: Top row on Mobile, Right side on Desktop -->
+        <div class="d-flex align-items-center justify-content-between justify-content-lg-end gap-2 order-1 order-lg-2">
+          <!-- Mobile Sidebar Trigger & Brand Pill -->
+          <div class="d-flex align-items-center gap-2 d-lg-none">
+            <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center"
+              style="width: 38px; height: 38px;" type="button" data-bs-toggle="offcanvas"
+              data-bs-target="#dashboardSidebarOffcanvas" aria-controls="dashboardSidebarOffcanvas"
+              aria-label="Open Rider Menu">
+              <i class="bi bi-list fs-5"></i>
+            </button>
+            <a href="index.html" class="text-decoration-none fw-bold small d-inline-flex align-items-center gap-1"
+              style="color: var(--text-main);">
+              <i class="bi bi-bicycle text-accent fs-5"></i>
+              <span>BIKE TAXI</span>
+            </a>
           </div>
-        </div>
-        
-        <!-- Quick Global Settings & User Profile -->
-        <div class="d-flex align-items-center gap-3">
-          <button class="utility-btn font-monospace" id="rtl-toggle" title="Toggle RTL direction">RTL</button>
-          <button class="utility-btn" id="theme-toggle" title="Toggle dark mode">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          </button>
 
-          <!-- User Profile Panel Dropdown -->
-          <div class="dropdown">
-            <div class="dashboard-profile-panel" data-bs-toggle="dropdown" aria-expanded="false">
+          <!-- Right Controls -->
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-secondary bg-opacity-10 text-muted px-3 py-2 d-none d-lg-inline-block"
+              id="dashboardSectionTitle">Overview</span>
+            <button id="rtl-toggle" class="utility-btn" title="Switch Text Direction">RTL</button>
+            <button id="theme-toggle" class="utility-btn" title="Toggle Dark Mode"><i
+                class="bi bi-moon-stars-fill"></i></button>
+            <div class="dashboard-profile-panel" data-goto-section="section-profile-settings">
               <div class="dashboard-profile-avatar-wrap">
-                <div class="dashboard-profile-avatar">MC</div>
+                <div class="dashboard-profile-avatar">AM</div>
                 <span class="status-dot"></span>
               </div>
-              <div class="dashboard-profile-info d-none d-sm-flex">
-                <span class="dashboard-profile-name">Marcus Chen</span>
-                <span class="dashboard-profile-role">2 Registered RVs &bull; ID: #RV-1042</span>
+              <div class="dashboard-profile-info d-none d-md-flex">
+                <span class="dashboard-profile-name">Alex Morgan</span>
+                <span class="dashboard-profile-role">Priority Pass Rider</span>
               </div>
-              <svg class="dashboard-profile-caret" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>
-            </div>
-            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm glass-card p-2" style="background: var(--bg-card); min-width: 200px; z-index: 1050;">
-              <li><a class="dropdown-item rounded-3 py-2" href="#" onclick="document.querySelector('[data-section=\'garage-profile\']').click();">Manage Registered RVs</a></li>
-              <li><a class="dropdown-item rounded-3 py-2" href="#" onclick="document.querySelector('[data-section=\'service-appointments\']').click();">Book Service Bay</a></li>
-              <li><hr class="dropdown-divider" style="border-color: var(--border-color);"></li>
-              <li><a class="dropdown-item rounded-3 py-2 text-danger" href="index.html">Sign Out</a></li>
-            </ul>
-          </div>
-        </div>
-      </header>
-
-      <!-- ==========================================================================
-           TAB 1: Overview
-           ========================================================================== */ -->
-      <section class="dashboard-section p-0" id="overview">
-        <!-- Welcome Message Card -->
-        <div class="glass-card mb-4 p-4 text-start reveal" style="background: linear-gradient(135deg, rgba(15, 39, 68, 0.04) 0%, rgba(232, 128, 36, 0.05) 100%); border-left: 4px solid var(--accent); border-radius: 12px;">
-          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-            <div>
-              <h2 class="h4 text-main mb-1" style="font-weight: 600;">Welcome back, Marcus Chen!</h2>
-              <p class="mb-0 small text-muted">Active Vehicle: <strong>2023 Winnebago Vista 32M (Class A)</strong> &bull; VIN: 1F66F5DY7N0A29410 &bull; Odometer: 16,840 mi</p>
-            </div>
-            <button class="btn btn-premium-secondary" onclick="document.querySelector('[data-section=\'service-appointments\']').click();">Book Appointment</button>
-          </div>
-        </div>
-
-        <!-- Stats Grid -->
-        <div class="row g-4 mb-5 text-start">
-          <div class="col-sm-6 col-xl-3">
-            <div class="dashboard-stat-card">
-              <span class="small text-muted d-block mb-1">Registered RVs</span>
-              <h3 class="mb-0 text-primary" style="font-weight: 600;"><span class="dashboard-stat-counter" data-target="2">0</span> Vehicles</h3>
-              <span class="small text-success">● Both Road-Ready</span>
-            </div>
-          </div>
-          <div class="col-sm-6 col-xl-3">
-            <div class="dashboard-stat-card">
-              <span class="small text-muted d-block mb-1">Upcoming Bay Slot</span>
-              <h3 class="mb-0 text-success" style="font-weight: 600;">Oct 12, 2026</h3>
-              <span class="small text-muted">Bay #1 (Pre-Trip Inspection)</span>
-            </div>
-          </div>
-          <div class="col-sm-6 col-xl-3">
-            <div class="dashboard-stat-card">
-              <span class="small text-muted d-block mb-1">Pending Estimates</span>
-              <h3 class="mb-0" style="color: var(--accent); font-weight: 600;"><span class="dashboard-stat-counter" data-target="1">0</span> Estimate</h3>
-              <span class="small text-warning">Awaiting Owner Approval</span>
-            </div>
-          </div>
-          <div class="col-sm-6 col-xl-3">
-            <div class="dashboard-stat-card">
-              <span class="small text-muted d-block mb-1">Extended Warranty</span>
-              <h3 class="mb-0 text-info" style="font-weight: 600;">Active</h3>
-              <span class="small text-muted">Expires: Nov 2028</span>
             </div>
           </div>
         </div>
 
-        <!-- Radar Diagnostics & Mileage Trends Chart -->
-        <div class="row g-4 text-start mb-4">
-          <div class="col-lg-6">
-            <div class="glass-card h-100" style="min-height: 400px;">
-              <h3 class="h5 mb-4 d-flex align-items-center gap-2" style="font-weight: 500;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--accent)" class="bi bi-shield-shaded" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 14.933a1 1 0 0 0 .1-.025q.076-.023.174-.061c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.5.5 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.464 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.5 62.5 0 0 1 5.072.56"/></svg>
-                RV System Health Diagnostics
-              </h3>
-              <div style="height: 320px; position: relative;">
-                <canvas id="progressChart"></canvas>
+        <!-- Welcome Title: Below controls on Mobile, Left side on Desktop -->
+        <div class="order-2 order-lg-1">
+          <span class="badge badge-yellow mb-1"><i class="bi bi-shield-check me-1"></i>Verified Commuter Account</span>
+          <h1 class="h3 fw-bold mb-0">Welcome Back, Rider!</h1>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           1. OVERVIEW SECTION (DEFAULT ACTIVE)
+           =================================================================== -->
+      <div id="section-overview" class="dashboard-section">
+        <!-- Overview Action Strip -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <p class="small text-muted mb-0">Manage your daily bike taxi bookings, preview sample fares, and monitor
+            your simulated active trip.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn-premium-outline py-2 px-3" data-goto-section="section-track-ride">
+              <i class="bi bi-broadcast-pin"></i> Track Active Ride
+            </button>
+            <button type="button" class="btn-premium-primary py-2 px-3" data-bs-toggle="modal"
+              data-bs-target="#newRideBookingModal">
+              <i class="bi bi-plus-circle-fill"></i> Book New Ride
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Summary Cards: Total Rides, Completed Rides, Upcoming Rides, Total Amount Spent -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card p-3 h-100 d-flex align-items-center justify-content-between">
+              <div>
+                <div class="small text-muted fw-medium mb-1">Total Rides</div>
+                <div class="h3 fw-bold mb-0 dashboard-stat-counter" data-target="44">44</div>
+                <span class="small text-success fw-semibold"><i class="bi bi-arrow-up-short"></i>+6 this month</span>
+              </div>
+              <div class="stat-card-icon" style="background: rgba(255, 107, 0, 0.12); color: var(--accent);">
+                <i class="bi bi-bicycle"></i>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-6">
-            <div class="glass-card h-100" style="min-height: 400px;">
-              <h3 class="h5 mb-4 d-flex align-items-center gap-2" style="font-weight: 500;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--accent)" class="bi bi-speedometer2" viewBox="0 0 16 16"><path d="M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4M3.732 5.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707zM2 10a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 10zm9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5zm.754-4.246a.39.39 0 0 0-.527-.02L7.547 9.31a.91.91 0 1 0 1.302 1.258l3.434-4.297a.39.39 0 0 0-.029-.518z"/></svg>
-                Annual Mileage & Condition Trends
-              </h3>
-              <div style="height: 320px; position: relative;">
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card p-3 h-100 d-flex align-items-center justify-content-between">
+              <div>
+                <div class="small text-muted fw-medium mb-1">Completed Rides</div>
+                <div class="h3 fw-bold mb-0 dashboard-stat-counter" data-target="42">42</div>
+                <span class="small text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>95.4%
+                  completion</span>
+              </div>
+              <div class="stat-card-icon" style="background: rgba(22, 163, 106, 0.12); color: #16A36A;">
+                <i class="bi bi-check2-all"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card p-3 h-100 d-flex align-items-center justify-content-between">
+              <div>
+                <div class="small text-muted fw-medium mb-1">Upcoming Rides</div>
+                <div class="h3 fw-bold mb-0 dashboard-stat-counter" data-target="2">2</div>
+                <span class="small fw-semibold" style="color: #B47800;"><i class="bi bi-clock-history me-1"></i>Next:
+                  Today 6:15 PM</span>
+              </div>
+              <div class="stat-card-icon" style="background: rgba(255, 201, 40, 0.2); color: #B47800;">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card p-3 h-100 d-flex align-items-center justify-content-between">
+              <div>
+                <div class="small text-muted fw-medium mb-1">Total Amount Spent</div>
+                <div class="h3 fw-bold mb-0 dashboard-stat-counter" data-target="246.50" data-prefix="$"
+                  data-decimal="true">$246.50</div>
+                <span class="small text-muted">Saved ~$165 vs cabs</span>
+              </div>
+              <div class="stat-card-icon" style="background: rgba(255, 107, 0, 0.12); color: var(--accent);">
+                <i class="bi bi-wallet2"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK BOOKING WIDGET + LIVE RIDE TRACKING SECTION -->
+        <div class="row g-4 mb-4">
+          <!-- Quick Booking Widget -->
+          <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-bold mb-0"><i class="bi bi-lightning-charge-fill text-accent me-1"></i>Quick Booking
+                  Widget</h2>
+                <span class="badge badge-yellow">Sample Estimate</span>
+              </div>
+              <form id="dashboardQuickBookingWidget" class="row g-3">
+                <div class="col-12">
+                  <label for="dashQuickPickup" class="form-label small fw-semibold mb-1">Pickup Location</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt-fill text-success"></i></span>
+                    <input type="text" id="dashQuickPickup" class="form-control"
+                      value="742 Evergreen Terrace (Saved Home)" required>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="dashQuickDropoff" class="form-label small fw-semibold mb-1">Drop-off Location</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-pin-map-fill text-accent"></i></span>
+                    <input type="text" id="dashQuickDropoff" class="form-control"
+                      value="Apex Tech Tower, Suite 400 (Saved Office)" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label for="dashQuickRideType" class="form-label small fw-semibold mb-1">Ride Type</label>
+                  <select id="dashQuickRideType" class="form-select">
+                    <option value="Standard Bike" selected>Standard Bike</option>
+                    <option value="Priority Pickup">Priority Pickup</option>
+                    <option value="Premium Bike">Premium Bike</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold mb-1">Estimated Fare</label>
+                  <div class="p-2 px-3 rounded-3 fw-bold text-accent" id="dashQuickEstimatedFare"
+                    style="background: rgba(255, 107, 0, 0.08); border: 1px solid rgba(255, 107, 0, 0.25);">
+                    $4.80 (Sample Est.)
+                  </div>
+                </div>
+                <div class="col-12 d-grid mt-3">
+                  <button type="submit" class="btn-premium-primary justify-content-center py-2">
+                    <i class="bi bi-bicycle"></i> Book Now
+                  </button>
+                </div>
+              </form>
+
+              <!-- Saved Home & Office Shortcuts -->
+              <div class="mt-4 pt-3 border-top">
+                <div class="small fw-bold text-muted mb-2">SAVED QUICK PINS</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge bg-light text-dark border p-2"><i
+                      class="bi bi-house-door-fill text-accent me-1"></i>Home: 742 Evergreen Ter</span>
+                  <span class="badge bg-light text-dark border p-2"><i
+                      class="bi bi-building-fill text-accent me-1"></i>Office: Apex Tech Tower</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Ride Tracking Section (Clearly Labelled Simulated / Demo Map UI) -->
+          <div class="col-lg-7">
+            <div class="glass-card p-4 h-100">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                  <h2 class="h5 fw-bold mb-0"><i class="bi bi-geo-fill text-accent me-1"></i>Live Ride Tracking
+                    (Simulated Demo UI)</h2>
+                  <span class="small text-muted">Booking ID: #BK-9042 • Simulated Tracking Preview</span>
+                </div>
+                <span id="demoTrackingStatusBadge" class="badge badge-success-soft px-3 py-2 rounded-pill">
+                  <i class="bi bi-broadcast me-1"></i>ETA: 3 Mins Away (Simulated)
+                </span>
+              </div>
+
+              <!-- Simulated Tracking Map UI -->
+              <div class="demo-map-container p-3 mb-3">
+                <div class="demo-map-grid"></div>
+                <span class="demo-map-badge"><i class="bi bi-info-circle-fill me-1"></i>DEMO MAP UI — SIMULATED ROUTE
+                  TELEMETRY</span>
+
+                <div class="position-relative z-2 mt-5 pt-2">
+                  <div class="row g-2 text-white">
+                    <div class="col-md-6">
+                      <div class="p-2 px-3 rounded-3"
+                        style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15);">
+                        <div class="small text-white-50">Pickup Location</div>
+                        <div class="fw-bold small"><i class="bi bi-circle-fill text-success me-1"></i>Midtown Metro Exit
+                          4</div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="p-2 px-3 rounded-3"
+                        style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15);">
+                        <div class="small text-white-50">Drop-off Location</div>
+                        <div class="fw-bold small"><i class="bi bi-geo-alt-fill text-accent me-1"></i>Apex Tech Tower
+                          Block A</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Driver Card inside Tracking Section -->
+                  <div
+                    class="p-3 rounded-4 bg-white text-dark mt-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="assets/images/image copy 11.png" alt="Driver Arjun Mehta"
+                        class="rounded-circle border border-2 border-warning"
+                        style="width: 54px; height: 54px; object-fit: cover;">
+                      <div>
+                        <div class="fw-bold">Arjun Mehta <span class="badge badge-yellow ms-1"><i
+                              class="bi bi-star-fill me-1"></i>4.92</span></div>
+                        <div class="small text-muted">Bike Model: <strong>Bajaj Pulsar NS160</strong> • Reg:
+                          <strong>MH-02-BT-7841</strong></div>
+                        <div class="small text-success fw-semibold">Estimated Arrival Time: 3 Mins • Ride PIN: 6104
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                      <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 btn-call-driver">
+                        <i class="bi bi-telephone-fill me-1"></i>Call Driver
+                      </button>
+                      <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 btn-cancel-ride">
+                        <i class="bi bi-x-circle me-1"></i>Cancel Ride
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANALYTICS CHARTS ROW -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-7">
+            <div class="glass-card p-4 h-100">
+              <h3 class="h6 fw-bold mb-3"><i class="bi bi-graph-up-arrow text-accent me-2"></i>Monthly Ride Frequency
+                &amp; Fare Spend</h3>
+              <div style="height: 250px;">
                 <canvas id="sessionsChart"></canvas>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- ==========================================================================
-           TAB 2: Vehicle Maintenance History (Filtered by Vehicle)
-           ========================================================================== */ -->
-      <section class="dashboard-section d-none p-0" id="maintenance-history">
-        <div class="glass-card text-start">
-          <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
-            <div>
-              <h3 class="h5 mb-1 d-flex align-items-center gap-2" style="font-weight: 500;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--accent)" class="bi bi-clock-history" viewBox="0 0 16 16"><path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976c.383.086.76.2 1.117.343zm1.41 1.41a7 7 0 0 0-.7-.785l.682-.73c.29.27.564.56.821.87l-.8.645zm1.082 2.05c-.13-.367-.285-.718-.466-1.05l.884-.467c.213.393.394.808.54 1.24zm.446 2.083c-.027-.384-.078-.76-.153-1.127l.983-.173c.09.438.15.889.182 1.34l-1.012-.04zm0 2.008a7 7 0 0 0-.153 1.127l.983.173a8 8 0 0 1 .182-1.34zm-1.082 2.05a7 7 0 0 0 .466-1.05l.884.467c-.213.393-.394.808-.54 1.242zm-1.41 1.41c.203-.243.39-.5.561-.77l.848.53a8 8 0 0 1-.87 1.07zm-2.004.45a7 7 0 0 0 .985-.299l.219.976c-.383.086-.76.2-1.117.343zm-2.044.134a7 7 0 0 0 .98-.073l.162.987a8 8 0 0 1-1.34-.182zm-2.008-.446a7 7 0 0 0 .985-.299l.219.976c-.383.086-.76.2-1.117.343zm-1.41-1.41a8 8 0 0 1-.87-1.07l.848-.53c.17.27.358.528.561.77zm-1.082-2.05a8 8 0 0 1-.54-1.242l.884-.467c.18.332.336.683.466 1.05zm-.446-2.083c.03-.45.09-.897.182-1.34l.983.173a7 7 0 0 0-.153 1.127zm0-2.008c-.027-.384-.078-.76-.153-1.127l.983-.173c.09.438.15.889.182 1.34zm1.082-2.05a7 7 0 0 0-.466 1.05l-.884-.467c.213-.393.394-.808.54-1.24zm1.41-1.41a7 7 0 0 0 .7.785l-.682.73a8 8 0 0 1-.821-.87zm2.004-.45c.316.084.62.184.912.299l-.219.976a7 7 0 0 0-.985-.299zm2.044-.134c.45.03.896.09 1.34.182l-.162.987a7 7 0 0 0-.98-.073zm.18 4.298a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0 0 1h2.5V8a.5.5 0 0 0-1 0z"/></svg>
-                Maintenance Records by Vehicle
+          <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+              <h3 class="h6 fw-bold mb-3"><i class="bi bi-pie-chart-fill text-accent me-2"></i>Ride Category Breakdown
               </h3>
-              <p class="text-muted small mb-0">Verified service history, parts replacement logs, and certified technician sign-offs.</p>
+              <div style="height: 250px;">
+                <canvas id="progressChart"></canvas>
+              </div>
             </div>
-            
-            <!-- Vehicle Selector Filter -->
+          </div>
+        </div>
+
+        <!-- RECENT RIDE HISTORY TABLE -->
+        <div class="glass-card p-4 mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div>
+              <h2 class="h5 fw-bold mb-0"><i class="bi bi-clock-history text-accent me-2"></i>Recent Ride History</h2>
+              <p class="small text-muted mb-0">Complete log of your recent bike taxi trips, distances, fares, and
+                receipts.</p>
+            </div>
             <div class="d-flex align-items-center gap-2">
-              <label class="small text-muted text-nowrap" for="vehicleSelectFilter">Filter Vehicle:</label>
-              <select class="form-select form-select-sm" id="vehicleSelectFilter" style="min-width: 240px;">
-                <option value="all">All Vehicles (2 Registered)</option>
-                <option value="winnebago" selected>2023 Winnebago Vista 32M</option>
-                <option value="airstream">2021 Airstream Flying Cloud 25FB</option>
+              <select id="rideHistoryFilter" class="form-select form-select-sm" style="width: auto;">
+                <option value="all">All Ride Statuses</option>
+                <option value="completed">Completed</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="cancelled">Cancelled</option>
               </select>
             </div>
           </div>
-          
-          <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0 dashboard-table">
-              <thead>
-                <tr>
-                  <th>Log #</th>
-                  <th>Service Date</th>
-                  <th>Vehicle</th>
-                  <th>Service Description</th>
-                  <th>Mileage</th>
-                  <th>Tech Sign-off</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="maintenance-history-row" data-vehicle="winnebago">
-                  <td>#LOG-9281</td>
-                  <td>Sept 14, 2026</td>
-                  <td><strong>2023 Winnebago Vista</strong></td>
-                  <td>15,000-Mi Ford F-53 Synthetic Oil & Filter + Chassis Grease</td>
-                  <td>15,410 mi</td>
-                  <td><span class="badge bg-success">Master Tech Mark H.</span></td>
-                  <td><button class="btn btn-sm btn-outline-primary" onclick="alert('Downloading PDF Service Record #LOG-9281...')">Download PDF</button></td>
-                </tr>
-                <tr class="maintenance-history-row" data-vehicle="winnebago">
-                  <td>#LOG-8742</td>
-                  <td>June 20, 2026</td>
-                  <td><strong>2023 Winnebago Vista</strong></td>
-                  <td>Coleman-Mach Rooftop A/C Capacitor & Filter Service</td>
-                  <td>12,850 mi</td>
-                  <td><span class="badge bg-success">Master Tech Dave R.</span></td>
-                  <td><button class="btn btn-sm btn-outline-primary" onclick="alert('Downloading PDF Service Record #LOG-8742...')">Download PDF</button></td>
-                </tr>
-                <tr class="maintenance-history-row" data-vehicle="airstream">
-                  <td>#LOG-8120</td>
-                  <td>May 04, 2026</td>
-                  <td><strong>2021 Airstream Flying Cloud</strong></td>
-                  <td>Dexter Axle Bearing Repack + New Seals & Electric Brake Check</td>
-                  <td>18,920 mi</td>
-                  <td><span class="badge bg-success">Master Tech Sarah K.</span></td>
-                  <td><button class="btn btn-sm btn-outline-primary" onclick="alert('Downloading PDF Service Record #LOG-8120...')">Download PDF</button></td>
-                </tr>
-                <tr class="maintenance-history-row" data-vehicle="airstream">
-                  <td>#LOG-7814</td>
-                  <td>Oct 28, 2025</td>
-                  <td><strong>2021 Airstream Flying Cloud</strong></td>
-                  <td>Complete Winterization: Antifreeze Flush & Anode Rod Removal</td>
-                  <td>16,200 mi</td>
-                  <td><span class="badge bg-success">Master Tech Mark H.</span></td>
-                  <td><button class="btn btn-sm btn-outline-primary" onclick="alert('Downloading PDF Service Record #LOG-7814...')">Download PDF</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================================================
-           TAB 3: Book & Service Appointments
-           ========================================================================== */ -->
-      <section class="dashboard-section d-none p-0" id="service-appointments">
-        <div class="glass-card text-start mb-4">
-          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
-            <div>
-              <h3 class="h5 mb-1 d-flex align-items-center gap-2" style="font-weight: 500;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--accent)" class="bi bi-calendar-check" viewBox="0 0 16 16"><path d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0"/><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/></svg>
-                Scheduled Service Appointments
-              </h3>
-              <p class="text-muted small mb-0">Upcoming confirmed bay bookings and technician assignments.</p>
-            </div>
-            <!-- Quick Modal Trigger -->
-            <button class="btn btn-premium-primary" data-bs-toggle="modal" data-bs-target="#newAppointmentModal">+ Book New Bay Appointment</button>
-          </div>
 
           <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0 dashboard-table">
+            <table class="table table-hover align-middle dashboard-table mb-0">
               <thead>
-                <tr>
-                  <th>Booking Ref</th>
-                  <th>Date & Time</th>
-                  <th>Vehicle</th>
-                  <th>Service Category</th>
-                  <th>Assigned Bay</th>
-                  <th>Booking Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="table-active">
-                  <td><strong>#APT-5102</strong></td>
-                  <td><strong>Oct 12, 2026 (09:00 AM)</strong></td>
-                  <td>2023 Winnebago Vista 32M</td>
-                  <td>Pre-Season Safety Inspection + Roof Seal</td>
-                  <td><span class="badge bg-primary">Bay #1 (Pull-Through)</span></td>
-                  <td><span class="badge bg-success">Confirmed</span></td>
-                  <td><button class="btn btn-sm btn-outline-danger" onclick="alert('Appointment #APT-5102 reschedule request sent to service advisor.')">Reschedule</button></td>
-                </tr>
-                <tr>
-                  <td>#APT-4980</td>
-                  <td>Nov 18, 2026 (10:30 AM)</td>
-                  <td>2021 Airstream Flying Cloud</td>
-                  <td>All-Weather Winterization & Storage Flush</td>
-                  <td><span class="badge bg-secondary">Bay #3 (Towables)</span></td>
-                  <td><span class="badge bg-warning text-dark">Scheduled</span></td>
-                  <td><button class="btn btn-sm btn-outline-danger" onclick="alert('Appointment #APT-4980 reschedule request sent to service advisor.')">Reschedule</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================================================
-           TAB 4: Warranty Status & Coverage
-           ========================================================================== */ -->
-      <section class="dashboard-section d-none p-0" id="warranty-status">
-        <div class="glass-card text-start">
-          <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
-            <div>
-              <h3 class="h5 mb-1 d-flex align-items-center gap-2" style="font-weight: 500;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--accent)" class="bi bi-shield-check" viewBox="0 0 16 16"><path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.464 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z"/></svg>
-                Active Warranty & Protection Plans
-              </h3>
-              <p class="text-muted small mb-0">Manufacturer powertrain, living coach, and extended breakdown coverage.</p>
-            </div>
-            <button class="btn btn-premium-secondary" onclick="alert('Direct warranty claims hotline: 1-800-555-RV-CARE')">Submit Warranty Claim</button>
-          </div>
-
-          <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0 dashboard-table">
-              <thead>
-                <tr>
-                  <th>Vehicle</th>
-                  <th>Coverage Program</th>
-                  <th>Provider</th>
-                  <th>Policy #</th>
-                  <th>Expiration Date</th>
-                  <th>Coverage Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>2023 Winnebago Vista</strong></td>
-                  <td>Ford F-53 Powertrain OEM Warranty</td>
-                  <td>Ford Motor Co.</td>
-                  <td>#F53-99201</td>
-                  <td>August 2028 (60,000 mi)</td>
-                  <td><span class="badge bg-success">Active & Verified</span></td>
-                </tr>
-                <tr>
-                  <td><strong>2023 Winnebago Vista</strong></td>
-                  <td>Nationwide Mechanical Breakdown Protection</td>
-                  <td>CornerStone RV Guard</td>
-                  <td>#CN-401928</td>
-                  <td>November 2028</td>
-                  <td><span class="badge bg-success">Active Policy</span></td>
-                </tr>
-                <tr>
-                  <td><strong>2021 Airstream Flying Cloud</strong></td>
-                  <td>Airstream Factory Limited Warranty</td>
-                  <td>Thor Industries / Airstream</td>
-                  <td>#AIR-84729</td>
-                  <td>July 2025 (Grace Period)</td>
-                  <td><span class="badge bg-secondary">Expired</span></td>
-                </tr>
-                <tr>
-                  <td><strong>2021 Airstream Flying Cloud</strong></td>
-                  <td>Dometic Extended Appliance Guard</td>
-                  <td>Dometic Care Pro</td>
-                  <td>#DOM-22190</td>
-                  <td>December 2026</td>
-                  <td><span class="badge bg-success">Active & Verified</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================================================
-           TAB 5: Accessing Service Estimates
-           ========================================================================== */ -->
-      <section class="dashboard-section d-none p-0" id="service-estimates">
-        <div class="glass-card text-start">
-          <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
-            <div>
-              <h3 class="h5 mb-1 d-flex align-items-center gap-2" style="font-weight: 500;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--accent)" class="bi bi-file-earmark-text" viewBox="0 0 16 16"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>
-                Itemized Service Estimates & Quotes
-              </h3>
-              <p class="text-muted small mb-0">Review parts, labor hours, and approve quotes online before technician commencement.</p>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0 dashboard-table">
-              <thead>
-                <tr>
-                  <th>Estimate #</th>
-                  <th>Vehicle</th>
-                  <th>Itemized Service Scope</th>
-                  <th>Parts / Labor Total</th>
+                <tr class="small text-uppercase text-muted">
+                  <th>Booking ID</th>
+                  <th>Date</th>
+                  <th>Pickup</th>
+                  <th>Destination</th>
+                  <th>Distance</th>
+                  <th>Fare</th>
                   <th>Status</th>
-                  <th>Action</th>
+                  <th class="text-end">View Details</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><strong>#EST-4890</strong></td>
-                  <td>2023 Winnebago Vista</td>
-                  <td>Hydraulic Slide-Out Cylinder Seal Replacement + Rail Lube</td>
-                  <td><strong>$720.00</strong></td>
-                  <td><span class="badge bg-warning text-dark" id="badge-est-4890">Awaiting Owner Approval</span></td>
-                  <td>
-                    <div class="d-flex gap-2">
-                      <button class="btn btn-sm btn-premium-primary btn-approve-estimate" data-estimate-id="4890">Approve Estimate</button>
-                      <button class="btn btn-sm btn-outline-secondary" onclick="alert('Questions sent to service advisor regarding #EST-4890.')">Ask Question</button>
-                    </div>
+                <tr class="ride-history-row" data-status="completed">
+                  <td class="fw-bold">#BK-9038</td>
+                  <td>Nov 14, 2026 • 09:12 AM</td>
+                  <td>742 Evergreen Ter</td>
+                  <td>Apex Tech Tower</td>
+                  <td>6.4 km</td>
+                  <td class="fw-bold text-accent">$5.10</td>
+                  <td><span class="badge badge-success-soft">Completed</span></td>
+                  <td class="text-end">
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 btn-view-ride-details"
+                      data-booking-id="#BK-9038" data-route="742 Evergreen Ter → Apex Tech Tower" data-fare="$5.10">View
+                      Details</button>
                   </td>
                 </tr>
-                <tr>
-                  <td>#EST-4815</td>
-                  <td>2021 Airstream Flying Cloud</td>
-                  <td>All-Weather Winterization + Battery Storage Tender Check</td>
-                  <td>$189.00</td>
-                  <td><span class="badge bg-success">Approved by Owner</span></td>
-                  <td><button class="btn btn-sm btn-outline-secondary" disabled>Approved</button></td>
+                <tr class="ride-history-row" data-status="upcoming">
+                  <td class="fw-bold">#BK-9045</td>
+                  <td>Nov 15, 2026 • 06:15 PM</td>
+                  <td>Apex Tech Tower</td>
+                  <td>Midtown Central Metro</td>
+                  <td>4.2 km</td>
+                  <td class="fw-bold text-accent">$3.90</td>
+                  <td><span class="badge badge-yellow">Upcoming</span></td>
+                  <td class="text-end">
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 btn-view-ride-details"
+                      data-booking-id="#BK-9045" data-route="Apex Tech Tower → Midtown Central Metro"
+                      data-fare="$3.90">View Details</button>
+                  </td>
                 </tr>
-                <tr>
-                  <td>#EST-4720</td>
-                  <td>2023 Winnebago Vista</td>
-                  <td>Cummins Onan 5500W Generator 100-Hr Full Tune-Up</td>
-                  <td>$340.00</td>
-                  <td><span class="badge bg-success">Completed</span></td>
-                  <td><button class="btn btn-sm btn-outline-primary" onclick="alert('Viewing completed service report for #EST-4720.')">View Report</button></td>
+                <tr class="ride-history-row" data-status="completed">
+                  <td class="fw-bold">#BK-9029</td>
+                  <td>Nov 12, 2026 • 05:48 PM</td>
+                  <td>City University Gate 1</td>
+                  <td>Central Library Plaza</td>
+                  <td>3.8 km</td>
+                  <td class="fw-bold text-accent">$3.55</td>
+                  <td><span class="badge badge-success-soft">Completed</span></td>
+                  <td class="text-end">
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 btn-view-ride-details"
+                      data-booking-id="#BK-9029" data-route="City University Gate 1 → Central Library Plaza"
+                      data-fare="$3.55">View Details</button>
+                  </td>
                 </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================================================
-           TAB 6: Managing Invoices & Billing
-           ========================================================================== */ -->
-      <section class="dashboard-section d-none p-0" id="invoices">
-        <div class="glass-card text-start">
-          <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
-            <div>
-              <h3 class="h5 mb-1 d-flex align-items-center gap-2" style="font-weight: 500;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--accent)" class="bi bi-receipt" viewBox="0 0 16 16"><path d="M1.92.556a.5.5 0 0 1 .56-.034l1.52.88 1.52-.88a.5.5 0 0 1 .56.034l1.52.88 1.52-.88a.5.5 0 0 1 .56.034l1.52.88 1.52-.88a.5.5 0 0 1 .56.034l1.52.88 1.52-.88a.5.5 0 0 1 .76.438v14.4a.5.5 0 0 1-.76.438l-1.52-.88-1.52.88a.5.5 0 0 1-.56-.034l-1.52-.88-1.52.88a.5.5 0 0 1-.56-.034l-1.52-.88-1.52.88a.5.5 0 0 1-.56-.034l-1.52-.88-1.52.88a.5.5 0 0 1-.76-.438V.994a.5.5 0 0 1 .2-.438"/></svg>
-                Service Invoices & Billing Records
-              </h3>
-              <p class="text-muted small mb-0">View payment history, download official tax invoices, and manage payment methods.</p>
-            </div>
-            <button class="btn btn-premium-outline" onclick="alert('Payment receipt statement emailed to marcus.chen@outlook.com')">Email All Statements</button>
-          </div>
-
-          <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0 dashboard-table">
-              <thead>
-                <tr>
-                  <th>Invoice #</th>
-                  <th>Date</th>
-                  <th>Vehicle</th>
-                  <th>Total Amount</th>
-                  <th>Payment Method</th>
-                  <th>Status</th>
-                  <th>Receipt</th>
+                <tr class="ride-history-row" data-status="completed">
+                  <td class="fw-bold">#BK-9014</td>
+                  <td>Nov 10, 2026 • 08:30 AM</td>
+                  <td>Midtown Central Metro</td>
+                  <td>Horizon Business Park</td>
+                  <td>8.1 km</td>
+                  <td class="fw-bold text-accent">$6.25</td>
+                  <td><span class="badge badge-success-soft">Completed</span></td>
+                  <td class="text-end">
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 btn-view-ride-details"
+                      data-booking-id="#BK-9014" data-route="Midtown Central Metro → Horizon Business Park"
+                      data-fare="$6.25">View Details</button>
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>#INV-2026-904</strong></td>
-                  <td>Sept 14, 2026</td>
-                  <td>2023 Winnebago Vista</td>
-                  <td><strong>$495.00</strong></td>
-                  <td>Visa &bull;&bull;&bull;&bull; 4182</td>
-                  <td><span class="badge bg-success">Paid</span></td>
-                  <td><button class="btn btn-sm btn-outline-primary" onclick="alert('Downloading PDF Invoice #INV-2026-904...')">Download PDF</button></td>
-                </tr>
-                <tr>
-                  <td><strong>#INV-2026-812</strong></td>
-                  <td>June 20, 2026</td>
-                  <td>2023 Winnebago Vista</td>
-                  <td><strong>$280.00</strong></td>
-                  <td>Visa &bull;&bull;&bull;&bull; 4182</td>
-                  <td><span class="badge bg-success">Paid</span></td>
-                  <td><button class="btn btn-sm btn-outline-primary" onclick="alert('Downloading PDF Invoice #INV-2026-812...')">Download PDF</button></td>
-                </tr>
-                <tr>
-                  <td><strong>#INV-2026-709</strong></td>
-                  <td>May 04, 2026</td>
-                  <td>2021 Airstream Flying Cloud</td>
-                  <td><strong>$650.00</strong></td>
-                  <td>Mastercard &bull;&bull;&bull;&bull; 8910</td>
-                  <td><span class="badge bg-success">Paid</span></td>
-                  <td><button class="btn btn-sm btn-outline-primary" onclick="alert('Downloading PDF Invoice #INV-2026-709...')">Download PDF</button></td>
+                <tr class="ride-history-row" data-status="cancelled">
+                  <td class="fw-bold">#BK-8997</td>
+                  <td>Nov 07, 2026 • 07:05 PM</td>
+                  <td>Greenview Mall</td>
+                  <td>742 Evergreen Ter</td>
+                  <td>5.0 km</td>
+                  <td class="fw-bold text-muted">$0.00</td>
+                  <td><span class="badge bg-secondary bg-opacity-25 text-muted">Cancelled</span></td>
+                  <td class="text-end">
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 btn-view-ride-details"
+                      data-booking-id="#BK-8997" data-route="Greenview Mall → 742 Evergreen Ter" data-fare="$0.00">View
+                      Details</button>
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- ==========================================================================
-           TAB 7: Vehicle & Owner Profile Settings
-           ========================================================================== */ -->
-      <section class="dashboard-section d-none p-0" id="garage-profile">
-        <div class="glass-card text-start">
-          <h3 class="h5 mb-4 d-flex align-items-center gap-2" style="font-weight: 500;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--accent)" class="bi bi-gear" viewBox="0 0 16 16"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/></svg>
-            Registered RVs & Owner Profile
-          </h3>
-          
-          <form id="profileSettingsForm">
-            <div class="row g-3 mb-4">
-              <div class="col-12"><h4 class="h6 text-primary mb-2">Primary Registered RV</h4></div>
-              <div class="col-md-4">
-                <label class="form-label small">Vehicle Year / Make / Model</label>
-                <input type="text" class="form-control rounded-3" value="2023 Winnebago Vista 32M" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label small">Chassis / Powertrain</label>
-                <input type="text" class="form-control rounded-3" value="Ford F-53 7.3L V8" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label small">Vehicle Identification (VIN)</label>
-                <input type="text" class="form-control rounded-3 font-monospace" value="1F66F5DY7N0A29410" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label small">Current Odometer (Miles)</label>
-                <input type="number" class="form-control rounded-3" value="16840" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label small">Generator Hours</label>
-                <input type="number" class="form-control rounded-3" value="142" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label small">Tire DOT Manufacture Year</label>
-                <input type="text" class="form-control rounded-3" value="2023 (Week 24)">
-              </div>
+      <!-- ===================================================================
+           2. BOOK A RIDE SECTION
+           =================================================================== -->
+      <div id="section-book-ride" class="dashboard-section d-none">
+        <div class="glass-card p-4">
+          <span class="section-tag">INSTANT DISPATCH</span>
+          <h2 class="h4 fw-bold mb-3">Book a Bike Taxi Ride</h2>
+          <p class="small text-muted mb-4">Select your pickup and drop-off points, choose your preferred bike tier, and
+            dispatch a verified captain.</p>
+          <form onsubmit="event.preventDefault(); alert('Sample Ride Booking Confirmed! Switching to Track My Ride.');"
+            class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Pickup Location</label>
+              <input type="text" class="form-control" value="742 Evergreen Terrace (Saved Home)" required>
             </div>
-
-            <div class="row g-3 mb-4">
-              <div class="col-12"><h4 class="h6 text-primary mb-2">Owner Contact & Alerts</h4></div>
-              <div class="col-md-6">
-                <label class="form-label small">Owner Full Name</label>
-                <input type="text" class="form-control rounded-3" value="Marcus Chen" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label small">Email Address</label>
-                <input type="email" class="form-control rounded-3" value="marcus.chen@outlook.com" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label small">Emergency Roadside Contact Phone</label>
-                <input type="tel" class="form-control rounded-3" value="+1 (555) 392-8819" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label small">Home Campground / Base City</label>
-                <input type="text" class="form-control rounded-3" value="Flagstaff, AZ">
-              </div>
-              <div class="col-12 mb-2">
-                <label class="form-label small">Maintenance Notification Alerts</label>
-                <div class="form-check">
-                  <input type="checkbox" class="form-check-input" id="notifyEmail" checked>
-                  <label class="form-check-label small" for="notifyEmail">Email alerts for upcoming 5,000-mile maintenance intervals & estimates</label>
-                </div>
-                <div class="form-check">
-                  <input type="checkbox" class="form-check-input" id="notifySms" checked>
-                  <label class="form-check-label small" for="notifySms">SMS alerts for bay progress updates and ready-for-pickup notifications</label>
-                </div>
-              </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Drop-off Location</label>
+              <input type="text" class="form-control" value="Apex Tech Tower, Suite 400 (Saved Office)" required>
             </div>
-            <button type="submit" class="btn-premium-primary">Save RV Profile & Settings</button>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Ride Category</label>
+              <select class="form-select">
+                <option>Standard Bike — Sample Est. $4.80</option>
+                <option>Priority Pickup — Sample Est. $5.90</option>
+                <option>Premium Bike — Sample Est. $6.50</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Schedule Time</label>
+              <select class="form-select">
+                <option>Ride Now (2 Min Pickup)</option>
+                <option>Schedule for Today 6:15 PM</option>
+                <option>Schedule for Tomorrow 8:45 AM</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Payment Method</label>
+              <select class="form-select">
+                <option>Rider Wallet ($42.50 Balance)</option>
+                <option>Visa Ending •••• 4821</option>
+                <option>Cash at Drop-off</option>
+              </select>
+            </div>
+            <div class="col-12 mt-3">
+              <button type="submit" class="btn-premium-primary"><i class="bi bi-bicycle"></i> Confirm &amp; Request Bike
+                Taxi</button>
+            </div>
           </form>
         </div>
-      </section>
+      </div>
+
+      <!-- ===================================================================
+           3. MY BOOKINGS SECTION (UPCOMING & PAST)
+           =================================================================== -->
+      <div id="section-my-bookings" class="dashboard-section d-none">
+        <div class="glass-card p-4 mb-4">
+          <h2 class="h4 fw-bold mb-3"><i class="bi bi-calendar2-check text-accent me-2"></i>Upcoming Bookings</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="p-3 rounded-4 border" style="background: var(--bg-main);">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="badge badge-yellow">Scheduled Today • 6:15 PM</span>
+                  <span class="fw-bold text-accent">$3.90 (Est.)</span>
+                </div>
+                <div class="fw-bold small mb-1">Apex Tech Tower → Midtown Central Metro</div>
+                <div class="small text-muted">Priority Pickup • Pre-assigned Captain Dispatch</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 rounded-4 border" style="background: var(--bg-main);">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="badge badge-yellow">Tomorrow • 8:45 AM</span>
+                  <span class="fw-bold text-accent">$5.10 (Est.)</span>
+                </div>
+                <div class="fw-bold small mb-1">742 Evergreen Terrace → Apex Tech Tower</div>
+                <div class="small text-muted">Standard Bike • Office Commute Pass Applied</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           4. TRACK MY RIDE SECTION
+           =================================================================== -->
+      <div id="section-track-ride" class="dashboard-section d-none">
+        <div class="glass-card p-4">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h2 class="h4 fw-bold mb-0"><i class="bi bi-geo-alt-fill text-accent me-2"></i>Track My Ride (Simulated Demo
+              Map)</h2>
+            <span class="badge badge-yellow">SIMULATED TRACKING UI</span>
+          </div>
+          <p class="small text-muted mb-3">Note: This is a simulated tracking interface demonstrating captain details,
+            vehicle registration, and ETA updates.</p>
+          <div class="demo-map-container p-4">
+            <div class="demo-map-grid"></div>
+            <span class="demo-map-badge"><i class="bi bi-broadcast me-1"></i>SIMULATED DEMO TRACKING MAP</span>
+            <div class="position-relative z-2 mt-5">
+              <div
+                class="p-3 rounded-4 bg-white text-dark d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                  <div class="fw-bold">Driver: Arjun Mehta • Rating: 4.92 ★</div>
+                  <div class="small text-muted">Bajaj Pulsar NS160 • Reg: MH-02-BT-7841 • ETA: 3 Mins</div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 btn-call-driver"><i
+                      class="bi bi-telephone-fill me-1"></i>Call Driver</button>
+                  <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 btn-cancel-ride"><i
+                      class="bi bi-x-circle me-1"></i>Cancel Ride</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           5. FARE HISTORY SECTION
+           =================================================================== -->
+      <div id="section-fare-history" class="dashboard-section d-none">
+        <div class="glass-card p-4">
+          <h2 class="h4 fw-bold mb-3"><i class="bi bi-receipt text-accent me-2"></i>Fare History &amp; Digital Receipts
+          </h2>
+          <p class="small text-muted mb-3">Download itemized tax invoices and fare breakdowns for your completed bike
+            taxi rides.</p>
+          <div class="list-group">
+            <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+              <div>
+                <div class="fw-bold">#BK-9038 • 742 Evergreen Ter → Apex Tech Tower</div>
+                <div class="small text-muted">Nov 14, 2026 • Standard Bike • Paid via Rider Wallet</div>
+              </div>
+              <span class="fw-bold text-accent">$5.10</span>
+            </div>
+            <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+              <div>
+                <div class="fw-bold">#BK-9029 • City University Gate 1 → Central Library Plaza</div>
+                <div class="small text-muted">Nov 12, 2026 • Standard Bike • Paid via UPI QR</div>
+              </div>
+              <span class="fw-bold text-accent">$3.55</span>
+            </div>
+            <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+              <div>
+                <div class="fw-bold">#BK-9014 • Midtown Central Metro → Horizon Business Park</div>
+                <div class="small text-muted">Nov 10, 2026 • Priority Pickup • Paid via Visa •••• 4821</div>
+              </div>
+              <span class="fw-bold text-accent">$6.25</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           6. SAVED LOCATIONS SECTION
+           =================================================================== -->
+      <div id="section-saved-locations" class="dashboard-section d-none">
+        <div class="glass-card p-4">
+          <h2 class="h4 fw-bold mb-3"><i class="bi bi-bookmark-heart-fill text-accent me-2"></i>Saved Locations</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="p-3 rounded-4 border h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <i class="bi bi-house-door-fill text-accent fs-4"></i>
+                  <h3 class="h6 fw-bold mb-0">Saved Home Location</h3>
+                </div>
+                <p class="small text-muted mb-0">742 Evergreen Terrace, Gate 2, Westside Residential Block</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 rounded-4 border h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <i class="bi bi-building-fill text-accent fs-4"></i>
+                  <h3 class="h6 fw-bold mb-0">Saved Office Location</h3>
+                </div>
+                <p class="small text-muted mb-0">Apex Tech Tower, Suite 400, North Mobility Corridor</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           7. PAYMENT METHODS SECTION
+           =================================================================== -->
+      <div id="section-payment-methods" class="dashboard-section d-none">
+        <div class="glass-card p-4">
+          <h2 class="h4 fw-bold mb-3"><i class="bi bi-wallet2 text-accent me-2"></i>Payment Methods &amp; Rider Wallet
+          </h2>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 border h-100">
+                <div class="small text-muted">Rider Wallet Balance</div>
+                <div class="h3 fw-bold text-accent my-1">$42.50</div>
+                <span class="badge badge-success-soft">Auto-Recharge Active</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 border h-100">
+                <div class="small text-muted">Primary Card</div>
+                <div class="h5 fw-bold my-1"><i class="bi bi-credit-card me-2 text-accent"></i>Visa •••• 4821</div>
+                <span class="small text-muted">Expires 08/28</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 border h-100">
+                <div class="small text-muted">Instant UPI / Cash</div>
+                <div class="h5 fw-bold my-1"><i class="bi bi-qr-code me-2 text-accent"></i>alex@okaxis</div>
+                <span class="small text-success">Verified Default UPI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           8. NOTIFICATIONS SECTION
+           =================================================================== -->
+      <div id="section-notifications" class="dashboard-section d-none">
+        <div class="glass-card p-4">
+          <h2 class="h4 fw-bold mb-3"><i class="bi bi-bell-fill text-accent me-2"></i>Rider Notifications</h2>
+          <div class="d-flex flex-column gap-3">
+            <div class="p-3 rounded-4 border d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold small"><i class="bi bi-ticket-perforated-fill text-accent me-2"></i>20% Off Office
+                  Peak Commute Pass</div>
+                <div class="small text-muted">Renew your monthly 40-ride Office Pass and lock zero-surge fares.</div>
+              </div>
+              <span class="badge badge-yellow">New</span>
+            </div>
+            <div class="p-3 rounded-4 border d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold small"><i class="bi bi-check-circle-fill text-success me-2"></i>Trip #BK-9038
+                  Completed Safely</div>
+                <div class="small text-muted">Your receipt of $5.10 has been emailed to alex@biketaxibooking.app.</div>
+              </div>
+              <span class="small text-muted">Yesterday</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           9. PROFILE SETTINGS SECTION
+           =================================================================== -->
+      <div id="section-profile-settings" class="dashboard-section d-none">
+        <div class="glass-card p-4">
+          <h2 class="h4 fw-bold mb-3"><i class="bi bi-person-gear text-accent me-2"></i>Profile Settings &amp; Safety
+            Contacts</h2>
+          <form id="profileSettingsForm" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Full Name</label>
+              <input type="text" class="form-control" value="Alex Morgan" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Mobile Number</label>
+              <input type="tel" class="form-control" value="+1 (555) 234-5678" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Email Address</label>
+              <input type="email" class="form-control" value="alex.morgan@biketaxibooking.app" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Emergency SOS Contact</label>
+              <input type="tel" class="form-control" value="+1 (555) 987-6543 (Family Trusted Contact)" required>
+            </div>
+            <div class="col-12 mt-3">
+              <button type="submit" class="btn-premium-primary">Save Rider Profile</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           10. HELP & SUPPORT SECTION
+           =================================================================== -->
+      <div id="section-help-support" class="dashboard-section d-none">
+        <div class="glass-card p-4">
+          <h2 class="h4 fw-bold mb-3"><i class="bi bi-headset text-accent me-2"></i>24/7 Rider Help &amp; Support Center
+          </h2>
+          <p class="small text-muted mb-4">Need assistance with a fare receipt, lost item, or safety report? Our support
+            team is online 24/7.</p>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 border h-100">
+                <h3 class="h6 fw-bold"><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>24/7 Safety
+                  Helpline</h3>
+                <p class="small text-muted mb-2">Immediate emergency response for active rides.</p>
+                <a href="contact.html" class="small fw-bold link-primary">Call +1 (800) 555-7433 →</a>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 border h-100">
+                <h3 class="h6 fw-bold"><i class="bi bi-cash-coin text-accent me-2"></i>Fare &amp; Billing Review</h3>
+                <p class="small text-muted mb-2">Questions about waiting charges or promo codes.</p>
+                <a href="fares.html" class="small fw-bold link-primary">View Fare Breakdown →</a>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 border h-100">
+                <h3 class="h6 fw-bold"><i class="bi bi-box-seam text-success me-2"></i>Lost &amp; Found</h3>
+                <p class="small text-muted mb-2">Connect directly with your last matched captain.</p>
+                <a href="contact.html" class="small fw-bold link-primary">Submit Support Ticket →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </main>
   </div>
 
-  <!-- Modal for Booking New Appointment -->
-  <div class="modal fade" id="newAppointmentModal" tabindex="-1" aria-labelledby="newAppointmentModalLabel" aria-hidden="true">
+  <!-- Quick Ride Booking Modal -->
+  <div class="modal fade" id="newRideBookingModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-card p-4">
+      <div class="modal-content rounded-4 p-2">
         <div class="modal-header border-0 pb-0">
-          <h3 class="h5 modal-title" id="newAppointmentModalLabel">Book RV Service Bay Appointment</h3>
+          <h5 class="modal-title fw-bold"><i class="bi bi-bicycle text-accent me-2"></i>Book Instant Bike Taxi</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body pt-3">
-          <form id="dashboardQuickBookingForm">
-            <div class="mb-3">
-              <label class="form-label small" for="quickVehicleSelect">Select Vehicle</label>
-              <select class="form-select" id="quickVehicleSelect" required>
-                <option value="winnebago">2023 Winnebago Vista 32M (Class A)</option>
-                <option value="airstream">2021 Airstream Flying Cloud 25FB</option>
+        <div class="modal-body">
+          <form id="dashboardModalBookingForm" class="row g-3">
+            <div class="col-12">
+              <label class="form-label small fw-bold">Pickup Point</label>
+              <input type="text" class="form-control" value="Midtown Central Metro Gate 4" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Destination</label>
+              <input type="text" class="form-control" value="Apex Tech Tower Block A" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Ride Category</label>
+              <select class="form-select">
+                <option>Standard Bike ($4.80 Sample Est.)</option>
+                <option>Priority Pickup ($5.90 Sample Est.)</option>
+                <option>Premium Bike ($6.50 Sample Est.)</option>
               </select>
             </div>
-            <div class="mb-3">
-              <label class="form-label small" for="quickServiceType">Service Category</label>
-              <select class="form-select" id="quickServiceType" required>
-                <option value="Pre-Trip Inspection">50-Point Pre-Trip Inspection</option>
-                <option value="Chassis Maintenance">Routine Engine & Chassis Maintenance</option>
-                <option value="Appliance Repair">RV Appliance Diagnosis & Repair</option>
-                <option value="Winterization">All-Weather Winterization / Spring Prep</option>
-                <option value="Roof & Seals">Roof Leak Check & Dicor Reseal</option>
-              </select>
+            <div class="col-12 d-grid mt-3">
+              <button type="submit" class="btn-premium-primary justify-content-center">Confirm Ride Booking</button>
             </div>
-            <div class="mb-3">
-              <label class="form-label small" for="quickServiceDate">Preferred Date</label>
-              <input type="date" class="form-control" id="quickServiceDate" value="2026-10-18" required>
-            </div>
-            <div class="mb-3">
-              <label class="form-label small" for="quickNotes">Service Notes / Issues</label>
-              <textarea class="form-control" id="quickNotes" rows="2" placeholder="e.g. Fridge struggling on LP mode, check slide-out seal"></textarea>
-            </div>
-            <button type="submit" class="btn-premium-primary w-100 justify-content-center">Confirm Bay Reservation</button>
           </form>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Bootstrap 5 Bundle CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-
-  <!-- Core Javascript -->
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core & Dashboard JS -->
   <script src="assets/js/main.js"></script>
-
-  <!-- Dashboard Controller JS -->
   <script src="assets/js/dashboard.js"></script>
 </body>
+
 </html>
