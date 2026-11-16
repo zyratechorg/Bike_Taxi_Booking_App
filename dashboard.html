@@ -105,7 +105,7 @@
     .dashboard-main {
       flex: 1;
       margin-left: 265px;
-      padding: 2rem 2.25rem;
+      padding: 6.5rem 2.25rem 2rem;
       background: var(--bg-main);
       min-width: 0;
     }
@@ -115,15 +115,42 @@
       margin-right: 265px;
     }
 
-    @media (max-width: 991.98px) {
+    .dashboard-top-navbar {
+      position: fixed;
+      top: 0;
+      left: 265px;
+      right: 0;
+      z-index: 99;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.9rem 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    [dir="rtl"] .dashboard-top-navbar {
+      left: 0;
+      right: 265px;
+    }
+
+    @media (max-width: 1199.98px) {
       .dashboard-sidebar {
         display: none;
+      }
+
+      .dashboard-top-navbar {
+        left: 0 !important;
+        right: 0 !important;
+        padding: 0.7rem 1rem;
       }
 
       .dashboard-main {
         margin-left: 0 !important;
         margin-right: 0 !important;
-        padding: 1.35rem 1rem;
+        padding: 5.1rem 1rem 1.35rem;
       }
     }
 
@@ -228,51 +255,55 @@
     <!-- Main Content Area -->
     <main class="dashboard-main">
 
-      <!-- Top Welcome & Controls Bar (Header Removed) -->
-      <div class="d-flex flex-column flex-lg-row justify-content-lg-between align-items-lg-center gap-3 pb-3 mb-4 border-bottom"
-        style="border-color: var(--border-color) !important;">
-        <!-- Controls Row: Top row on Mobile, Right side on Desktop -->
-        <div class="d-flex align-items-center justify-content-between justify-content-lg-end gap-2 order-1 order-lg-2">
-          <!-- Mobile Sidebar Trigger & Brand Pill -->
-          <div class="d-flex align-items-center gap-2 d-lg-none">
-            <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center"
-              style="width: 38px; height: 38px;" type="button" data-bs-toggle="offcanvas"
-              data-bs-target="#dashboardSidebarOffcanvas" aria-controls="dashboardSidebarOffcanvas"
-              aria-label="Open Rider Menu">
-              <i class="bi bi-list fs-5"></i>
-            </button>
-            <a href="index.html" class="text-decoration-none fw-bold small d-inline-flex align-items-center gap-1"
-              style="color: var(--text-main);">
-              <i class="bi bi-bicycle text-accent fs-5"></i>
-              <span>BIKE TAXI</span>
-            </a>
-          </div>
+      <!-- Fixed Top Welcome & Controls Navbar -->
+      <div class="dashboard-top-navbar">
+        <!-- Left: Mobile Hamburger + Brand (Mobile) / Welcome Title (Desktop) -->
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="btn btn-sm btn-outline-primary d-xl-none rounded-circle d-inline-flex align-items-center justify-content-center"
+            style="width: 38px; height: 38px;" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#dashboardSidebarOffcanvas" aria-controls="dashboardSidebarOffcanvas"
+            aria-label="Open Rider Menu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <a href="index.html"
+            class="text-decoration-none fw-bold small d-inline-flex d-xl-none align-items-center gap-1"
+            style="color: var(--text-main);">
+            <i class="bi bi-bicycle text-accent fs-5"></i>
+            <span>BIKE TAXI</span>
+          </a>
 
-          <!-- Right Controls -->
-          <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-secondary bg-opacity-10 text-muted px-3 py-2 d-none d-lg-inline-block"
-              id="dashboardSectionTitle">Overview</span>
-            <button id="rtl-toggle" class="utility-btn" title="Switch Text Direction">RTL</button>
-            <button id="theme-toggle" class="utility-btn" title="Toggle Dark Mode"><i
-                class="bi bi-moon-stars-fill"></i></button>
-            <div class="dashboard-profile-panel" data-goto-section="section-profile-settings">
-              <div class="dashboard-profile-avatar-wrap">
-                <div class="dashboard-profile-avatar">AM</div>
-                <span class="status-dot"></span>
-              </div>
-              <div class="dashboard-profile-info d-none d-md-flex">
-                <span class="dashboard-profile-name">Alex Morgan</span>
-                <span class="dashboard-profile-role">Priority Pass Rider</span>
-              </div>
+          <div class="d-none d-xl-block">
+            <span class="badge badge-yellow mb-1"><i class="bi bi-shield-check me-1"></i>Verified Commuter
+              Account</span>
+            <h1 class="h4 fw-bold mb-0">Welcome Back, Rider!</h1>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-secondary bg-opacity-10 text-muted px-3 py-2 d-none d-xl-inline-block"
+            id="dashboardSectionTitle">Overview</span>
+          <button id="rtl-toggle" class="utility-btn" title="Switch Text Direction">RTL</button>
+          <button id="theme-toggle" class="utility-btn" title="Toggle Dark Mode"><i
+              class="bi bi-moon-stars-fill"></i></button>
+          <div class="dashboard-profile-panel" data-goto-section="section-profile-settings">
+            <div class="dashboard-profile-avatar-wrap">
+              <div class="dashboard-profile-avatar">AM</div>
+              <span class="status-dot"></span>
+            </div>
+            <div class="dashboard-profile-info d-none d-md-flex">
+              <span class="dashboard-profile-name">Alex Morgan</span>
+              <span class="dashboard-profile-role">Priority Pass Rider</span>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Welcome Title: Below controls on Mobile, Left side on Desktop -->
-        <div class="order-2 order-lg-1">
-          <span class="badge badge-yellow mb-1"><i class="bi bi-shield-check me-1"></i>Verified Commuter Account</span>
-          <h1 class="h3 fw-bold mb-0">Welcome Back, Rider!</h1>
-        </div>
+      <!-- Mobile Welcome Heading (Scrolls cleanly below fixed mobile navbar) -->
+      <div class="d-xl-none pb-3 mb-3 border-bottom" style="border-color: var(--border-color) !important;">
+        <span class="badge badge-yellow mb-1"><i class="bi bi-shield-check me-1"></i>Verified Commuter Account</span>
+        <h1 class="h3 fw-bold mb-0">Welcome Back, Rider!</h1>
       </div>
 
       <!-- ===================================================================
@@ -465,7 +496,8 @@
                         <div class="fw-bold">Arjun Mehta <span class="badge badge-yellow ms-1"><i
                               class="bi bi-star-fill me-1"></i>4.92</span></div>
                         <div class="small text-muted">Bike Model: <strong>Bajaj Pulsar NS160</strong> • Reg:
-                          <strong>MH-02-BT-7841</strong></div>
+                          <strong>MH-02-BT-7841</strong>
+                        </div>
                         <div class="small text-success fw-semibold">Estimated Arrival Time: 3 Mins • Ride PIN: 6104
                         </div>
                       </div>
@@ -676,20 +708,20 @@
           <h2 class="h4 fw-bold mb-3"><i class="bi bi-calendar2-check text-accent me-2"></i>Upcoming Bookings</h2>
           <div class="row g-3">
             <div class="col-md-6">
-              <div class="p-3 rounded-4 border" style="background: var(--bg-main);">
-                <div class="d-flex justify-content-between mb-2">
+              <div class="p-3 rounded-4 border h-100" style="background: var(--bg-main);">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                   <span class="badge badge-yellow">Scheduled Today • 6:15 PM</span>
-                  <span class="fw-bold text-accent">$3.90 (Est.)</span>
+                  <span class="fw-bold text-accent flex-shrink-0">$3.90 (Est.)</span>
                 </div>
                 <div class="fw-bold small mb-1">Apex Tech Tower → Midtown Central Metro</div>
                 <div class="small text-muted">Priority Pickup • Pre-assigned Captain Dispatch</div>
               </div>
             </div>
             <div class="col-md-6">
-              <div class="p-3 rounded-4 border" style="background: var(--bg-main);">
-                <div class="d-flex justify-content-between mb-2">
+              <div class="p-3 rounded-4 border h-100" style="background: var(--bg-main);">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                   <span class="badge badge-yellow">Tomorrow • 8:45 AM</span>
-                  <span class="fw-bold text-accent">$5.10 (Est.)</span>
+                  <span class="fw-bold text-accent flex-shrink-0">$5.10 (Est.)</span>
                 </div>
                 <div class="fw-bold small mb-1">742 Evergreen Terrace → Apex Tech Tower</div>
                 <div class="small text-muted">Standard Bike • Office Commute Pass Applied</div>

@@ -810,7 +810,7 @@ section.bg-primary .btn-home1-contrast:hover,
   color: #FFFFFF;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .navbar-rallyx .navbar-nav {
     align-items: center;
   }
@@ -825,7 +825,7 @@ section.bg-primary .btn-home1-contrast:hover,
   }
 }
 
-@media (min-width: 992px) and (max-width: 1399.98px) {
+@media (min-width: 1200px) and (max-width: 1399.98px) {
   .navbar-rallyx .nav-link {
     padding: 0.35rem 0.55rem !important;
     font-size: 0.84rem;
@@ -937,7 +937,7 @@ section.bg-primary .btn-home1-contrast:hover,
   transform: translateY(-11px) rotate(-45deg);
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .navbar-collapse-mobile {
     position: fixed;
     top: var(--header-height);

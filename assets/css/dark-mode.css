@@ -239,3 +239,35 @@ body.dark-mode .bg-white {
   background-color: #17191F !important;
   color: #F7F8FA !important;
 }
+
+/* Home 2 Hero Overlay & Text Contrast in Dark Mode */
+body.home-2-page.dark-mode .hero-luxury-overlay {
+  background: linear-gradient(105deg,
+      rgba(15, 17, 22, 0.94) 0%,
+      rgba(15, 17, 22, 0.86) 52%,
+      rgba(15, 17, 22, 0.72) 100%) !important;
+}
+
+body.home-2-page.dark-mode .hero-luxury h1 {
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+body.home-2-page.dark-mode .hero-luxury .lead,
+body.home-2-page.dark-mode .hero-luxury p {
+  color: rgba(247, 248, 250, 0.92) !important;
+}
+
+body.home-2-page.dark-mode .hero-luxury .text-white-50 {
+  color: rgba(247, 248, 250, 0.82) !important;
+}
+
+/* Home 2 Featured Commuter Pass Card in Dark Mode */
+body.home-2-page.dark-mode .home-2-membership .membership-card.featured {
+  background: var(--bg-card) !important;
+  color: #F7F8FA !important;
+}
+
+body.home-2-page.dark-mode .home-2-membership .membership-card.featured h3,
+body.home-2-page.dark-mode .home-2-membership .membership-card.featured li {
+  color: #F7F8FA !important;
+}

@@ -27,7 +27,7 @@
 
   <!-- Header & Navigation -->
   <header>
-    <nav class="navbar navbar-expand-lg navbar-rallyx" aria-label="Main Navigation">
+    <nav class="navbar navbar-expand-xl navbar-rallyx" aria-label="Main Navigation">
       <div class="container">
         <a class="navbar-brand navbar-brand-logo" href="index.html">
           <div class="brand-icon"><i class="bi bi-bicycle"></i></div>
@@ -37,7 +37,7 @@
           </div>
         </a>
 
-        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler d-xl-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-bar"></span>
           <span class="navbar-toggler-bar"></span>
           <span class="navbar-toggler-bar"></span>
@@ -52,10 +52,10 @@
                 <li><a class="dropdown-item" href="home-2.html">Home 2 — Metro Express</a></li>
               </ul>
             </li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
             <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
             <li class="nav-item"><a class="nav-link active" href="fares.html">Fares</a></li>
             <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
             <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
             <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
           </ul>
@@ -64,7 +64,7 @@
             <button id="rtl-toggle" class="utility-btn" title="Switch Text Direction" aria-label="Switch Text Direction">RTL</button>
             <button id="theme-toggle" class="utility-btn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode"><i class="bi bi-moon-stars-fill"></i></button>
             <a href="login.html" class="btn-premium-outline">Login</a>
-            <a href="register.html" class="btn-premium-outline d-none d-xl-inline-flex">Sign Up</a>
+            <a href="register.html" class="btn-premium-outline">Sign Up</a>
             <a href="booking.html" class="btn-premium-primary">Book a Ride</a>
           </div>
         </div>
@@ -82,9 +82,9 @@
             <span class="section-tag"><i class="bi bi-tag-fill"></i> TRANSPARENT MOBILITY RATES</span>
             <h1 class="display-4 fw-bold text-white page-hero-title-bar mb-3">Affordable Rides. Transparent Pricing.</h1>
             <p class="lead text-white-50 mb-4">Know your estimated fare before you start your journey. Preview sample fare calculations and compare ride categories with zero hidden charges.</p>
-            <div class="d-flex flex-wrap gap-3">
-              <a href="#fare-calculator" class="btn-hero-primary"><i class="bi bi-calculator"></i> Open Fare Calculator</a>
-              <a href="booking.html" class="btn-hero-secondary"><i class="bi bi-bicycle"></i> Book a Ride</a>
+            <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-center justify-content-lg-start gap-3">
+              <a href="#fare-calculator" class="btn-hero-primary justify-content-center"><i class="bi bi-calculator"></i> Open Fare Calculator</a>
+              <a href="booking.html" class="btn-hero-secondary justify-content-center"><i class="bi bi-bicycle"></i> Book a Ride</a>
             </div>
           </div>
           <div class="col-lg-6 reveal-right">
@@ -146,27 +146,27 @@
 
           <div class="col-lg-6 reveal-right">
             <div id="fareCalculatorResultCard" class="glass-card p-4 p-md-5" style="border: 2px solid var(--accent);">
-              <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <span class="badge badge-yellow px-3 py-2">SAMPLE ESTIMATE PREVIEW</span>
                 <span class="small fw-bold text-muted" id="calcOutCategory">Standard Bike</span>
               </div>
               <h3 class="h5 fw-bold mb-3" id="calcOutRoute">Central Metro Terminal → Tech Park Tower B</h3>
 
-              <div class="row g-3 mb-4">
-                <div class="col-4">
-                  <div class="p-3 rounded-4 text-center" style="background: var(--bg-main); border: 1px solid var(--border-color);">
+              <div class="row g-2 g-sm-3 mb-4 align-items-stretch">
+                <div class="col-6 col-sm-4">
+                  <div class="p-3 rounded-4 text-center h-100 d-flex flex-column justify-content-center" style="background: var(--bg-main); border: 1px solid var(--border-color);">
                     <div class="small text-muted">Distance</div>
                     <div class="h5 fw-bold mb-0 mt-1" id="calcOutDistance">7.5 km</div>
                   </div>
                 </div>
-                <div class="col-4">
-                  <div class="p-3 rounded-4 text-center" style="background: var(--bg-main); border: 1px solid var(--border-color);">
+                <div class="col-6 col-sm-4">
+                  <div class="p-3 rounded-4 text-center h-100 d-flex flex-column justify-content-center" style="background: var(--bg-main); border: 1px solid var(--border-color);">
                     <div class="small text-muted">Est. Duration</div>
                     <div class="h5 fw-bold mb-0 mt-1" id="calcOutDuration">~16 mins</div>
                   </div>
                 </div>
-                <div class="col-4">
-                  <div class="p-3 rounded-4 text-center" style="background: rgba(255, 107, 0, 0.08); border: 1px solid rgba(255, 107, 0, 0.3);">
+                <div class="col-12 col-sm-4">
+                  <div class="p-3 rounded-4 text-center h-100 d-flex flex-column justify-content-center" style="background: rgba(255, 107, 0, 0.08); border: 1px solid rgba(255, 107, 0, 0.3);">
                     <div class="small text-accent fw-semibold">Estimated Fare</div>
                     <div class="h4 fw-bold text-accent mb-0 mt-1" id="calcOutFare">$5.63</div>
                   </div>
@@ -174,15 +174,15 @@
               </div>
 
               <div class="border-top pt-3 mb-4">
-                <div class="d-flex justify-content-between small mb-2">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 small mb-2">
                   <span class="text-muted">Included Safety Gear</span>
-                  <span class="fw-semibold">Sanitized Passenger Helmet + Liner</span>
+                  <span class="fw-semibold text-sm-end">Sanitized Helmet + Liner</span>
                 </div>
-                <div class="d-flex justify-content-between small mb-2">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 small mb-2">
                   <span class="text-muted">Waiting Grace Period</span>
-                  <span class="fw-semibold">First 3 Minutes Free</span>
+                  <span class="fw-semibold text-sm-end">First 3 Minutes Free</span>
                 </div>
-                <div class="d-flex justify-content-between small">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 small">
                   <span class="text-muted">Estimate Type</span>
                   <span class="badge badge-success-soft">Sample Non-Binding Estimate</span>
                 </div>
@@ -204,38 +204,38 @@
           <p>Understand every component of your bike taxi estimate—simple, predictable, and upfront.</p>
         </div>
 
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-3 reveal">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-md-6 col-xl-3 reveal">
             <div class="glass-card h-100 d-flex flex-column align-items-start">
               <div class="service-icon-box"><i class="bi bi-flag-fill"></i></div>
-              <span class="badge badge-yellow mb-2">Sample Rate: $1.50 – $2.80</span>
+              <span class="badge badge-yellow mb-2 text-wrap text-start mw-100">Sample Rate: $1.50 – $2.80</span>
               <h3 class="h5 fw-bold mb-2">Base Fare</h3>
               <p class="small mb-0">Flat flag-fall fee covering rider dispatch to your pickup pin and the first 1.5 km of urban travel.</p>
             </div>
           </div>
 
-          <div class="col-md-6 col-lg-3 reveal">
+          <div class="col-md-6 col-xl-3 reveal">
             <div class="glass-card h-100 d-flex flex-column align-items-start">
               <div class="service-icon-box icon-yellow"><i class="bi bi-signpost-2-fill"></i></div>
-              <span class="badge badge-yellow mb-2">Sample Rate: $0.55 – $0.85 / km</span>
+              <span class="badge badge-yellow mb-2 text-wrap text-start mw-100">Sample Rate: $0.55 – $0.85 / km</span>
               <h3 class="h5 fw-bold mb-2">Per Kilometer Charge</h3>
               <p class="small mb-0">Calculated along the shortest navigable city route between your pickup and drop-off points.</p>
             </div>
           </div>
 
-          <div class="col-md-6 col-lg-3 reveal">
+          <div class="col-md-6 col-xl-3 reveal">
             <div class="glass-card h-100 d-flex flex-column align-items-start">
               <div class="service-icon-box icon-success"><i class="bi bi-hourglass-split"></i></div>
-              <span class="badge badge-yellow mb-2">Sample Rate: $0.08 / min after 3m</span>
+              <span class="badge badge-yellow mb-2 text-wrap text-start mw-100">Sample Rate: $0.08 / min after 3m</span>
               <h3 class="h5 fw-bold mb-2">Waiting Charges</h3>
               <p class="small mb-0">The first 3 minutes after captain arrival are free; a nominal waiting fee applies thereafter.</p>
             </div>
           </div>
 
-          <div class="col-md-6 col-lg-3 reveal">
+          <div class="col-md-6 col-xl-3 reveal">
             <div class="glass-card h-100 d-flex flex-column align-items-start">
               <div class="service-icon-box"><i class="bi bi-receipt-cutoff"></i></div>
-              <span class="badge badge-yellow mb-2">Shown Upfront</span>
+              <span class="badge badge-yellow mb-2 text-wrap text-start mw-100">Shown Upfront</span>
               <h3 class="h5 fw-bold mb-2">Additional Applicable Charges</h3>
               <p class="small mb-0">Any applicable bridge tolls or late-night safety allowances (11 PM – 5 AM) are itemized before booking.</p>
             </div>

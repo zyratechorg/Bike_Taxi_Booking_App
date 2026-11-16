@@ -1,18 +1,23 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book a Ride | Bike Taxi Booking App</title>
-  <meta name="description" content="Book your bike taxi ride in seconds. Enter pickup and destination, select Standard Bike, Priority Pickup, or Premium Bike, and dispatch a verified rider.">
+  <meta name="description"
+    content="Book your bike taxi ride in seconds. Enter pickup and destination, select Standard Bike, Priority Pickup, or Premium Bike, and dispatch a verified rider.">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23FF6B00'><path d='M4 4.5a.5.5 0 0 1 .5-.5H6a.5.5 0 0 1 0 1v.5h4.14l.386-1.158A.5.5 0 0 1 11 4h1a.5.5 0 0 1 0 1h-.64l-.311.935.807 1.29a3 3 0 1 1-.848.53l-.508-.812-2.076 3.322A.5.5 0 0 1 8 10.5H5.959a3 3 0 1 1-1.815-3.274L5 5.856V5h-.5a.5.5 0 0 1-.5-.5zm1.5 2.443-.508.814c.5.444.85 1.054.967 1.743h1.139L5.5 6.943zM8 9.057 9.598 6.5H6.402L8 9.057zM4.937 9.5a1.997 1.997 0 0 0-.487-.877l-.548.877h1.035zM3.603 8.092A2 2 0 1 0 4.937 10.5H3a.5.5 0 0 1-.424-.765l1.027-1.643zm7.947.53a2 2 0 1 0 .848-.53l1.026 1.643a.5.5 0 1 1-.848.53L11.55 8.623z'/></svg>">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23FF6B00'><path d='M4 4.5a.5.5 0 0 1 .5-.5H6a.5.5 0 0 1 0 1v.5h4.14l.386-1.158A.5.5 0 0 1 11 4h1a.5.5 0 0 1 0 1h-.64l-.311.935.807 1.29a3 3 0 1 1-.848.53l-.508-.812-2.076 3.322A.5.5 0 0 1 8 10.5H5.959a3 3 0 1 1-1.815-3.274L5 5.856V5h-.5a.5.5 0 0 1-.5-.5zm1.5 2.443-.508.814c.5.444.85 1.054.967 1.743h1.139L5.5 6.943zM8 9.057 9.598 6.5H6.402L8 9.057zM4.937 9.5a1.997 1.997 0 0 0-.487-.877l-.548.877h1.035zM3.603 8.092A2 2 0 1 0 4.937 10.5H3a.5.5 0 0 1-.424-.765l1.027-1.643zm7.947.53a2 2 0 1 0 .848-.53l1.026 1.643a.5.5 0 1 1-.848.53L11.55 8.623z'/></svg>">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
 
   <!-- Bootstrap 5.3.2 CSS & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -32,25 +37,29 @@
       transition: var(--transition-fast);
       background: var(--bg-card);
     }
+
     .slot-card.available:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
     }
+
     .slot-card.selected {
       background: var(--accent);
       color: #FFFFFF;
       border-color: var(--accent);
     }
+
     .slot-card.selected .text-muted {
       color: rgba(255, 255, 255, 0.85) !important;
     }
   </style>
 </head>
+
 <body>
 
   <!-- Header & Navigation -->
   <header>
-    <nav class="navbar navbar-expand-lg navbar-rallyx" aria-label="Main Navigation">
+    <nav class="navbar navbar-expand-xl navbar-rallyx" aria-label="Main Navigation">
       <div class="container">
         <a class="navbar-brand navbar-brand-logo" href="index.html">
           <div class="brand-icon"><i class="bi bi-bicycle"></i></div>
@@ -60,7 +69,8 @@
           </div>
         </a>
 
-        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler d-xl-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+          aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-bar"></span>
           <span class="navbar-toggler-bar"></span>
           <span class="navbar-toggler-bar"></span>
@@ -69,25 +79,27 @@
         <div class="collapse navbar-collapse navbar-collapse-mobile" id="navbarMain">
           <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
             <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Home</a>
+              <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">Home</a>
               <ul class="dropdown-menu" aria-labelledby="homeDropdown">
                 <li><a class="dropdown-item" href="index.html">Home — Urban Mobility</a></li>
                 <li><a class="dropdown-item" href="home-2.html">Home 2 — Metro Express</a></li>
               </ul>
             </li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
             <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
             <li class="nav-item"><a class="nav-link" href="fares.html">Fares</a></li>
             <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
             <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
             <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
           </ul>
 
           <div class="d-flex align-items-center gap-2">
             <button id="rtl-toggle" class="utility-btn" title="Switch Text Direction">RTL</button>
-            <button id="theme-toggle" class="utility-btn" title="Toggle Dark Mode"><i class="bi bi-moon-stars-fill"></i></button>
+            <button id="theme-toggle" class="utility-btn" title="Toggle Dark Mode"><i
+                class="bi bi-moon-stars-fill"></i></button>
             <a href="login.html" class="btn-premium-outline">Login</a>
-            <a href="register.html" class="btn-premium-outline d-none d-xl-inline-flex">Sign Up</a>
+            <a href="register.html" class="btn-premium-outline">Sign Up</a>
             <a href="booking.html" class="btn-premium-primary">Book a Ride</a>
           </div>
         </div>
@@ -102,12 +114,16 @@
       <div class="container page-hero-content">
         <div class="row align-items-center g-5">
           <div class="col-lg-6 reveal-left">
-            <span class="section-tag"><i class="bi bi-lightning-charge-fill"></i> INSTANT &amp; SCHEDULED DISPATCH</span>
+            <span class="section-tag"><i class="bi bi-lightning-charge-fill"></i> INSTANT &amp; SCHEDULED
+              DISPATCH</span>
             <h1 class="display-4 fw-bold text-white page-hero-title-bar mb-3">Book Your Bike Taxi Ride in Seconds.</h1>
-            <p class="lead text-white-50 mb-4">Set your pickup and destination pins, choose an immediate dispatch or scheduled commuter slot, and travel with a verified captain.</p>
+            <p class="lead text-white-50 mb-4">Set your pickup and destination pins, choose an immediate dispatch or
+              scheduled commuter slot, and travel with a verified captain.</p>
           </div>
           <div class="col-lg-6 reveal-right">
-            <img src="assets/images/image copy 10.png" alt="Bike taxi pickup in modern city street" class="w-100 rounded-4 shadow-lg" style="height: 380px; object-fit: cover; border: 2px solid rgba(255, 107, 0, 0.45);">
+            <img src="assets/images/image copy 10.png" alt="Bike taxi pickup in modern city street"
+              class="w-100 rounded-4 shadow-lg"
+              style="height: 380px; object-fit: cover; border: 2px solid rgba(255, 107, 0, 0.45);">
           </div>
         </div>
       </div>
@@ -134,49 +150,68 @@
 
             <div class="glass-card p-4" id="bookingSlotsContainer">
               <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                <h2 class="h4 fw-bold mb-0"><i class="bi bi-bicycle text-accent me-2"></i>2. Select Ride Category &amp; Pickup Window</h2>
+                <h2 class="h4 fw-bold mb-0"><i class="bi bi-bicycle text-accent me-2"></i>2. Select Ride Category &amp;
+                  Pickup Window</h2>
                 <span class="badge badge-yellow">Sample Fare Estimates</span>
               </div>
-              <div class="row g-3">
+              <div class="row g-3 align-items-stretch">
                 <div class="col-md-4">
-                  <div class="slot-card available" data-court="Standard Bike" data-time="Immediate (2 Min ETA)" data-price="4.80">
-                    <div class="fw-bold"><i class="bi bi-bicycle me-1"></i>Standard Bike</div>
-                    <div class="small text-muted">Immediate (2 Min ETA)</div>
+                  <div class="slot-card available h-100 d-flex flex-column justify-content-between" data-court="Standard Bike" data-time="Immediate (2 Min ETA)"
+                    data-price="4.80">
+                    <div>
+                      <div class="fw-bold"><i class="bi bi-bicycle me-1"></i>Standard Bike</div>
+                      <div class="small text-muted">Immediate (2 Min ETA)</div>
+                    </div>
                     <div class="fw-bold mt-2">$4.80 (Sample Est.)</div>
                   </div>
                 </div>
                 <div class="col-md-4">
-                  <div class="slot-card available" data-court="Priority Pickup" data-time="Express (90 Sec ETA)" data-price="5.90">
-                    <div class="fw-bold"><i class="bi bi-lightning-charge-fill me-1"></i>Priority Pickup</div>
-                    <div class="small text-muted">Express (90 Sec ETA)</div>
+                  <div class="slot-card available h-100 d-flex flex-column justify-content-between" data-court="Priority Pickup" data-time="Express (90 Sec ETA)"
+                    data-price="5.90">
+                    <div>
+                      <div class="fw-bold"><i class="bi bi-lightning-charge-fill me-1"></i>Priority Pickup</div>
+                      <div class="small text-muted">Express (90 Sec ETA)</div>
+                    </div>
                     <div class="fw-bold mt-2">$5.90 (Sample Est.)</div>
                   </div>
                 </div>
                 <div class="col-md-4">
-                  <div class="slot-card available" data-court="Premium Bike" data-time="Cruiser (3 Min ETA)" data-price="6.50">
-                    <div class="fw-bold"><i class="bi bi-star-fill me-1"></i>Premium Bike</div>
-                    <div class="small text-muted">Cruiser (3 Min ETA)</div>
+                  <div class="slot-card available h-100 d-flex flex-column justify-content-between" data-court="Premium Bike" data-time="Cruiser (3 Min ETA)"
+                    data-price="6.50">
+                    <div>
+                      <div class="fw-bold"><i class="bi bi-star-fill me-1"></i>Premium Bike</div>
+                      <div class="small text-muted">Cruiser (3 Min ETA)</div>
+                    </div>
                     <div class="fw-bold mt-2">$6.50 (Sample Est.)</div>
                   </div>
                 </div>
                 <div class="col-md-4">
-                  <div class="slot-card available" data-court="Office Travel Pass" data-time="Scheduled 08:45 AM" data-price="4.50">
-                    <div class="fw-bold"><i class="bi bi-briefcase-fill me-1"></i>Office Morning Slot</div>
-                    <div class="small text-muted">Scheduled 08:45 AM</div>
+                  <div class="slot-card available h-100 d-flex flex-column justify-content-between" data-court="Office Travel Pass" data-time="Scheduled 08:45 AM"
+                    data-price="4.50">
+                    <div>
+                      <div class="fw-bold"><i class="bi bi-briefcase-fill me-1"></i>Office Morning Slot</div>
+                      <div class="small text-muted">Scheduled 08:45 AM</div>
+                    </div>
                     <div class="fw-bold mt-2">$4.50 (Sample Est.)</div>
                   </div>
                 </div>
                 <div class="col-md-4">
-                  <div class="slot-card available" data-court="Evening Metro Hop" data-time="Scheduled 06:15 PM" data-price="4.60">
-                    <div class="fw-bold"><i class="bi bi-train-front-fill me-1"></i>Evening Metro Hop</div>
-                    <div class="small text-muted">Scheduled 06:15 PM</div>
+                  <div class="slot-card available h-100 d-flex flex-column justify-content-between" data-court="Evening Metro Hop" data-time="Scheduled 06:15 PM"
+                    data-price="4.60">
+                    <div>
+                      <div class="fw-bold"><i class="bi bi-train-front-fill me-1"></i>Evening Metro Hop</div>
+                      <div class="small text-muted">Scheduled 06:15 PM</div>
+                    </div>
                     <div class="fw-bold mt-2">$4.60 (Sample Est.)</div>
                   </div>
                 </div>
                 <div class="col-md-4">
-                  <div class="slot-card available" data-court="Green EV Bike" data-time="Eco Dispatch (3 Min)" data-price="5.10">
-                    <div class="fw-bold"><i class="bi bi-ev-front-fill me-1"></i>Green EV Bike</div>
-                    <div class="small text-muted">Eco Dispatch (3 Min)</div>
+                  <div class="slot-card available h-100 d-flex flex-column justify-content-between" data-court="Green EV Bike" data-time="Eco Dispatch (3 Min)"
+                    data-price="5.10">
+                    <div>
+                      <div class="fw-bold"><i class="bi bi-ev-front-fill me-1"></i>Green EV Bike</div>
+                      <div class="small text-muted">Eco Dispatch (3 Min)</div>
+                    </div>
                     <div class="fw-bold mt-2">$5.10 (Sample Est.)</div>
                   </div>
                 </div>
@@ -191,14 +226,16 @@
                 <span class="badge bg-accent text-white rounded-pill" id="selectedSlotsCount">0</span>
               </div>
               <div id="selectedDetailsText" class="mb-3 small">
-                <span class="text-muted">No ride slot selected yet. Select a ride category and pickup window from the grid.</span>
+                <span class="text-muted">No ride slot selected yet. Select a ride category and pickup window from the
+                  grid.</span>
               </div>
               <hr>
               <div class="d-flex justify-content-between align-items-center mb-3">
                 <span class="fw-semibold">Estimated Total (Sample)</span>
                 <span class="h4 fw-bold text-accent mb-0">$<span id="totalAmount">0.00</span></span>
               </div>
-              <button type="button" id="confirmBookingBtn" class="btn-premium-primary w-100 justify-content-center" disabled onclick="window.location.href='dashboard.html';">
+              <button type="button" id="confirmBookingBtn" class="btn-premium-primary w-100 justify-content-center"
+                disabled onclick="window.location.href='dashboard.html';">
                 <i class="bi bi-check2-circle"></i> Confirm &amp; Track in Dashboard
               </button>
             </div>
@@ -220,7 +257,8 @@
               <span class="brand-sub">Booking App</span>
             </div>
           </a>
-          <p class="footer-desc">Your City. Your Ride. Your Time. Fast, safe, and affordable urban bike taxi rides connecting metro hubs, offices, campuses, and neighborhoods 24/7.</p>
+          <p class="footer-desc">Your City. Your Ride. Your Time. Fast, safe, and affordable urban bike taxi rides
+            connecting metro hubs, offices, campuses, and neighborhoods 24/7.</p>
           <div class="footer-socials">
             <a href="#" class="footer-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
             <a href="#" class="footer-social-link" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
@@ -253,21 +291,25 @@
         <div class="col-lg-3 col-md-6">
           <h3 class="footer-title">Contact &amp; Ride Alerts</h3>
           <ul class="list-unstyled small text-muted mb-3">
-            <li class="mb-2"><i class="bi bi-geo-alt-fill text-accent me-2"></i>240 Mobility Plaza, Downtown Transit Hub</li>
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-accent me-2"></i>240 Mobility Plaza, Downtown Transit Hub
+            </li>
             <li class="mb-2"><i class="bi bi-telephone-fill text-accent me-2"></i>+1 (800) 555-RIDE (7433)</li>
             <li class="mb-2"><i class="bi bi-envelope-fill text-accent me-2"></i>support@biketaxibooking.app</li>
           </ul>
           <form id="newsletterForm" class="newsletter-form">
             <div class="input-group">
-              <input type="email" class="form-control" placeholder="Enter email for ride offers" required aria-label="Email for ride offers">
-              <button class="newsletter-btn" type="submit" aria-label="Subscribe"><i class="bi bi-send-fill"></i></button>
+              <input type="email" class="form-control" placeholder="Enter email for ride offers" required
+                aria-label="Email for ride offers">
+              <button class="newsletter-btn" type="submit" aria-label="Subscribe"><i
+                  class="bi bi-send-fill"></i></button>
             </div>
           </form>
         </div>
       </div>
       <div class="footer-bottom">
         <div class="row align-items-center gy-2">
-          <div class="col-md-6 text-center text-md-start"><span>&copy; 2026 Bike Taxi Booking App. All rights reserved.</span></div>
+          <div class="col-md-6 text-center text-md-start"><span>&copy; 2026 Bike Taxi Booking App. All rights
+              reserved.</span></div>
           <div class="col-md-6 text-center text-md-end">
             <a href="how-it-works.html#safety-guidelines" class="me-3">Safety Charter</a>
             <a href="fares.html" class="me-3">Fare Policy</a>
@@ -282,4 +324,5 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
+
 </html>

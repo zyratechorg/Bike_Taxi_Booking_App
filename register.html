@@ -76,6 +76,35 @@
         justify-content: flex-end;
         padding: 0 0 0.75rem 0;
       }
+
+      .auth-card {
+        padding: 1.75rem 1.25rem;
+      }
+    }
+
+    .social-auth-btn {
+      background: var(--bg-main) !important;
+      border: 1px solid var(--border-color) !important;
+      color: var(--text-main) !important;
+      font-size: 0.82rem;
+      transition: all 0.25s ease;
+    }
+
+    .social-auth-btn:hover {
+      border-color: var(--accent) !important;
+      background: rgba(255, 107, 0, 0.08) !important;
+      color: var(--accent) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 107, 0, 0.14);
+    }
+
+    .auth-card a.link-primary {
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .auth-card a.link-primary:hover {
+      color: #E05E00 !important;
+      text-decoration: underline !important;
     }
   </style>
 </head>
@@ -184,20 +213,20 @@
         </div>
         <div class="row g-2">
           <div class="col-4">
-            <a href="dashboard.html" class="btn w-100 py-2 d-flex align-items-center justify-content-center gap-2 fw-semibold small rounded-3"
-              style="background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main);">
+            <a href="dashboard.html"
+              class="btn social-auth-btn w-100 py-2 px-1 px-sm-2 d-flex align-items-center justify-content-center gap-1 gap-sm-2 fw-semibold rounded-3">
               <i class="bi bi-google text-danger"></i><span>Google</span>
             </a>
           </div>
           <div class="col-4">
-            <a href="dashboard.html" class="btn w-100 py-2 d-flex align-items-center justify-content-center gap-2 fw-semibold small rounded-3"
-              style="background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main);">
+            <a href="dashboard.html"
+              class="btn social-auth-btn w-100 py-2 px-1 px-sm-2 d-flex align-items-center justify-content-center gap-1 gap-sm-2 fw-semibold rounded-3">
               <i class="bi bi-apple"></i><span>Apple</span>
             </a>
           </div>
           <div class="col-4">
-            <a href="dashboard.html" class="btn w-100 py-2 d-flex align-items-center justify-content-center gap-2 fw-semibold small rounded-3"
-              style="background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main);">
+            <a href="dashboard.html"
+              class="btn social-auth-btn w-100 py-2 px-1 px-sm-2 d-flex align-items-center justify-content-center gap-1 gap-sm-2 fw-semibold rounded-3">
               <i class="bi bi-facebook text-primary"></i><span>Facebook</span>
             </a>
           </div>
@@ -205,9 +234,8 @@
       </div>
 
       <div class="text-center pt-3 mt-3 border-top">
-        <p class="small mb-2">Already have a Rider account? <a href="login.html" class="fw-bold link-primary">Log In
+        <p class="small mb-0">Already have a Rider account? <a href="login.html" class="fw-bold link-primary">Log In
             Here</a></p>
-        <a href="index.html" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Back to Home</a>
       </div>
     </div>
   </main>
